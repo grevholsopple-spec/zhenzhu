@@ -5,6 +5,7 @@
 
   if (!reduce && canObserve) {
     const targets = [...document.querySelectorAll('main > .card, main > .grid > .card, main > .steps > .step, main > .spec, main > details, main > .split > .card')]
+      .filter(el => el.dataset.reveal !== 'off')
     targets.forEach((el, index) => {
       el.classList.add('reveal')
       el.style.transitionDelay = `${Math.min(index, 6) * 40}ms`
@@ -17,6 +18,8 @@
       }
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 })
     targets.forEach(el => observer.observe(el))
+    // 兜底：6 秒内还没进过视口的，直接显示，避免一直空着。
+    setTimeout(() => targets.forEach(el => el.classList.add('in')), 6000)
   }
 
   const clear = () => {
