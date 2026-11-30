@@ -1,6 +1,6 @@
 {
-  "url": "https://ghfast.top/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.2.2/zhenzhu-0.2.2-win-x64.exe",
-  "notes": "恢复完整工程数据；随包浏览器技能；自我介绍与主界面文案更新；主程序支持应用内更新。",
-  "sha256": "405DC86A1A48CEBA5F9DF57046B0B152B334D7242F38BD8A258C59A0EF0CB75B",
-  "version": "0.2.2-rc.1"
+  "version": "0.2.4",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.2.4/zhenzhu-0.2.4-win-x64.exe",
+  "sha256": "FDC937F5EE31F62CD808F93FDCC68D08AC19C8BF49DEDC6F828708DF34807A2E",
+  "notes": "臻筑 0.2.4 先遣版，本次验证应用内更新。安装后可在臻筑中继续使用。"
 }
