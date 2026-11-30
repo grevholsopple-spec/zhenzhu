@@ -20,22 +20,19 @@
   <div>
     <span class="tag">Windows 桌面端</span><span class="tag">离线可用</span><span class="tag">一机一码</span>
     <h1>下载臻筑</h1>
-    <p class="lead">一个安装包，五个专业平台和工地数据一起带走。装完用授权码激活，之后不联网也能用。</p>
+    <p class="lead">一个安装包，五个专业平台、语音、Office 转换和工地数据一起带走。装完用授权码激活，之后不联网也能用。</p>
     <div class="actions">
       <a class="btn btn-primary" href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.2.2/zhenzhu-0.2.2-win-x64.exe">下载安装包 <small>0.2.2 · 806 MB</small></a>
       <a class="btn btn-ghost" href="changelog.html">更新日志 →</a>
     </div>
-    
   </div>
 
-  <!-- 手绘：塔吊吊梁 + 一名工人 -->
-    <svg class="sketch" viewBox="0 0 480 340" role="img" aria-label="手绘施工剖面：脚手架、塔吊与吊装">
+  <svg class="sketch" viewBox="0 0 480 340" role="img" aria-label="手绘施工剖面：脚手架、塔吊与吊装">
     <g class="wash">
       <ellipse cx="180" cy="220" rx="150" ry="96" fill="var(--wash-blue)" opacity=".32"/>
       <ellipse cx="330" cy="250" rx="110" ry="62" fill="var(--wash-sand)" opacity=".5"/>
       <ellipse cx="90" cy="270" rx="70" ry="40" fill="var(--wash-green)" opacity=".4"/>
     </g>
-
     <g fill="none" stroke="#2b3a46" stroke-width="1.05" stroke-linecap="round" opacity=".9">
       <path d="M254 300 v-10 M254 292 l-4 -7 M254 292 l4 -7 M251 300 h6"/>
       <path d="M64 78 q6 -5 12 0 M80 70 q5 -4 10 0"/>
@@ -45,7 +42,6 @@
     <g stroke="#8a96a1" stroke-width=".7" opacity=".45">
       <path d="M42 300 l-8 12 M66 300 l-8 12 M90 300 l-8 12 M114 300 l-8 12 M138 300 l-8 12 M162 300 l-8 12 M186 300 l-8 12 M210 300 l-8 12 M234 300 l-8 12 M258 300 l-8 12 M282 300 l-8 12 M306 300 l-8 12 M330 300 l-8 12 M354 300 l-8 12 M378 300 l-8 12 M402 300 l-8 12 M426 300 l-8 12"/>
     </g>
-
     <g class="ink">
       <path pathLength="1" d="M72 300 V176 H196 V300"/>
       <path pathLength="1" d="M72 214 H196 M72 254 H196"/>
@@ -90,9 +86,9 @@
     <ul class="kit">
       <li><span class="dot"></span><span><b>五个平台</b>：臻境、臻磐（节点施工交底 / 高支模监测）、臻恒、臻算、臻帙。</span></li>
       <li><span class="dot"></span><span><b>臻算样例数据</b>：山海酒店等 6 个工程、4 套定额库，第一次启动自动导入。</span></li>
+      <li><span class="dot"></span><span><b>语音与 Office</b>：回复朗读、语音唤醒；Word/Excel/PPT 转 PDF。</span></li>
       <li><span class="dot"></span><span><b>全离线运行</b>：读图、算量、组价、交底都在本机完成。</span></li>
-      <li><span class="dot"></span><span><b>数据不出门</b>：工程数据存在本机用户目录，不上传服务器。</span></li>
-      <li><span class="dot"></span><span><b>平台页可热更</b>：改完平台页，下次打开自动更新，不用重装。</span></li>
+      <li><span class="dot"></span><span><b>平台页热更</b>：改完平台页自动更新，不用重装。</span></li>
     </ul>
   </section>
   <section class="card"><span class="tick"></span>
@@ -115,14 +111,15 @@
 
 <h2>常见问题</h2>
 <details><summary>安装时提示「Windows 已保护你的电脑」怎么办？</summary>
-  <p>安装包没有买数字证书，Windows SmartScreen 会拦一次。点「更多信息」→「仍要运行」即可，后续不再提示。</p></details>
+  <p>安装包没有买数字证书，SmartScreen 会拦一次。点「更多信息」→「仍要运行」即可。</p></details>
 <details><summary>换电脑了还能用吗？</summary>
-  <p>授权码绑机器。新电脑打开会显示新的机器码，把新机器码发过来，换一份授权码就行。</p></details>
+  <p>授权码绑机器。新电脑打开会显示新的机器码，把新机器码发过来换一份授权码。</p></details>
 <details><summary>从旧版升级会不会丢数据？</summary>
-  <p>不会。会话、臻算工程与定额库都在 <code>%APPDATA%\ShanhaiHotel</code>，安装包只替换程序目录。</p></details>
+  <p>不会。会话与臻算数据在 <code>%APPDATA%\ShanhaiHotel</code>，安装包只替换程序目录。</p></details>
 <details><summary>没有网络能用吗？</summary>
   <p>能。授权码是本机离线验签，平台功能也都在本机，断网不影响使用；平台页有更新时下次联网自动拉取。</p></details>
 
 </main>
 <footer>© 2026 臻境酒店建造与装修全过程数智协同管理项目组 · <a href="licenses.html">开源许可</a></footer>
-<script src="assets/site.js?v=20261130b" defer></script>`r`n</body></html>
+<script src="assets/site.js?v=20261130b" defer></script>
+</body></html>
