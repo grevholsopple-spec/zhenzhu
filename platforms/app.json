@@ -1,6 +1,6 @@
 {
-  "notes": "随包浏览器技能；样例数据只保留演示工程；自我介绍与主界面文案更新；主程序支持应用内更新。",
-  "sha256": "B2D53B74332232CF3DB5BE8C3C8F3D2C070A856B7045A03B0902433739F9D2FE",
-  "version": "0.2.2-rc.1",
-  "url": "https://ghfast.top/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.2.2/zhenzhu-0.2.2-win-x64.exe"
+  "url": "https://ghfast.top/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.2.2/zhenzhu-0.2.2-win-x64.exe",
+  "notes": "恢复完整工程数据；随包浏览器技能；自我介绍与主界面文案更新；主程序支持应用内更新。",
+  "sha256": "405DC86A1A48CEBA5F9DF57046B0B152B334D7242F38BD8A258C59A0EF0CB75B",
+  "version": "0.2.2-rc.1"
 }
