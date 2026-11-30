@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>使用手册 · 臻筑</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<title>使用手册 · 臻筑</title>
+<link rel="stylesheet" href="assets/site.css"></head><body>
 <header><nav>
   <span class="brand">臻筑</span>
   <a href="index.html">首页</a>
@@ -15,19 +16,88 @@
 </nav></header>
 <main>
 <h1>使用手册</h1>
+<p class="lead">装好、激活、上手，一篇够了。遇到卡住的地方先翻「帮助中心」，还不行就生成诊断报告发项目组。</p>
+
+<h2>一、安装</h2>
 <div class="card"><span class="tick"></span>
-<h2>三步开始</h2>
 <ol>
-<li>打开臻筑，选工作区（例如 <code>D:\山海酒店工作区</code>）。</li>
-<li>切换智能体：造价智能体、建模智能体、设计与管理智能体。</li>
-<li>直接说任务：「帮我核对两版 Y 形柱」「算一下 4.3 吨叉车上 6 米板」「做一份三页汇报」。</li>
+  <li>先退出正在运行的臻筑，安装包会直接替换旧版。</li>
+  <li>双击安装包。Windows 若提示「已保护你的电脑」，点「更多信息」→「仍要运行」。</li>
+  <li>选择安装目录（默认在 <code>%LOCALAPPDATA%\Programs\臻筑</code>），等进度条走完。</li>
+  <li>安装包自带臻算样例数据：6 个工程、4 套定额库，第一次启动自动导入，不需要额外操作。</li>
 </ol>
 </div>
+
+<h2>二、激活</h2>
 <div class="card"><span class="tick"></span>
-<h2>能力从哪来</h2>
-<p>技能放在 <code>%USERPROFILE%\.shanhai-hotel\skills</code>；本地知识库索引在 <code>工作区\知识库\索引.json</code>。项目事实查本地库，外部资料查腾讯 ima。</p>
+<ol>
+  <li>第一次打开会停在「授权激活」窗口，窗口里那串 <code>XXXX-XXXX-XXXX-XXXX</code> 是这台机器的机器码。</li>
+  <li>点「复制」，把机器码发给项目组。</li>
+  <li>收到 <code>ZZ1.</code> 开头的授权码，整段粘贴进输入框，点「激活」。</li>
+  <li>激活成功后自动进主界面。授权文件保存在本机，以后打开不再询问。</li>
+</ol>
+<p>换电脑或重装系统，机器码会变，需要重新要一个授权码；原来的码不能跨机器用。</p>
 </div>
-<div class="card"><span class="tick"></span><h2>配模型</h2><p>设置 → 模型，填写 API Key。默认使用 DeepSeek；也可接 Anthropic、OpenAI（按需）。</p></div>
+
+<h2>三、界面地图</h2>
+<div class="card"><span class="tick"></span>
+<table>
+  <tr><th>左侧栏</th><td>新会话、插件、技能、自动化任务；下面是工作区与会话列表，点一条就接着聊。</td></tr>
+  <tr><th>中间</th><td>对话区。底部输入框可以直接说话，也可以 <code>@</code> 引用文件、用斜杠命令。</td></tr>
+  <tr><th>右侧</th><td>交付物、任务清单、后台作业；长任务跑起来会在这里留记录。</td></tr>
+  <tr><th>屏幕最右边缘</th><td>一条细边就是平台栏，鼠标移过去滑出五个平台。</td></tr>
+</table>
+</div>
+
+<h2>四、五个平台</h2>
+<div class="card"><span class="tick"></span>
+<table>
+  <tr><th>臻境</th><td>装修设计与图算。点开会拉起本机 Unreal 工程，用于实景漫游和图纸出量。</td></tr>
+  <tr><th>臻磐</th><td>鼠标停在臻磐上会展开两个版本：<b>高支模监测</b>（关键点筛查、浇筑全过程模拟）和<b>节点施工交底</b>（Y 形节点工序预演）。下面还有「更多施工模块」，是还在筹备的入口。</td></tr>
+  <tr><th>臻恒</th><td>八大空调系统同屏比选，看能耗、投资和适用场景。</td></tr>
+  <tr><th>臻算</th><td>清单导入、套定额、换价换量、出计价报表。第一次打开就有样例工程，可以直接点开看完整组价。</td></tr>
+  <tr><th>臻帙</th><td>规范全文检索与工程档案，按抽屉归档项目文件。</td></tr>
+</table>
+</div>
+
+<h2>五、常用任务怎么问</h2>
+<div class="card"><span class="tick"></span>
+<table>
+  <tr><th>读图</th><td>「把这张 DXF 里的柱编号抽出来，按楼层分组，标出缺编号的」</td></tr>
+  <tr><th>核对</th><td>「对比这两版柱表，列出增减和变截面，按变更量排序」</td></tr>
+  <tr><th>组价</th><td>「按山东 2025 定额把这批清单组价，先给我缺项和错项的清单」</td></tr>
+  <tr><th>交底</th><td>「按这个搭设方案把高支模关键点走一遍，指出容易出事的工序」</td></tr>
+  <tr><th>汇报</th><td>「做一份三页的进度汇报，甲方口径，数字都标明来源」</td></tr>
+</table>
+<p>说清楚三件事结果就稳：拿哪份数据、按什么口径、要什么交付物。</p>
+</div>
+
+<h2>六、数据在哪</h2>
+<div class="card"><span class="tick"></span>
+<table>
+  <tr><th>会话、技能、附件缓存</th><td>首次启动时选的数据目录。本机示例：<code>D:\臻筑数据\shanhai-hotel</code>。</td></tr>
+  <tr><th>软件配置、平台页缓存、臻算数据</th><td><code>%APPDATA%\ShanhaiHotel</code></td></tr>
+  <tr><th>程序本体</th><td>安装时选的目录，默认 <code>%LOCALAPPDATA%\Programs\臻筑</code></td></tr>
+</table>
+<p>备份就把上面三处一起拷走；换机恢复时放回原位再打开即可。重装程序不会动这些数据。</p>
+</div>
+
+<h2>七、更新</h2>
+<div class="card"><span class="tick"></span>
+<ul>
+  <li><b>平台页</b>（臻境外的四个平台界面）：打开时自动检查，有新版本在后台下载，下次打开就是新版；断网时用安装包里的版本。</li>
+  <li><b>主程序</b>：需要装新安装包。装之前退出程序，会话和工程数据不会丢。</li>
+</ul>
+</div>
+
+<h2>八、出问题先做这三步</h2>
+<div class="card"><span class="tick"></span>
+<ol>
+  <li>关掉程序重新打开，多数界面问题这样就好了。</li>
+  <li>翻「帮助中心」的常见问题。</li>
+  <li>还不行：运行桌面快捷方式「臻筑-诊断」，把生成的报告和截图发给项目组。</li>
+</ol>
+</div>
 </main>
 <footer>© 2026 臻境酒店建造与装修全过程数智协同管理项目组 · <a href="licenses.html">开源许可</a></footer>
 </body></html>

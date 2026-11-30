@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>帮助中心 · 臻筑</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<title>帮助中心 · 臻筑</title>
+<link rel="stylesheet" href="assets/site.css"></head><body>
 <header><nav>
   <span class="brand">臻筑</span>
   <a href="index.html">首页</a>
@@ -15,25 +16,53 @@
 </nav></header>
 <main>
 <h1>帮助中心</h1>
-<div class="card"><span class="tick"></span>
-<h2>怎么获取 API Key</h2>
-<table>
-<tr><th>服务商</th><th>申请地址</th><th>说明</th></tr>
-<tr><td>DeepSeek</td><td>platform.deepseek.com/api_keys</td><td>默认选项，国内直连</td></tr>
-<tr><td>Anthropic</td><td>console.anthropic.com</td><td>需要海外网络与账号</td></tr>
-<tr><td>OpenAI</td><td>platform.openai.com/api_keys</td><td>需要海外网络与账号</td></tr>
-</table>
-<p>填进设置页即可，Key 只存在本机，不上传。</p>
-</div>
-<div class="card"><span class="tick"></span>
-<h2>常见问题</h2>
-<ul>
-<li><b>工具不见了 / 它说没有工具：</b>跑一次「臻筑-诊断」桌面快捷方式，看报告第 2、8 节。</li>
-<li><b>聊天记录不对：</b>数据目录被指到别处了，检查 <code>%USERPROFILE%\.shanhai-hotel</code> 是否存在当前会话。</li>
-<li><b>Revit 连不上：</b>确认 Revit 已打开、插件面板已加载、桌面端已启动。</li>
-<li><b>页面打不开（GitHub Pages 在国内较慢）：</b>安装包内附离线版帮助文档，优先打开本地版本。</li>
-</ul>
-</div>
+<p class="lead">按出现频率排的，先看前三类。</p>
+
+<h2>安装与激活</h2>
+<details><summary>安装时提示「Windows 已保护你的电脑」怎么办？</summary>
+  <p>安装包没买数字证书，SmartScreen 会拦一次。点「更多信息」→「仍要运行」即可，之后不再提示。</p></details>
+<details><summary>打开只看到「授权激活」窗口，进不去主界面？</summary>
+  <p>说明这台机器还没激活。把窗口里的机器码复制发给项目组，收到 <code>ZZ1.</code> 开头的授权码后粘贴、点「激活」。</p></details>
+<details><summary>授权码提示「不是发给这台机器的」？</summary>
+  <p>机器码和授权码对不上。确认发过来的是这台机器当前显示的机器码；重装系统或换硬件后机器码会变，需要重新签一个。</p></details>
+<details><summary>安装目录能改吗？</summary>
+  <p>能，安装第一页可以选目录。建议放在空间充足的盘，安装包解压后约 1.5 GB。</p></details>
+
+<h2>数据与备份</h2>
+<details><summary>升级会不会丢会话和工程？</summary>
+  <p>不会。安装包只替换程序目录；会话、臻算工程、定额库在数据目录里，升级不动。</p></details>
+<details><summary>换电脑怎么把数据带走？</summary>
+  <p>拷三处：会话数据目录、<code>%APPDATA%\ShanhaiHotel</code>、以及你自己的工程文件夹。新机器装好、激活后，把前两处放回同样位置再打开。</p></details>
+<details><summary>聊天记录对不上 / 找不到之前的会话？</summary>
+  <p>多半是数据目录被指到别处了。检查启动时选的数据目录是否还是原来那个。</p></details>
+
+<h2>平台与功能</h2>
+<details><summary>右侧那五个平台在哪？</summary>
+  <p>屏幕最右边有一条细边，鼠标移过去滑出平台栏。臻磐移上去还会展开两个版本。</p></details>
+<details><summary>臻磐里怎么切「高支模监测」和「节点施工交底」？</summary>
+  <p>鼠标停在臻磐上，展开两个选项，点哪个进哪个；下面的「更多施工模块」是筹备中的入口，暂时点不开。</p></details>
+<details><summary>臻算打开是空的 / 没有工程？</summary>
+  <p>第一次启动会自动导入样例数据；如果是老机器，检查 <code>%APPDATA%\ShanhaiHotel\zhensuan</code> 里有没有 <code>projects</code> 目录。你也可以在臻算里自己「打开项目文件」。</p></details>
+<details><summary>工具不见了 / 它说没有工具？</summary>
+  <p>运行桌面快捷方式「臻筑-诊断」，看报告第 2、8 节，多半是运行时目录或权限问题。</p></details>
+<details><summary>Revit 连不上？</summary>
+  <p>确认 Revit 已打开、插件面板已加载、桌面端在运行；三样缺一不可。</p></details>
+
+<h2>更新</h2>
+<details><summary>平台页会自动更新吗？</summary>
+  <p>会。启动时检查一次，有新版本后台下载，下次打开生效；断网时用安装包里的版本，不影响使用。</p></details>
+<details><summary>主程序怎么升级？</summary>
+  <p>装新安装包，装之前退出程序即可。数据不会丢。</p></details>
+
+<h2>性能</h2>
+<details><summary>第一次启动很慢？</summary>
+  <p>第一次要导入样例数据、初始化运行环境，慢一点正常；之后启动会快很多。</p></details>
+<details><summary>3D 场景卡顿？</summary>
+  <p>优先用独显运行；笔记本切到「高性能」电源模式；把窗口拉大比切成小窗口更省。</p></details>
+
+<h2>报障</h2>
+<details><summary>报问题要带什么？</summary>
+  <p>三样：现象与截图、诊断报告（快捷方式「臻筑-诊断」生成）、涉及的工具名或平台名。发到项目组渠道。</p></details>
 </main>
 <footer>© 2026 臻境酒店建造与装修全过程数智协同管理项目组 · <a href="licenses.html">开源许可</a></footer>
 </body></html>
