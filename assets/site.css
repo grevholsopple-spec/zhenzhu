@@ -143,3 +143,36 @@ footer{max-width:1120px;margin:0 auto;padding:26px 28px 40px;color:var(--ink-3);
   .hero .sketch .ink path,.hero .sketch .wash{animation:none;stroke-dashoffset:0;opacity:1}
   .btn{transition:none}
 }
+
+/* ── iOS 式手感：轻、快、跟手 ───────────────────────────── */
+/* 跨页面切换（Chromium 126+ 支持 View Transitions，不支持时自动退化为普通跳转） */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .2s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in .32s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px) scale(.997); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px) scale(.997); } }
+
+/* 卡片入场（JS 加 .reveal，滚动到视口时 .in） */
+.reveal { opacity: 0; transform: translateY(14px); }
+.reveal.in { opacity: 1; transform: none;
+  transition: opacity .5s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1); }
+
+/* 悬停/按压：位移小、回弹快，像触屏 */
+.card { transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease, border-color .3s ease; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -22px rgba(43,58,70,.7); }
+.step, details, .spec { transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease; }
+.step:hover { transform: translateY(-2px); }
+details:hover { border-color: #cdbfa8; }
+.btn:active, .btn.pressed { transform: scale(.97); transition-duration: .09s; }
+.step.pressed, details summary.pressed { transform: scale(.99); }
+nav a, .btn, .choice, details summary { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; border-radius: 2px; }
+/* 触屏上一律不悬停，避免"粘住" */
+@media (hover: none) {
+  .card:hover, .step:hover { transform: none; box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 26px -20px rgba(43,58,70,.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .card, .step, details, .spec, .btn { transition: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
