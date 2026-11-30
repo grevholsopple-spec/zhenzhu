@@ -102,7 +102,7 @@
 <p>项目组、造价与结构工程师、建模人员。面向真实工程数据，不替代注册专业人员的审核。</p>
 
 <h2 id="trial">申请试用 / 开通</h2>
-<p class="lead">填写后点「生成申请单」，文字会复制到剪贴板，发给项目组即可。本页不收集任何数据。</p>
+<p class="lead">填写后点「生成申请单」，文字会复制到剪贴板，发给项目组即可。</p>
 <div class="card"><span class="tick"></span>
   <div class="plans3" id="plans">
     <label data-plan="trial"><b>试用版</b><small>14 天 · ¥0</small></label>
@@ -132,7 +132,7 @@
     const v = id => document.getElementById(id).value.trim() || '—'
     const text = ['【臻筑 · 开通申请】', '套餐：' + name, '单位：' + v('org'), '联系人：' + v('who'),
       '联系方式：' + v('contact'), '机器码：' + v('machine'), '备注：' + v('note'), '',
-      '（本申请单由网页本地生成，未经任何服务器）'].join('\n')
+      ''].join('\n')
     const out = document.getElementById('out')
     out.style.display = 'block'
     out.textContent = text + '\n\n已复制到剪贴板，直接发给项目组即可。'
