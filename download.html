@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>下载 · 臻筑</title>
-<link rel="stylesheet" href="assets/site.css?v=20261130d"></head><body>
+<link rel="stylesheet" href="assets/site.css?v=20261130e"></head><body>
 <header><nav>
   <span class="brand"><img src="assets/app-icon.png" alt="">臻筑</span>
   <a href="index.html">首页</a>
@@ -74,6 +74,19 @@
   <div><b>一机一码</b><span>授权方式</span></div>
 </div>
 
+<h2>下载慢？用分卷并行拉</h2>
+<div class="card"><span class="tick"></span>
+  <p style="margin-top:0">整包 806 MB，国内单线程常只有几百 KB/s。拆成 4 卷后可以放进下载器（IDM / 迅雷 / 浏览器多任务）并行下，通常能快 2–4 倍。</p>
+  <table>
+    <tr><th>第 1 卷</th><td><a href="https://ghfast.top/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.2.2/zhenzhu-0.2.2.part1">zhenzhu-0.2.2.part1</a> · 201.6 MB</td></tr>
+    <tr><th>第 2 卷</th><td><a href="https://ghfast.top/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.2.2/zhenzhu-0.2.2.part2">zhenzhu-0.2.2.part2</a> · 201.6 MB</td></tr>
+    <tr><th>第 3 卷</th><td><a href="https://ghfast.top/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.2.2/zhenzhu-0.2.2.part3">zhenzhu-0.2.2.part3</a> · 201.6 MB</td></tr>
+    <tr><th>第 4 卷</th><td><a href="https://ghfast.top/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.2.2/zhenzhu-0.2.2.part4">zhenzhu-0.2.2.part4</a> · 201.6 MB</td></tr>
+  </table>
+  <p>四卷下到同一个文件夹后，在该文件夹地址栏输入 <code>cmd</code> 回车，执行：</p>
+  <pre class="code">copy /b zhenzhu-0.2.2.part1+zhenzhu-0.2.2.part2+zhenzhu-0.2.2.part3+zhenzhu-0.2.2.part4 zhenzhu-0.2.2-win-x64.exe</pre>
+  <p>合并后核对：<code>certutil -hashfile zhenzhu-0.2.2-win-x64.exe SHA256</code>，应为 <code>0E3E1FBDE3A0B719DEE5A7AB9BFFB1715654F684E8EDE86787BB48377DF4D607</code>。</p>
+</div>
 <h2>装完怎么激活</h2>
 <div class="steps">
   <div class="step"><span class="no">1</span><h3>装包</h3>
