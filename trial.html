@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开通 · 臻筑</title>
+<link rel="stylesheet" href="assets/site.css?v=20261130c">
+<style>
+  .form{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  .form .full{grid-column:1/-1}
+  label{display:flex;flex-direction:column;gap:6px;font-family:var(--sans);font-size:12.5px;letter-spacing:.08em;color:var(--ink-2)}
+  input,select,textarea{border:1px solid var(--rule);background:var(--paper-3);border-radius:2px;padding:10px 12px;
+    font-family:var(--sans);font-size:14px;color:var(--ink);outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--seal)}
+  textarea{min-height:78px;resize:vertical}
+  .plans3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:6px}
+  .plans3 label{border:1px solid var(--rule);background:var(--paper-2);padding:14px;cursor:pointer;gap:4px}
+  .plans3 label.on{border-color:var(--seal);box-shadow:0 12px 26px -22px rgba(178,83,59,.8)}
+  .plans3 b{font-family:var(--serif);font-size:15px;color:var(--ink)}
+  .plans3 small{color:var(--ink-3);font-size:12px}
+  #out{margin-top:16px;padding:16px;border:1px dashed var(--rule);background:var(--paper-2);white-space:pre-wrap;
+    font-family:Consolas,monospace;font-size:12.5px;color:var(--ink-2);display:none}
+  @media (max-width:700px){.form{grid-template-columns:1fr}}
+</style></head><body>
+<header><nav>
+  <span class="brand">臻筑</span>
+  <a href="index.html">首页</a>
+  <a href="download.html">下载</a>
+  <a href="enterprise.html">企业版</a>
+  <a href="manual.html">使用手册</a>
+  <a href="help.html">帮助中心</a>
+  <a href="changelog.html">更新日志</a>
+  <a href="licenses.html">开源许可</a>
+  <a href="privacy.html">隐私</a>
+  <a href="terms.html">协议</a>
+  <a href="contact.html">联系</a>
+</nav></header>
+<main>
+<h1>申请试用 / 开通</h1>
+<p class="lead">试用与开通都走人工确认：提交后项目组一个工作日内联系，确认后发授权码，本机激活即可。</p>
+
+<div class="card"><span class="tick"></span>
+  <h2 style="margin-top:0">选套餐</h2>
+  <div class="plans3" id="plans">
+    <label data-plan="trial"><b>试用版</b><small>14 天 · ¥0</small></label>
+    <label data-plan="pro"><b>专业版</b><small>¥1,980 / 年 · 台</small></label>
+    <label data-plan="enterprise"><b>企业版</b><small>多机 · 按需报价</small></label>
+  </div>
+  <p style="font-size:12.5px;color:var(--ink-3);margin:2px 0 18px">试用期到后自动失效，工程数据保留在本机。试付费：确认套餐后按年预付，可开收据。</p>
+
+  <form id="order" class="form" onsubmit="return false">
+    <label>单位 / 项目组<input id="org" autocomplete="organization" placeholder="例如：山海酒店项目部"></label>
+    <label>联系人<input id="who" autocomplete="name" placeholder="姓名"></label>
+    <label>电话 / 微信<input id="contact" autocomplete="tel" placeholder="方便联系的方式"></label>
+    <label>机器码（装好后激活窗口里有）<input id="machine" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
+    <label class="full">备注<textarea id="note" placeholder="用在哪类项目、几台机器、期望什么时候开始"></textarea></label>
+    <div class="full cta-row">
+      <button class="btn btn-primary" id="submit" type="button">生成申请单</button>
+      <a class="btn btn-ghost" href="download.html">先下载安装包</a>
+    </div>
+  </form>
+  <div id="out"></div>
+  <p style="font-size:12.5px;color:var(--ink-3);margin-top:14px">本页不收集任何数据：点「生成申请单」只在本机生成一段文字，复制后通过微信/邮件发给项目组即可。</p>
+</div>
+</main>
+<footer>© 2026 臻境酒店建造与装修全过程数智协同管理项目组 · <a href="licenses.html">开源许可</a></footer>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search)
+  const wanted = params.get('plan')
+  const labels = [...document.querySelectorAll('#plans label')]
+  const pick = (plan) => labels.forEach(l => l.classList.toggle('on', l.dataset.plan === plan))
+  pick(['trial', 'pro', 'enterprise'].includes(wanted) ? wanted : 'pro')
+  labels.forEach(l => l.addEventListener('click', () => pick(l.dataset.plan)))
+
+  document.getElementById('submit').addEventListener('click', () => {
+    const plan = (labels.find(l => l.classList.contains('on')) ?? labels[0]).dataset.plan
+    const name = { trial: '试用版（14 天）', pro: '专业版（¥1,980/年·台）', enterprise: '企业版（多机，按需报价）' }[plan]
+    const value = (id) => document.getElementById(id).value.trim() || '—'
+    const text = [
+      '【臻筑 · 开通申请】',
+      '套餐：' + name,
+      '单位：' + value('org'),
+      '联系人：' + value('who'),
+      '联系方式：' + value('contact'),
+      '机器码：' + value('machine'),
+      '备注：' + value('note'),
+      '',
+      '（本申请单由网页本地生成，未经任何服务器）',
+    ].join('\n')
+    const out = document.getElementById('out')
+    out.style.display = 'block'
+    out.textContent = text
+    navigator.clipboard?.writeText(text).catch(() => undefined)
+    out.insertAdjacentHTML('beforeend', '\n\n已复制到剪贴板，直接发给项目组即可。')
+  })
+})()
+</script>
+</body></html>

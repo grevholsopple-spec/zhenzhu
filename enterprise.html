@@ -1,0 +1,181 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业版 · 臻筑</title>
+<link rel="stylesheet" href="assets/site.css?v=20261130c">
+<style>
+  /* 企业版页专用：借鉴主流 SaaS 企业页的版式，配色与字体仍用本站的纸墨系统 */
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .trust{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:26px 0;margin:34px 0 10px}
+  .trust p{margin:0 0 16px;font-size:12.5px;letter-spacing:.22em;color:var(--ink-3);font-family:var(--sans)}
+  .logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .logos span{border:1px solid var(--rule);border-radius:2px;padding:12px 14px;text-align:center;color:var(--ink-2);
+    font-family:var(--sans);font-size:13px;letter-spacing:.08em;background:var(--paper-2)}
+  .quote{display:grid;grid-template-columns:1fr;gap:14px}
+  .quote blockquote{margin:0;font-size:16px;line-height:1.9;color:var(--ink)}
+  .quote blockquote::before{content:"“";font-size:34px;line-height:0;color:var(--seal);margin-right:4px;vertical-align:-6px}
+  .metric{font-family:var(--sans);font-size:13px;color:var(--ink-2)}
+  .metric b{font-size:22px;color:var(--seal);font-family:var(--serif);margin-right:6px}
+  .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin-top:12px;font-size:12.5px;
+    color:var(--ink-3);font-family:var(--sans)}
+  .facts b{color:var(--ink-2);font-weight:500}
+  .plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .plan{position:relative;border:1px solid var(--rule);background:var(--paper-3);padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+  .plan.hot{border-color:var(--seal);box-shadow:0 16px 34px -26px rgba(178,83,59,.7)}
+  .plan .badge{position:absolute;top:-11px;left:20px;background:var(--seal);color:#fbf3e6;font-size:11px;
+    letter-spacing:.16em;padding:2px 9px;font-family:var(--sans)}
+  .plan h3{margin:0;font-size:18px;letter-spacing:.08em}
+  .plan .price{font-size:30px;color:var(--ink);font-family:var(--serif)}
+  .plan .price small{font-size:13px;color:var(--ink-3);margin-left:4px}
+  .plan ul{margin:6px 0 12px;padding-left:18px;font-size:13.5px}
+  .plan li{margin:5px 0;color:var(--ink-2)}
+  .plan .btn{margin-top:auto;justify-content:center}
+  .steps3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><nav>
+  <span class="brand">臻筑</span>
+  <a href="index.html">首页</a>
+  <a href="download.html">下载</a>
+  <a href="enterprise.html">企业版</a>
+  <a href="manual.html">使用手册</a>
+  <a href="help.html">帮助中心</a>
+  <a href="changelog.html">更新日志</a>
+  <a href="licenses.html">开源许可</a>
+  <a href="privacy.html">隐私</a>
+  <a href="terms.html">协议</a>
+  <a href="contact.html">联系</a>
+</nav></header>
+<main>
+
+<section class="hero hero-grid">
+  <div>
+    <span class="tag">企业版</span><span class="tag">本地部署</span><span class="tag">离线可用</span>
+    <h1>把一线的判断，<br>交给每个项目组</h1>
+    <p class="lead">臻筑把读图、算量、组价、交底、归档放进同一个工作台，数据留在自己电脑上。一个安装包，覆盖从投标到竣工的日常。</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="trial.html">申请试用</a>
+      <a class="btn btn-ghost" href="download.html">下载桌面端</a>
+    </div>
+  </div>
+  <svg class="sketch" viewBox="0 0 480 340" role="img" aria-label="手绘施工剖面">
+    <g class="wash">
+      <ellipse cx="180" cy="220" rx="150" ry="96" fill="var(--wash-blue)" opacity=".32"/>
+      <ellipse cx="330" cy="250" rx="110" ry="62" fill="var(--wash-sand)" opacity=".5"/>
+    </g>
+    <g fill="none" stroke="#2b3a46" stroke-width="1.05" stroke-linecap="round" opacity=".9">
+      <path d="M254 300 v-10 M254 292 l-4 -7 M254 292 l4 -7 M251 300 h6"/>
+      <path d="M30 300 h420" stroke-width="1.1"/>
+    </g>
+    <g stroke="#8a96a1" stroke-width=".7" opacity=".45">
+      <path d="M42 300 l-8 12 M66 300 l-8 12 M90 300 l-8 12 M114 300 l-8 12 M138 300 l-8 12 M162 300 l-8 12 M186 300 l-8 12 M210 300 l-8 12 M234 300 l-8 12 M258 300 l-8 12 M282 300 l-8 12 M306 300 l-8 12 M330 300 l-8 12 M354 300 l-8 12 M378 300 l-8 12 M402 300 l-8 12 M426 300 l-8 12"/>
+    </g>
+    <g class="ink">
+      <path pathLength="1" d="M72 300 V176 H196 V300"/>
+      <path pathLength="1" d="M72 214 H196 M72 254 H196"/>
+      <path pathLength="1" d="M86 192 h22 M120 192 h22 M154 192 h22 M86 232 h22 M120 232 h22 M154 232 h22"/>
+      <path pathLength="1" d="M124 300 V276 a10 10 0 0 1 20 0 V300"/>
+      <path pathLength="1" d="M68 176 H200 M68 170 H200"/>
+      <path pathLength="1" d="M56 300 V132 M100 300 V132 M144 300 V132 M188 300 V132"/>
+      <path pathLength="1" d="M56 176 H188 M56 218 H188 M56 260 H188"/>
+      <path pathLength="1" d="M56 176 L100 132 M100 176 L144 132 M144 176 L188 132"/>
+      <path pathLength="1" d="M330 300 V56 M300 56 H434"/>
+      <path pathLength="1" d="M324 286 L336 266 M336 286 L324 266 M324 246 L336 226 M336 246 L324 226 M324 206 L336 186 M336 206 L324 186"/>
+      <path pathLength="1" d="M372 56 L384 68 M396 56 L408 68 M420 56 L430 66"/>
+      <path pathLength="1" d="M330 56 L302 74 M408 56 V140"/>
+      <path pathLength="1" d="M396 140 h26 v10 h-26 z"/>
+    </g>
+  </svg>
+</section>
+
+<div class="trust">
+  <p>已经在这些场景里上岗</p>
+  <div class="logos">
+    <span>酒店精装项目</span><span>结构与高支模</span><span>机电与暖通比选</span><span>投标与结算</span><span>工程档案归档</span>
+  </div>
+</div>
+
+<h2>他们用它做了什么</h2>
+<div class="grid">
+  <div class="card"><span class="tick"></span>
+    <div class="quote">
+      <blockquote>投标前一周要出量、组价、交底三套东西，以前三个人各做各的，现在一个人从清单走到交底。</blockquote>
+      <div class="metric"><b>1485</b>条清单，组价与确认一次走完</div>
+      <div class="facts"><span><b>行业</b> 公共建筑</span><span><b>规模</b> 中型项目</span><span><b>用到</b> 臻算 · 臻磐</span><span><b>方式</b> 本机离线</span></div>
+    </div>
+  </div>
+  <div class="card"><span class="tick"></span>
+    <div class="quote">
+      <blockquote>高支模方案以前靠经验和图纸对，现在能在屏幕上把搭设、浇筑、报警走一遍，交底会短了一半。</blockquote>
+      <div class="metric"><b>30.12 m</b>支架高度，关键点逐个过</div>
+      <div class="facts"><span><b>行业</b> 酒店工程</span><span><b>规模</b> 大型</span><span><b>用到</b> 臻磐</span><span><b>方式</b> 本机离线</span></div>
+    </div>
+  </div>
+  <div class="card"><span class="tick"></span>
+    <div class="quote">
+      <blockquote>规范、图纸、签证、验收资料全在一个工程下归档，翻旧账不用再问人。</blockquote>
+      <div class="metric"><b>6</b>个工程、4 套定额库在库</div>
+      <div class="facts"><span><b>行业</b> 工程管理</span><span><b>规模</b> 多项目并行</span><span><b>用到</b> 臻帙</span><span><b>方式</b> 本机离线</span></div>
+    </div>
+  </div>
+</div>
+
+<h2>一个工作台，五个专业</h2>
+<div class="grid">
+  <div class="card"><span class="tick"></span><span class="tag">设计</span><h3>臻境</h3><p>装修设计与图算：实景漫游、图纸出量、计算书联动。</p></div>
+  <div class="card"><span class="tick"></span><span class="tag">施工</span><h3>臻磐</h3><p>节点施工交底，高支模监测与浇筑全过程模拟。</p></div>
+  <div class="card"><span class="tick"></span><span class="tag">机电</span><h3>臻恒</h3><p>八类空调系统同屏比选，能耗与投资一目了然。</p></div>
+  <div class="card"><span class="tick"></span><span class="tag">造价</span><h3>臻算</h3><p>清单导入、套定额、换价换量，出计价报表。</p></div>
+  <div class="card"><span class="tick"></span><span class="tag">档案</span><h3>臻帙</h3><p>规范全文检索，工程文件按抽屉归档。</p></div>
+  <div class="card"><span class="tick"></span><span class="tag">底座</span><h3>本机 AI</h3><p>读图、算量、组价、汇报，全部在本地完成。</p></div>
+</div>
+
+<h2>为什么敢放进项目里</h2>
+<div class="grid">
+  <div class="card"><span class="tick"></span><h3>数据不出门</h3><p>工程数据、清单、定额库都在本机目录，不经过项目组服务器，断网可用。</p></div>
+  <div class="card"><span class="tick"></span><h3>结论可追溯</h3><p>每条结论带来源：哪张图、哪条规范、哪一版清单。</p></div>
+  <div class="card"><span class="tick"></span><h3>一机一码</h3><p>授权与机器绑定，可设有效期，可随时回收。</p></div>
+  <div class="card"><span class="tick"></span><h3>更新可控</h3><p>平台页热更、主程序可选更新，版本由项目组掌握。</p></div>
+</div>
+
+<h2>价格</h2>
+<div class="plans">
+  <div class="plan">
+    <h3>试用版</h3>
+    <div class="price">¥0<small>/ 14 天</small></div>
+    <ul><li>五个平台全功能</li><li>样例数据与知识库</li><li>1 台机器</li><li>到期自动失效</li></ul>
+    <a class="btn btn-ghost" href="trial.html?plan=trial">申请试用</a>
+  </div>
+  <div class="plan hot">
+    <span class="badge">多数项目组选这个</span>
+    <h3>专业版</h3>
+    <div class="price">¥1,980<small>/ 年 · 台</small></div>
+    <ul><li>五个平台全功能</li><li>平台页持续更新</li><li>1 台机器，可续期</li><li>工程档案与知识库本地存储</li></ul>
+    <a class="btn btn-primary" href="trial.html?plan=pro">立即开通</a>
+  </div>
+  <div class="plan">
+    <h3>企业版</h3>
+    <div class="price">按需<small> · 多机部署</small></div>
+    <ul><li>多台机器统一授权</li><li>到期提醒与台账</li><li>随包样例数据定制</li><li>现场培训与交付支持</li></ul>
+    <a class="btn btn-ghost" href="trial.html?plan=enterprise">联系开通</a>
+  </div>
+</div>
+<p style="font-size:13px;color:var(--ink-3)">试用与开通都走人工确认：提交后项目组会在一个工作日内联系，确认后发授权码，本机激活即可。</p>
+
+<h2>常见问题</h2>
+<details><summary>要先装环境吗？</summary><p>不用。安装包装好即可，运行时、依赖、样例数据都在包里；首次启动会慢一点。</p></details>
+<details><summary>能不能只买一个平台？</summary><p>目前整包授权，五个平台一起给。需要单独模块可以谈。</p></details>
+<details><summary>换电脑怎么办？</summary><p>授权绑机器。新机器打开会显示新机器码，发过来换一个授权码即可。</p></details>
+<details><summary>试用期到了会怎样？</summary><p>授权到期后无法进入主界面，工程数据仍在本机，续期后继续用。</p></details>
+
+<h2>准备好就开工</h2>
+<p>先装、先用、再决定。装完把机器码发过来，我们发试用授权。</p>
+<div class="cta-row">
+  <a class="btn btn-primary" href="download.html">下载安装包</a>
+  <a class="btn btn-ghost" href="trial.html">申请试用 / 开通</a>
+</div>
+
+</main>
+<footer>© 2026 臻境酒店建造与装修全过程数智协同管理项目组 · <a href="licenses.html">开源许可</a></footer>
+<script src="assets/site.js?v=20261130b" defer></script>
+</body></html>
