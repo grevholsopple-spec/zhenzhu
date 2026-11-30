@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>首页 · 臻筑</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<title>臻筑 · 建筑全过程的 AI 助手</title>
+<link rel="stylesheet" href="assets/site.css"></head><body>
 <header><nav>
   <span class="brand">臻筑</span>
   <a href="index.html">首页</a>
@@ -14,16 +15,91 @@
   <a href="contact.html">联系</a>
 </nav></header>
 <main>
-<h1>臻筑</h1>
-<p>面向建筑工程全过程的 AI 助手：读图纸、算结构、组价、出汇报、操作电脑。数据在本机，结论可追溯到构件与文件。</p>
+
+<section class="hero">
+  <div>
+    <span class="tag">建筑全过程</span><span class="tag">本地部署</span><span class="tag">离线可用</span>
+    <h1>把图纸、算式和交底<br>画在同一张纸上</h1>
+    <p class="lead">臻筑是面向建筑工程全过程的助手：读图、算结构、组价、出汇报、操作电脑。数据留在本机，每条结论都能追到构件和依据。</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="download.html">下载桌面端</a>
+      <a class="btn btn-ghost" href="manual.html">先看使用手册 →</a>
+    </div>
+  </div>
+
+  <!-- 手绘剖面：楼体、塔吊、树、人、尺寸线 -->
+    <svg class="sketch" viewBox="0 0 560 420" role="img" aria-label="手绘建筑剖面与塔吊">
+    <g class="wash">
+      <ellipse cx="300" cy="250" rx="190" ry="140" fill="var(--wash-blue)" opacity=".34"/>
+      <ellipse cx="120" cy="300" rx="100" ry="66" fill="var(--wash-green)" opacity=".42"/>
+      <ellipse cx="470" cy="320" rx="86" ry="52" fill="var(--wash-sand)" opacity=".55"/>
+    </g>
+
+    <g fill="none" stroke="#2b3a46" stroke-width="1.05" stroke-linecap="round" opacity=".9">
+      <path d="M246 356 v-9 M246 349 l-4 -6 M246 349 l4 -6 M243 356 h6"/>
+      <path d="M332 356 v-8 M332 350 l-3 -5 M332 350 l3 -5 M330 356 h4"/>
+      <path d="M96 96 q6 -5 12 0 M112 88 q5 -4 10 0 M126 99 q5 -4 10 0" stroke-width="1"/>
+      <path d="M40 372 h480" stroke-width="1.1"/>
+      <path d="M40 379 h480" stroke-width=".7" opacity=".4"/>
+    </g>
+    <g stroke="#8a96a1" stroke-width=".7" opacity=".45">
+      <path d="M52 372 l-8 12 M76 372 l-8 12 M100 372 l-8 12 M124 372 l-8 12 M148 372 l-8 12 M172 372 l-8 12 M196 372 l-8 12 M220 372 l-8 12 M244 372 l-8 12 M268 372 l-8 12 M292 372 l-8 12 M316 372 l-8 12 M340 372 l-8 12 M364 372 l-8 12 M388 372 l-8 12 M412 372 l-8 12 M436 372 l-8 12 M460 372 l-8 12 M484 372 l-8 12 M508 372 l-8 12"/>
+    </g>
+
+    <g class="ink">
+      <path pathLength="1" d="M210 372 V150 H392 V372"/>
+      <path pathLength="1" d="M210 196 H392 M210 240 H392 M210 284 H392 M210 328 H392"/>
+      <path pathLength="1" d="M226 172 h26 M268 172 h26 M310 172 h26 M352 172 h26"/>
+      <path pathLength="1" d="M226 216 h26 M268 216 h26 M310 216 h26 M352 216 h26"/>
+      <path pathLength="1" d="M226 260 h26 M268 260 h26 M310 260 h26 M352 260 h26"/>
+      <path pathLength="1" d="M226 304 h26 M268 304 h26 M310 304 h26 M352 304 h26"/>
+      <path pathLength="1" d="M282 372 V344 a18 18 0 0 1 36 0 V372"/>
+      <path pathLength="1" d="M206 150 H396 M206 144 H396 M300 144 V128 h34 V144"/>
+      <path pathLength="1" d="M210 150 L196 136 M392 150 L406 136"/>
+      <path pathLength="1" d="M210 118 H392 M210 112 V124 M392 112 V124"/>
+      <path pathLength="1" d="M456 372 V124 M430 124 H524"/>
+      <path pathLength="1" d="M450 348 L462 328 M462 348 L450 328 M450 308 L462 288 M462 308 L450 288 M450 268 L462 248 M462 268 L450 248 M450 228 L462 208 M462 228 L450 208 M450 188 L462 168 M462 188 L450 168"/>
+      <path pathLength="1" d="M470 124 L482 136 M494 124 L506 136 M504 124 L516 136"/>
+      <path pathLength="1" d="M456 124 L430 140 M508 124 V196 M500 196 h16 M508 196 v10"/>
+      <path pathLength="1" d="M70 320 q-4 -12 6 -16 M78 304 q0 -12 12 -14 M94 292 q8 -8 20 -4 M116 290 q12 0 14 12 M132 302 q6 8 0 14 M70 330 q-2 8 6 12"/>
+      <path pathLength="1" d="M104 372 V324"/>
+      <path pathLength="1" d="M150 338 q-4 -10 6 -14 M160 326 q2 -10 14 -10 M176 318 q10 0 12 10 M188 330 q4 8 -2 12 M150 346 q-2 6 4 10"/>
+      <path pathLength="1" d="M166 372 V344"/>
+      <path pathLength="1" d="M186 360 q-2 -8 6 -10 M194 350 q4 -8 12 -6 M204 346 q8 2 6 10 M186 368 q-2 6 4 8"/>
+      <path pathLength="1" d="M196 372 V362"/>
+    </g>
+    <text x="301" y="110" font-family="Georgia,serif" font-size="11" fill="#5c6b78" text-anchor="middle">30.12 m</text>
+  </svg>
+</section>
+
+<hr>
+
+<h2>四个方向，一套数据</h2>
 <div class="grid">
-  <div class="card"><span class="tag">建筑</span><h2>读图与核对</h2><p>DXF 图纸抽取构件编号、图层与块；两版构件差异核对，每条结论带来源。</p></div>
-  <div class="card"><span class="tag">造价</span><h2>组价与取费</h2><p>定额换算、清单组价、山东 2022/2025 两套取费链，金额由引擎计算。</p></div>
-  <div class="card"><span class="tag">结构</span><h2>确定性计算</h2><p>楼板承载、模板支架、截面速判、钢梁，出带条文号的计算书。</p></div>
-  <div class="card"><span class="tag">交付</span><h2>汇报与文档</h2><p>按设计系统生成 16:9 汇报 PPT；Word/Excel/PDF 走 Office 引擎。</p></div>
+  <div class="card"><span class="tick"></span><span class="tag">建筑</span><h3>读图与核对</h3>
+    <p>DXF 图纸抽取构件编号、图层与块；两版构件差异核对，每条结论带来源。</p></div>
+  <div class="card"><span class="tick"></span><span class="tag">造价</span><h3>组价与取费</h3>
+    <p>定额换算、清单组价、山东 2022/2025 两套取费链，金额由引擎算，不靠估。</p></div>
+  <div class="card"><span class="tick"></span><span class="tag">结构</span><h3>确定性计算</h3>
+    <p>楼板承载、模板支架、截面速判、钢梁，出带条文号的计算书。</p></div>
+  <div class="card"><span class="tick"></span><span class="tag">交付</span><h3>汇报与文档</h3>
+    <p>按设计系统生成 16:9 汇报，Word／Excel／PDF 走 Office 引擎，格式不乱。</p></div>
 </div>
+
+<h2>五个平台，一个入口</h2>
+<div class="card"><span class="tick"></span>
+  <table>
+    <tr><th>臻境</th><td>装修设计与图算：实景漫游、图纸出量、计算书联动。</td></tr>
+    <tr><th>臻磐</th><td>施工交底：节点工序预演；高支模监测与浇筑全过程模拟。</td></tr>
+    <tr><th>臻恒</th><td>空调系统对比：八大系统同屏比选，能耗与投资一目了然。</td></tr>
+    <tr><th>臻算</th><td>清单与组价：导入清单、套定额、换价换量，出计价报表。</td></tr>
+    <tr><th>臻帙</th><td>工程档案：规范全文检索，项目文件按抽屉归档。</td></tr>
+  </table>
+</div>
+
 <h2>适合谁</h2>
 <p>项目组、造价与结构工程师、建模人员。面向真实工程数据，不替代注册专业人员的审核。</p>
+
 </main>
-<footer>本平台基于开源项目 DeepSeek Harness（MIT 许可）开发 · <a href="licenses.html">开源许可</a></footer>
+<footer>© 2026 臻境酒店建造与装修全过程数智协同管理项目组 · <a href="licenses.html">开源许可</a></footer>
 </body></html>
