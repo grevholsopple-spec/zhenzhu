@@ -1,6 +1,6 @@
 {
+  "notes": "随包浏览器技能；样例数据只保留演示工程；自我介绍与主界面文案更新；主程序支持应用内更新。",
+  "sha256": "B2D53B74332232CF3DB5BE8C3C8F3D2C070A856B7045A03B0902433739F9D2FE",
   "version": "0.2.2-rc.1",
-  "sha256": "0E3E1FBDE3A0B719DEE5A7AB9BFFB1715654F684E8EDE86787BB48377DF4D607",
-  "notes": "自我介绍与主界面文案更新；臻帑抽屉版；创始人显示；知识库自动建库与自动入库；主程序支持应用内更新。",
   "url": "https://ghfast.top/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.2.2/zhenzhu-0.2.2-win-x64.exe"
 }
