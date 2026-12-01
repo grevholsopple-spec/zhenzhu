@@ -1,6 +1,9 @@
 {
-  "version": "0.2.4",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.2.4/zhenzhu-0.2.4-win-x64.exe",
-  "sha256": "FDC937F5EE31F62CD808F93FDCC68D08AC19C8BF49DEDC6F828708DF34807A2E",
-  "notes": "臻筑 0.2.4 先遣版，本次验证应用内更新。安装后可在臻筑中继续使用。"
+  "version": "0.2.5",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.2.5/zhenzhu-0.2.5-win-x64.exe",
+  "sha256": "82d566b1f4f40f749a436c5c5144b94594343720bc9abf90b73e91b1b41e9fd7",
+  "size": 847290252,
+  "notes": "臻筑 0.2.5：全新侧栏（左侧图标栏 + 项目/最近两栏）和会话顶栏分段切换；新增「操作窗口」技能，可读取并操作桌面软件（中望CAD 等），控制时有光圈、标签和停止按钮，Esc 随时叫停；浏览器控制加上同款指针、页面光圈和停止按钮；应用内更新签名校验、断点续传和国内加速线路；随包带齐全部技能。",
+  "sig": "pLLDY18O0isFrSIkk8H2YepVmSUVen-UVgW1nr5D_86fc_jCTR50WA6MPyLJ2DH8B_rki3_ponBpBMpwE9I2Cg",
+  "publishedAt": "2026-12-01T04:59:12.740Z"
 }

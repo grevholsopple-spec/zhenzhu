@@ -1,8 +1,9 @@
 {
-  "version": "20261130-2",
+  "version": "20261130-3",
   "file": "platforms.bin",
-  "sha256": "7a0f541743d8b5438a0a6dc002e5638f09bf975d110965e2dcd1381568c79826",
-  "size": 8750779,
-  "files": 21,
-  "publishedAt": "2026-11-30T05:09:49.759Z"
+  "sha256": "c1e2b6f8504a4afc71e7e7a1f5d6ade1290babfe73b67e2bec8b420d07ef3e68",
+  "size": 8750750,
+  "sig": "DhySNIxMShtwQ0dRP2BqiT72cuyUMVBUOfHTNKJMrkXOuo8AvuGisXauUjUbQmP5ro1MCSXZ4mwuacbgdQWsAg",
+  "files": 22,
+  "publishedAt": "2026-12-01T03:08:08.351Z"
 }
