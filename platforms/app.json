@@ -1,9 +1,9 @@
 {
-  "version": "0.2.9",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.2.9/zhenzhu-0.2.9-win-x64.exe",
-  "sha256": "44f7fa551d6ed3c2aff1edf56beb17bea50fe186c5568f5a932a76429ae68e7c",
-  "size": 840612979,
-  "notes": "臻筑0.2.9 电脑操控预览版本。本次预览交付安全加固，更新安装包检查和版权提示，减少随包分发的内部工程资料与开发文件。",
-  "sig": "F07WlEG98dtRYz8QpW_mQpYW_2Fbx2C994-GVh7Fps3q-Ai-pH_m-V6z88i80KxJJfQatF95M2zWsv-T5VhuDA",
-  "publishedAt": "2026-12-01T07:37:57.486Z"
+  "version": "0.3.6",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.3.6/zhenzhu-0.3.6-win-x64.exe",
+  "sha256": "5ec47649c792d9a29f01a9ddf18869ce2a86b7e4ae0ba9d2b008fd5bedb81f71",
+  "size": 840615673,
+  "notes": "臻筑 v0.3.6。支持在本机保存、复用和删除用户确认的工作偏好，改进多步工程任务的工具选择和结果核对。臻算共享资料将在授权服务上线后开放。",
+  "sig": "6JmlfnzzXN6W4N8nsBTDmhfmM_4ix-qEYCcEaG8MqTwA-Iaod_0dGWMx4F7oyVQH_V9FuBr_hC5WV7dckDIyBQ",
+  "publishedAt": "2026-12-01T15:11:23.175Z"
 }
