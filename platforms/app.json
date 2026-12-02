@@ -1,9 +1,9 @@
 {
-  "version": "0.4.0",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.4.0/zhenzhu-0.4.0-win-x64.exe",
-  "sha256": "bf6d31ad4bbe8416bf73f9d23d85a5dc3dca38937b67e499e5d200ab00523b81",
-  "size": 847012056,
-  "notes": "0.4.0：语音合成3.0在线音色（每人在语音设置里填自己的豆包Key、自选音色并试听，无Key或断网用本地音色）；挂后台喊唤醒词窗口自动弹出并进入通话；回答朗读断句更自然；全部功能对所有人开放（激活与代码保护保留）；更新页面重做。",
-  "sig": "UOhHBYZ6-fvIUvBADMzNSRUEuZOOBDv0Ahosw44BosWI1gdLbkqyI9nte7rClAZYTzo0yfm1IjPoxH1w7RP-CQ",
-  "publishedAt": "2026-12-02T00:47:10.145Z"
+  "version": "0.4.2",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.4.2/zhenzhu-0.4.2-win-x64.exe",
+  "sha256": "7be94e3dc2d4e7825da79bdc19d4e4593671b09cdbed45d14006a9df6b2a22e5",
+  "size": 847013278,
+  "notes": "0.4.2：修复收不到更新（多条国内线路读取更新信息，挂托盘每4小时自动检查）；修复更新下载到一半失败（断点续传不再丢进度、自动换线路重试）；语音唤醒：没有输入框的页面也能喊、旁边有人说话也能喊、可自定义唤醒后回答、去掉等待时的提示语。",
+  "sig": "SnfFbWrDl_QktrEPLVjo_oCGTwiX8znDiuwKnC3FlxdfOcOQPjeqM4vuCM9v3QiFHPG0O937iT4rKHabWf4uDA",
+  "publishedAt": "2026-12-02T02:09:35.189Z"
 }
