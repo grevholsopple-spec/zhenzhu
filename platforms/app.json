@@ -1,9 +1,9 @@
 {
-  "version": "0.5.1",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.5.1/zhenzhu-0.5.1-win-x64.exe",
-  "sha256": "669029cee4fe7e0fe9eb0a5b7ef5843c8062bff0993081f69d1e01b75d67e9cc",
-  "size": 840671024,
-  "notes": "写作台新增六种体裁、稿纸预览、事实审校和分段提词。优化专业技能接力，写入前核对执行状态。",
-  "sig": "bBS5z3wshnzv5i4cY3qaGYG8w-BS8ga_6u_FfZTp1Ghp9y_GsnhqOGQ2nRTn3JSS9L5aRRNJavpgAokFCxDRDA",
-  "publishedAt": "2026-12-02T11:54:06.785Z"
+  "version": "0.5.6",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.5.6/zhenzhu-0.5.6-win-x64.exe",
+  "sha256": "8bb92a990cc943e613a70cf9f57c9073d5a4046cc554e33af4c23f44fb376a6a",
+  "size": 849879139,
+  "notes": "全平台换用宋体，新封面「见微知著」；启动欢迎页、更新弹窗、激活窗口重新设计；托盘图标跟随系统明暗；Ctrl+Alt+Z 显示/隐藏窗口；后台挂着也能自动更新，下载前先通知",
+  "sig": "S0iJkbmNkyfqrPmdjiaGVwSF_VOb0svF_ljvfqlIGpd_-lwCsX5SHoWpPizrjaBgw-B_EUt22wJjW6y-1N0XBA",
+  "publishedAt": "2026-12-02T13:09:24.206Z"
 }
