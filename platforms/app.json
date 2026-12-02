@@ -1,9 +1,9 @@
 {
-  "version": "0.4.5",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.4.5/zhenzhu-0.4.5-win-x64.exe",
-  "sha256": "f6a9c638df445d159b81746c4525322d1e31dca80b7e0f5bbdecb1df32a55573",
-  "size": 840630943,
-  "notes": "臻恒移除副标题并记住建筑类型，浏览器点击前会重新核对目标。修复下载页显示旧版本。安装 v0.4.5 后，应用内后续更新会优先复用本地上一版安装包，只下载变化的数据。",
-  "sig": "uVglFJuPuHNM_FaXuceYJmABR5QiRW3LMaKfvtn4D9VhD9qt6ib6DXu_REZKPJVKuPGQTapgbwk19Go6NaL8Cw",
-  "publishedAt": "2026-12-02T10:00:13.936Z"
+  "version": "0.5.1",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.5.1/zhenzhu-0.5.1-win-x64.exe",
+  "sha256": "669029cee4fe7e0fe9eb0a5b7ef5843c8062bff0993081f69d1e01b75d67e9cc",
+  "size": 840671024,
+  "notes": "写作台新增六种体裁、稿纸预览、事实审校和分段提词。优化专业技能接力，写入前核对执行状态。",
+  "sig": "bBS5z3wshnzv5i4cY3qaGYG8w-BS8ga_6u_FfZTp1Ghp9y_GsnhqOGQ2nRTn3JSS9L5aRRNJavpgAokFCxDRDA",
+  "publishedAt": "2026-12-02T11:54:06.785Z"
 }
