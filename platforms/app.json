@@ -1,9 +1,9 @@
 {
-  "version": "0.3.6",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.3.6/zhenzhu-0.3.6-win-x64.exe",
-  "sha256": "5ec47649c792d9a29f01a9ddf18869ce2a86b7e4ae0ba9d2b008fd5bedb81f71",
-  "size": 840615673,
-  "notes": "臻筑 v0.3.6。支持在本机保存、复用和删除用户确认的工作偏好，改进多步工程任务的工具选择和结果核对。臻算共享资料将在授权服务上线后开放。",
-  "sig": "6JmlfnzzXN6W4N8nsBTDmhfmM_4ix-qEYCcEaG8MqTwA-Iaod_0dGWMx4F7oyVQH_V9FuBr_hC5WV7dckDIyBQ",
-  "publishedAt": "2026-12-01T15:11:23.175Z"
+  "version": "0.4.0",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.4.0/zhenzhu-0.4.0-win-x64.exe",
+  "sha256": "bf6d31ad4bbe8416bf73f9d23d85a5dc3dca38937b67e499e5d200ab00523b81",
+  "size": 847012056,
+  "notes": "0.4.0：语音合成3.0在线音色（每人在语音设置里填自己的豆包Key、自选音色并试听，无Key或断网用本地音色）；挂后台喊唤醒词窗口自动弹出并进入通话；回答朗读断句更自然；全部功能对所有人开放（激活与代码保护保留）；更新页面重做。",
+  "sig": "UOhHBYZ6-fvIUvBADMzNSRUEuZOOBDv0Ahosw44BosWI1gdLbkqyI9nte7rClAZYTzo0yfm1IjPoxH1w7RP-CQ",
+  "publishedAt": "2026-12-02T00:47:10.145Z"
 }
