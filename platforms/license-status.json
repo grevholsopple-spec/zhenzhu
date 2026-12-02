@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "serial": 1,
+  "issuedAt": "2026-12-02T15:06:08.005Z",
+  "validUntil": "2027-01-01T15:06:08.005Z",
+  "minVersion": "",
+  "revoked": [],
+  "restrictions": {},
+  "sig": "eTrz1BZWH_-k_FBAEM7EcfTbS8mRv6yebFCgtkKKrpAfS0FdHmN5RC5Tbjznq1i00eiXBSmkB0IeHQOGhLYzAA"
+}
