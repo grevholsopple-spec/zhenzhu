@@ -23,10 +23,10 @@
     <h1>下载臻筑</h1>
     <p class="lead">一个安装包，五个专业平台、语音、Office 转换和工地数据一起带走。装完用授权码激活，之后不联网也能用。</p>
     <div class="actions">
-      <a class="btn btn-primary" href="https://ghfast.top/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.4.2/zhenzhu-0.4.2-win-x64.exe">下载安装包 <small><span data-zz-ver>0.4.2</span> · <span data-zz-size>808 MB</span></small></a>
+      <a class="btn btn-primary" href="https://ghfast.top/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.4.5/zhenzhu-0.4.5-win-x64.exe">下载安装包 <small><span data-zz-ver>0.4.5</span> · <span data-zz-size>802 MB</span></small></a>
       <a class="btn btn-ghost" href="changelog.html">更新日志 →</a>
     </div>
-    <p style="font-size:12.5px;color:var(--ink-3);margin-top:10px">国内建议走上面的加速线路，支持断点续传（可用迅雷/IDM）。其他线路：<a href="https://gh-proxy.com/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.4.2/zhenzhu-0.4.2-win-x64.exe" id="m2">gh-proxy</a> · <a href="https://ghproxy.net/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.4.2/zhenzhu-0.4.2-win-x64.exe" id="m3">ghproxy</a> · <a href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.4.2/zhenzhu-0.4.2-win-x64.exe" id="m1">GitHub 原链</a></p>
+    <p style="font-size:12.5px;color:var(--ink-3);margin-top:10px">国内建议走上面的加速线路，支持断点续传（可用迅雷/IDM）。其他线路：<a href="https://gh-proxy.com/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.4.5/zhenzhu-0.4.5-win-x64.exe" id="m2">gh-proxy</a> · <a href="https://ghproxy.net/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.4.5/zhenzhu-0.4.5-win-x64.exe" id="m3">ghproxy</a> · <a href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.4.5/zhenzhu-0.4.5-win-x64.exe" id="m1">GitHub 原链</a></p>
     <div hidden>
     </div>
   </div>
@@ -68,7 +68,7 @@
 </section>
 
 <div class="spec">
-  <div><b data-zz-ver>0.4.2</b><span>版本</span></div>
+  <div><b data-zz-ver>0.4.5</b><span>版本</span></div>
   <div><b>808 MB</b><span>安装包大小</span></div>
   <div><b>Windows 10 / 11</b><span>x64 系统</span></div>
   <div><b>一机一码</b><span>授权方式</span></div>
@@ -98,9 +98,9 @@
   <section class="card"><span class="tick"></span>
     <h2 style="margin-top:0">文件信息</h2>
     <table>
-      <tr><th>版本</th><td><span data-zz-ver>0.4.2</span>（臻筑）</td></tr>
-      <tr><th>文件</th><td data-zz-file>zhenzhu-0.4.2-win-x64.exe</td></tr>
-      <tr><th>大小</th><td>808 MB</td></tr>
+      <tr><th>版本</th><td><span data-zz-ver>0.4.5</span>（臻筑）</td></tr>
+      <tr><th>文件</th><td data-zz-file>zhenzhu-0.4.5-win-x64.exe</td></tr>
+      <tr><th>大小</th><td data-zz-size>802 MB</td></tr>
       <tr><th>系统</th><td>Windows 10 / 11 x64</td></tr>
       <tr><th>数据目录</th><td><code>%APPDATA%\ShanhaiHotel</code></td></tr>
       <tr><th>SHA256</th><td><code>5EC47649C792D9A29F01A9DDF18869CE2A86B7E4AE0BA9D2B008FD5BEDB81F71</code></td></tr>
@@ -127,18 +127,30 @@
 <footer>© 2026 臻境酒店建造与装修全过程数智协同管理项目组 · <a href="licenses.html">开源许可</a></footer>
 <script src="assets/site.js?v=20261130d" defer></script>
 <script>
-// 版本号和下载地址以 platforms/app.json 为准（发版脚本生成），页面写死的只是离线兜底。
-fetch('platforms/app.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(app => {
-  if (!app || typeof app.version !== 'string' || typeof app.url !== 'string') return
-  const prefix = 'https://github.com/grevholsopple-spec/zhenzhu/releases/download/'
-  if (!app.url.startsWith(prefix)) return
+// 保留发布页内置的版本下限，旧缓存不能把下载入口切回旧包。
+(() => {
+const parseVersion = value => typeof value === 'string' && /^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(value)
+  ? value.split('.').map(Number) : null
+const pageVersion = parseVersion(document.querySelector('[data-zz-ver]')?.textContent.trim())
+const prefix = 'https://github.com/grevholsopple-spec/zhenzhu/releases/download/'
+fetch('platforms/app.json?release=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(app => {
+  const version = parseVersion(app?.version)
+  if (!version || !pageVersion) return
+  const firstDifference = version.findIndex((value, index) => value !== pageVersion[index])
+  if (firstDifference >= 0 && version[firstDifference] < pageVersion[firstDifference]) return
+  const file = 'zhenzhu-' + app.version + '-win-x64.exe'
+  if (app.url !== prefix + 'v' + app.version + '/' + file || !/^[a-f0-9]{64}$/i.test(app.sha256 ?? '')) return
   document.querySelectorAll('[data-zz-ver]').forEach(el => { el.textContent = app.version })
-  document.querySelectorAll('[data-zz-file]').forEach(el => { el.textContent = app.url.split('/').pop() })
-  if (typeof app.size === 'number') document.querySelectorAll('[data-zz-size]').forEach(el => { el.textContent = Math.round(app.size / 1048576) + ' MB' })
+  document.querySelectorAll('[data-zz-file]').forEach(el => { el.textContent = file })
+  document.querySelectorAll('[data-zz-sha]').forEach(el => { el.textContent = app.sha256.toUpperCase() })
+  if (typeof app.size === 'number' && Number.isFinite(app.size) && app.size > 0) {
+    document.querySelectorAll('[data-zz-size]').forEach(el => { el.textContent = Math.round(app.size / 1048576) + ' MB' })
+  }
   document.querySelectorAll('a[href*="/releases/download/"]').forEach(a => {
     const at = a.href.indexOf(prefix)
     if (at >= 0) a.href = a.href.slice(0, at) + app.url
   })
 }).catch(() => {})
+})()
 </script>
 </body></html>

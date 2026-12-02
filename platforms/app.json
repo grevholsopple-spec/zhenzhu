@@ -1,9 +1,9 @@
 {
-  "version": "0.4.2",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.4.2/zhenzhu-0.4.2-win-x64.exe",
-  "sha256": "7be94e3dc2d4e7825da79bdc19d4e4593671b09cdbed45d14006a9df6b2a22e5",
-  "size": 847013278,
-  "notes": "0.4.2：修复收不到更新（多条国内线路读取更新信息，挂托盘每4小时自动检查）；修复更新下载到一半失败（断点续传不再丢进度、自动换线路重试）；语音唤醒：没有输入框的页面也能喊、旁边有人说话也能喊、可自定义唤醒后回答、去掉等待时的提示语。",
-  "sig": "SnfFbWrDl_QktrEPLVjo_oCGTwiX8znDiuwKnC3FlxdfOcOQPjeqM4vuCM9v3QiFHPG0O937iT4rKHabWf4uDA",
-  "publishedAt": "2026-12-02T02:09:35.189Z"
+  "version": "0.4.5",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.4.5/zhenzhu-0.4.5-win-x64.exe",
+  "sha256": "f6a9c638df445d159b81746c4525322d1e31dca80b7e0f5bbdecb1df32a55573",
+  "size": 840630943,
+  "notes": "臻恒移除副标题并记住建筑类型，浏览器点击前会重新核对目标。修复下载页显示旧版本。安装 v0.4.5 后，应用内后续更新会优先复用本地上一版安装包，只下载变化的数据。",
+  "sig": "uVglFJuPuHNM_FaXuceYJmABR5QiRW3LMaKfvtn4D9VhD9qt6ib6DXu_REZKPJVKuPGQTapgbwk19Go6NaL8Cw",
+  "publishedAt": "2026-12-02T10:00:13.936Z"
 }
