@@ -1,9 +1,9 @@
 {
-  "version": "0.5.6",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.5.6/zhenzhu-0.5.6-win-x64.exe",
-  "sha256": "8bb92a990cc943e613a70cf9f57c9073d5a4046cc554e33af4c23f44fb376a6a",
-  "size": 849879139,
-  "notes": "全平台换用宋体，新封面「见微知著」；启动欢迎页、更新弹窗、激活窗口重新设计；托盘图标跟随系统明暗；Ctrl+Alt+Z 显示/隐藏窗口；后台挂着也能自动更新，下载前先通知",
-  "sig": "S0iJkbmNkyfqrPmdjiaGVwSF_VOb0svF_ljvfqlIGpd_-lwCsX5SHoWpPizrjaBgw-B_EUt22wJjW6y-1N0XBA",
-  "publishedAt": "2026-12-02T13:09:24.206Z"
+  "version": "0.5.7",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.5.7/zhenzhu-0.5.7-win-x64.exe",
+  "sha256": "50a3cb8df302b945f4a09405c0970703ac70c2a5c6499478b55f4435fc993d13",
+  "size": 849929724,
+  "notes": "五个平台介绍更新；打招呼后改为询问是否介绍平台；设置中新增字体、粗细、字距选项；侧栏改用书法臻筑；浅色任务栏图标改为深色；创始人欢迎页需点击进入；停用名单多线路检查并定时复查",
+  "sig": "QjtEYWXqqa8dl09I8hBewgvkH6xRVnJb3hymPbmr-MQHbqZWZ9GQs5eTEW2lxweoLn72mEXARZBvtWECYTWqDQ",
+  "publishedAt": "2026-12-02T14:11:49.258Z"
 }
