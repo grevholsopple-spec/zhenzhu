@@ -1,9 +1,9 @@
 {
-  "version": "0.5.7",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.5.7/zhenzhu-0.5.7-win-x64.exe",
-  "sha256": "50a3cb8df302b945f4a09405c0970703ac70c2a5c6499478b55f4435fc993d13",
-  "size": 849929724,
-  "notes": "五个平台介绍更新；打招呼后改为询问是否介绍平台；设置中新增字体、粗细、字距选项；侧栏改用书法臻筑；浅色任务栏图标改为深色；创始人欢迎页需点击进入；停用名单多线路检查并定时复查",
-  "sig": "QjtEYWXqqa8dl09I8hBewgvkH6xRVnJb3hymPbmr-MQHbqZWZ9GQs5eTEW2lxweoLn72mEXARZBvtWECYTWqDQ",
-  "publishedAt": "2026-12-02T14:11:49.258Z"
+  "version": "0.6.2",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.6.2/zhenzhu-0.6.2-win-x64.exe",
+  "sha256": "67821a4f54eb2dacfdb9e6a0cce6686836bd968e28050c37354c8789c178ecb1",
+  "size": 850226451,
+  "notes": "臻磐Y形节点新增规范与方案、播放倍速；臻算定额库更新并去掉补-子目；挂着臻筑每30秒检查新版，后台下载后自动安装重启",
+  "sig": "EjnRi3e-AOxvsJyJwhYbLadBMnKEVx59mxEZqBHvKlrCvkTDcOlCeLGJTKoj7Jt22pploDEJFnFl_XpgaHtqBQ",
+  "publishedAt": "2026-12-03T00:39:22.453Z"
 }

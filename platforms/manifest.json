@@ -1,9 +1,9 @@
 {
-  "version": "20261202-1",
+  "version": "2026120215322",
   "file": "platforms.bin",
-  "sha256": "95cdf876e52ef2e3d372204b29b4282a31eb28b2a4e2a729ccfe5a03ca441e2d",
-  "size": 8751175,
-  "sig": "LOLeGNvoJw365zzq1vvXeMuPrQhrzac08KsH-qkw7WQ4lULxVPkifjLSSokucPAbJYoNIcY8xHVCY-aPDTdPBQ",
-  "files": 22,
-  "publishedAt": "2026-12-02T08:54:14.582Z"
+  "sha256": "812ae1d727510fc0c00de19bde88116555d2de74b8e2e625cb299227a0f81f94",
+  "size": 8771949,
+  "sig": "3JyqdjGFXqlcqUU2HM9Gdxo4HDWlIzjl75BaVU8VldlKwvczAWN3rohCTDwWYNhxpLqHXI2ogk8pmsRqf5g1Cg",
+  "files": 26,
+  "publishedAt": "2026-12-02T15:32:22.755Z"
 }
