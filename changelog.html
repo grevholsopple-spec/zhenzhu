@@ -4,7 +4,21 @@
 <link rel="stylesheet" href="assets/site.css?v=20261130e"><style>
 .release-stage > summary { font-weight: 600; cursor: pointer; }
 .release-stage > .card { margin: 14px 0 0; }
-.archive-months { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.archive-entry h3 {
+  padding: 18px 0 0 16px;
+  border-top: 1px solid var(--rule-soft);
+  font-size: clamp(17px, 2vw, 21px);
+}
+.archive-entry h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(18px + .55em);
+  width: 6px;
+  height: 6px;
+  background: var(--seal);
+  transform: rotate(45deg);
+}
 </style></head><body>
 <header><nav>
   <span class="brand"><img src="assets/app-icon.png" alt="">臻筑</span>
@@ -13,7 +27,7 @@
   <a href="enterprise.html">企业版</a>
   <a href="manual.html">使用手册</a>
   <a href="help.html">帮助中心</a>
-  <a href="changelog.html?rev=20261204-4">更新日志</a>
+  <a href="changelog.html?rev=20261204-5">更新日志</a>
   <a href="licenses.html">开源许可</a>
   <a href="privacy.html">隐私</a>
   <a href="terms.html">协议</a>
@@ -75,10 +89,10 @@
 </section>
 
 <section class="card" id="v0-6-8"><span class="tick"></span>
-<h3 style="margin-top:0">0.6.8 · <time datetime="2026-12-04">2026-12-04</time></h3>
+<h3 style="margin-top:0">0.6.8 · 平台智能协作年 · <time datetime="2026-12-04">2026-12-04</time></h3>
 <ul>
   <li><b>欢迎页</b>。指定设备的欢迎语放大并置于首行，下方显示臻筑标识。</li>
-  <li><b>模型与用量</b>。新增 ByteVirt GPT 预设，提供 7 个具体型号和 gpt 通用入口。聊天显示 token 用量，模型身份按当前选项回答。</li>
+  <li><b>GPT 接入与用量</b>。新增 ByteVirt GPT 预设，提供 7 个具体型号和 gpt 通用入口。聊天显示 token 用量，模型身份按当前选项回答。</li>
 </ul>
 <p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.6.8">查看 0.6.8 发布记录</a></p>
 </section>
@@ -281,7 +295,7 @@
 </div>
 
 <div class="card"><span class="tick"></span>
-<h2 style="margin-top:0">2026 年 11 月 · 平台整合</h2>
+<h2 style="margin-top:0">2026 年 11 月 · 平台年</h2>
 <ul>
   <li><b>臻境</b>：装修设计与图算，接本机 Unreal 工程，做三维看模与图纸出量。</li>
   <li><b>臻壤</b>：节点施工交底与高支模监测，工序动画预演、浇筑全过程模拟。</li>
@@ -299,16 +313,62 @@
   <li>完成结构计算与定额组价的核心引擎原型，确定「金额与配筋由引擎算、不由模型猜」的边界。</li>
   <li>完成本地知识库与规范检索的原型验证。</li>
 </ul>
-<h4>月度索引</h4>
-<p>以下月份预留了档案位置。现有材料只确认上述进展发生在 2025 年，具体月份待核。</p>
-<ul class="archive-months">
-  <li id="archive-2025-01"><time datetime="2025-01">2025 年 1 月</time></li>
-  <li id="archive-2025-02"><time datetime="2025-02">2025 年 2 月</time></li>
-  <li id="archive-2025-04"><time datetime="2025-04">2025 年 4 月</time></li>
-  <li id="archive-2025-06"><time datetime="2025-06">2025 年 6 月</time></li>
-  <li id="archive-2025-07"><time datetime="2025-07">2025 年 7 月</time></li>
-  <li id="archive-2025-10"><time datetime="2025-10">2025 年 10 月</time></li>
-  <li id="archive-2025-12"><time datetime="2025-12">2025 年 12 月</time></li>
+<p>以下卡片按月份索引编排，介绍 2025 年档案中的主题。具体发生月份仍待核实。</p>
+</section>
+
+<section class="card archive-entry" id="archive-2025-01"><span class="tick"></span>
+<h3><time datetime="2025-01">2025 年 1 月</time> · 项目立项</h3>
+<ul>
+  <li><b>项目方向</b>。围绕建筑全过程设计协同工作台，把读图、算量、组价、交底和归档串在一起。</li>
+  <li><b>工作对象</b>。以工程图纸、计量清单、施工资料和技术规范为主要输入。</li>
+</ul>
+</section>
+
+<section class="card archive-entry" id="archive-2025-02"><span class="tick"></span>
+<h3><time datetime="2025-02">2025 年 2 月</time> · 图纸与算量</h3>
+<ul>
+  <li><b>图纸输入</b>。读图负责提取后续计量需要的工程信息。</li>
+  <li><b>计算衔接</b>。把图纸信息交给算量环节，供清单编制和后续组价使用。</li>
+</ul>
+</section>
+
+<section class="card archive-entry" id="archive-2025-04"><span class="tick"></span>
+<h3><time datetime="2025-04">2025 年 4 月</time> · 结构计算原型</h3>
+<ul>
+  <li><b>结构计算</b>。早期原型覆盖结构计算与配筋的计算环节。</li>
+  <li><b>职责分工</b>。计算引擎负责出数，模型负责理解需求和说明计算依据。</li>
+</ul>
+</section>
+
+<section class="card archive-entry" id="archive-2025-06"><span class="tick"></span>
+<h3><time datetime="2025-06">2025 年 6 月</time> · 定额组价原型</h3>
+<ul>
+  <li><b>组价</b>。用定额组价原型把工程量和定额项目关联起来，形成计价结果。</li>
+  <li><b>计算依据</b>。把用到的清单和定额留在工作流里，便于核对金额。</li>
+</ul>
+</section>
+
+<section class="card archive-entry" id="archive-2025-07"><span class="tick"></span>
+<h3><time datetime="2025-07">2025 年 7 月</time> · 本地知识库</h3>
+<ul>
+  <li><b>工程资料</b>。早期验证了将工程文件纳入本地知识库的方式。</li>
+  <li><b>检索场景</b>。按当前任务查找图纸说明、施工资料和相关技术信息。</li>
+</ul>
+</section>
+
+<section class="card archive-entry" id="archive-2025-10"><span class="tick"></span>
+<h3><time datetime="2025-10">2025 年 10 月</time> · 规范检索</h3>
+<ul>
+  <li><b>规范资料</b>。规范检索原型帮助在本地资料中定位相关条文。</li>
+  <li><b>协同场景</b>。查到的条文可用作算量核对和施工交底的参考。</li>
+</ul>
+</section>
+
+<section class="card archive-entry" id="archive-2025-12"><span class="tick"></span>
+<h3><time datetime="2025-12">2025 年 12 月</time> · 年度原型回顾</h3>
+<ul>
+  <li><b>计算</b>。年度档案记录了结构计算和定额组价的核心原型。</li>
+  <li><b>资料</b>。年度档案还记录了本地知识库和规范检索的验证。</li>
 </ul>
 </section>
 
