@@ -17,20 +17,80 @@
 </nav></header>
 <main>
 <h1>更新日志</h1>
-<p class="lead">从 2025 年立项到现在的版本记录。只写做出来了的东西，不写计划。</p>
+<p class="lead">记录 2025 年的立项与原型，以及 2026 年以来可核实的每个发布版本。版本按公开发布日从新到旧排列。</p>
 
-<div class="card" id="v0-6-2"><span class="tick"></span>
-<h2 style="margin-top:0">0.6.2 · 2026-12-02</h2>
+<h2 id="versions-2026">2026 年发布版本</h2>
+
+<section class="card" id="v0-7-8"><span class="tick"></span>
+<h3 style="margin-top:0">0.7.8 · <time datetime="2026-12-04">2026-12-04</time></h3>
+<ul>
+  <li><b>臻磐高支模</b>。1–6 号观测点绑定到对应构件，旋转、缩放或切换视角时随模型移动。</li>
+  <li><b>臻算 V3.7</b>。合并新版定额组价组件，保留臻筑联动、双表组价及 hj 人材机换算。</li>
+  <li><b>臻算启动修复</b>。从臻筑打开时启动随安装包提供的服务，避免旧服务仍运行时显示旧版。</li>
+</ul>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.7.8">查看 0.7.8 发布记录</a></p>
+</section>
+
+<section class="card" id="v0-7-7"><span class="tick"></span>
+<h3 style="margin-top:0">0.7.7 · <time datetime="2026-12-04">2026-12-04</time></h3>
+<ul>
+  <li><b>界面布局</b>。恢复左侧图标栏与项目列表的双栏布局，兼容窄窗。应用菜单中的命令入口更名为「管理臻筑命令」。</li>
+  <li><b>臻算</b>。项目首页隐藏日期、时间和地区标签。定额行显示 hj 与人材机系数，保留实际换算说明。</li>
+</ul>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.7.7">查看 0.7.7 发布记录</a></p>
+</section>
+
+<section class="card" id="v0-7-6"><span class="tick"></span>
+<h3 style="margin-top:0">0.7.6 · <time datetime="2026-12-04">2026-12-04</time></h3>
+<ul>
+  <li><b>双表定额组价</b>。臻算新增「双表组价并导出」。一项清单可对应多项定额，同前九位编码从 001 顺编。导出保留 hj、人材机系数、分析表出处及待复核项。</li>
+  <li><b>桌面更新</b>。应用菜单使用「关于臻筑」和「检查更新」。手动检查签名发布源，可接续后台已开始的更新。</li>
+  <li><b>建模</b>。可选择 Revit 参考模型，核对附带图纸后按参考模型逐层建模。也支持按指定图纸生成构件。</li>
+</ul>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.7.6">查看 0.7.6 发布记录</a></p>
+</section>
+
+<section class="card" id="v0-7-5"><span class="tick"></span>
+<h3 style="margin-top:0">0.7.5 · <time datetime="2026-12-04">2026-12-04</time></h3>
+<ul>
+  <li><b>臻恒</b>。换入新版平台，可对比空调系统，并将选中的两套方案带入臻筑对话。</li>
+  <li><b>臻磐</b>。高支模监测新增关键点编号及轴力、水平位移、沉降显示。</li>
+  <li><b>快捷键与更新</b>。可分别自定义调出窗口、关闭窗口和显示或隐藏窗口的快捷键。Windows 更新新增签名清单备用线路，后台优先获取差分。</li>
+</ul>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.7.5">查看 0.7.5 发布记录</a></p>
+</section>
+
+<section class="card" id="v0-6-8"><span class="tick"></span>
+<h3 style="margin-top:0">0.6.8 · <time datetime="2026-12-04">2026-12-04</time></h3>
+<ul>
+  <li><b>欢迎页</b>。指定设备的欢迎语放大并置于首行，下方显示臻筑标识。</li>
+  <li><b>模型与用量</b>。新增 ByteVirt GPT 预设，提供 7 个具体型号和 gpt 通用入口。聊天显示 token 用量，模型身份按当前选项回答。</li>
+</ul>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.6.8">查看 0.6.8 发布记录</a></p>
+</section>
+
+<section class="card" id="v0-6-7"><span class="tick"></span>
+<h3 style="margin-top:0">0.6.7 · <time datetime="2026-12-03">2026-12-03</time></h3>
+<ul>
+  <li><b>Windows x64 独立安装版</b>。此版本供新设备手动安装。当时未向 0.6.2 用户发布自动升级。</li>
+  <li><b>平台联动</b>。臻恒、臻帙、臻算和臻磐可将所选内容带入臻筑对话草稿，确认后加入。</li>
+</ul>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.6.7">查看 0.6.7 发布记录</a></p>
+</section>
+
+<section class="card" id="v0-6-2"><span class="tick"></span>
+<h3 style="margin-top:0">0.6.2 · <time datetime="2026-12-03">2026-12-03</time></h3>
 <ul>
   <li><b>臻磐 · Y 形节点</b>。右上角新增“规范与方案”按钮，可查看施工规范和施工方案；底部新增播放倍速（0.5× / 1× / 1.5× / 2× / 3×）；示例口令改为“基于典型工况推演”“按照深化方案进行模拟”两条，演示结果固定。</li>
   <li><b>臻算</b>。山海酒店定额库更新为 3038 条，去掉定额搜索里的“补-”临时子目；清单表和明细里不再单独显示“主 / 组合”标签。</li>
   <li><b>后台自动更新</b>。挂着臻筑每 30 秒检查一次新版本，发现后在后台静默下载；下完没有任务在跑就自动安装并重启（窗口开着时倒计时 30 秒，可点“稍后”推迟），不用手动关软件。</li>
   <li><b>升级</b>。随包定额库会自动换成新版（没改过的才换，旧文件备份到 backups）。</li>
 </ul>
-</div>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.6.2">查看 0.6.2 发布记录</a></p>
+</section>
 
-<div class="card" id="v0-5-7"><span class="tick"></span>
-<h2 style="margin-top:0">0.5.7 · 2026-12-02</h2>
+<section class="card" id="v0-5-7"><span class="tick"></span>
+<h3 style="margin-top:0">0.5.7 · <time datetime="2026-12-02">2026-12-02</time></h3>
 <ul>
   <li><b>五个平台新介绍</b>。臻境：精装佳境，图模合一；臻磐：安全如磐，全域智控；臻恒：五恒环境，动态寻优；臻算：精算把控，全局统筹；臻帙：庞杂卷帙，智搜归档。</li>
   <li><b>字体样式设置</b>。设置 → 常规里可选字体（臻筑宋体、微软雅黑、等线、黑体、宋体、楷体、仿宋、系统默认）、粗细和字距，立即生效。</li>
@@ -38,10 +98,11 @@
   <li><b>对话</b>。打招呼后改用询问的语气，例如“需要我为你介绍一下平台吗？”。</li>
   <li><b>授权管理</b>。停用名单走多条线路检查，运行中定时复查。</li>
 </ul>
-</div>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.5.7">查看 0.5.7 发布记录</a></p>
+</section>
 
-<div class="card" id="v0-5-6"><span class="tick"></span>
-<h2 style="margin-top:0">0.5.6 · 2026-12-02</h2>
+<section class="card" id="v0-5-6"><span class="tick"></span>
+<h3 style="margin-top:0">0.5.6 · <time datetime="2026-12-02">2026-12-02</time></h3>
 <ul>
   <li><b>新字体与封面</b>。全平台换用宋体，新会话封面改为书法“臻筑 · 见微知著”。</li>
   <li><b>弹窗重新设计</b>。启动欢迎页、更新提示窗和授权激活窗口统一为封面风格，跟随系统明暗。</li>
@@ -49,10 +110,11 @@
   <li><b>快捷键</b>。Ctrl+Alt+Z 随时显示或隐藏臻筑窗口。</li>
   <li><b>后台更新</b>。挂在托盘也能更新：先弹通知，再在后台下载，空闲时自动安装并重启。</li>
 </ul>
-</div>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.5.6">查看 0.5.6 发布记录</a></p>
+</section>
 
-<div class="card" id="v0-5-1"><span class="tick"></span>
-<h2 style="margin-top:0">0.5.1 · 2026-12-02</h2>
+<section class="card" id="v0-5-1"><span class="tick"></span>
+<h3 style="margin-top:0">0.5.1 · <time datetime="2026-12-02">2026-12-02</time></h3>
 <ul>
   <li><b>写作工作台</b>。从侧栏进入，可选六种工程体裁，生成提纲、导入 Markdown、本地保存稿件，查看排版预览、出处、审校结果和历史版本。</li>
   <li><b>写作审校</b>。项目数据可从已核事实和规范记录引用。对缺少出处的数字、冲突资料和缺少的章节给出批注。比赛及汇报讲稿支持口播估时和分段提词。</li>
@@ -61,48 +123,88 @@
   <li><b>Revit 精度核对</b>。支持按构件清单 ID 对账，缺少可靠定位依据的记录标为未测。</li>
   <li><b>安全及更新</b>。公开客户端保留激活、更新验签和浏览器技能。使用有效的 0.4.5 安装包缓存和支持分段下载的线路，本次更新约下载 44 MiB 的变化数据。</li>
 </ul>
-</div>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.5.1">查看 0.5.1 发布记录</a></p>
+</section>
 
-<div class="card" id="v0-4-5"><span class="tick"></span>
-<h2 style="margin-top:0">0.4.5 · 2026-12-02</h2>
+<section class="card" id="v0-4-5"><span class="tick"></span>
+<h3 style="margin-top:0">0.4.5 · <time datetime="2026-12-02">2026-12-02</time></h3>
 <ul>
   <li><b>臻恒</b>。移除标题旁的副标题，保留建筑和房型切换。重新打开后沿用上次所选建筑类型。</li>
   <li><b>网页操控</b>。点击前复核元素位置和显示状态，遇到多重匹配、遮挡或页面变化时停下。</li>
   <li><b>下载与更新</b>。统一下载页、版本日志和签名更新清单。旧缓存不会覆盖下载页的发布版本。</li>
 </ul>
-</div>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.4.5">查看 0.4.5 发布记录</a></p>
+</section>
 
-<div class="card" id="v0-4-2"><span class="tick"></span>
-<h2 style="margin-top:0">0.4.2 · 2026-12-01</h2>
+<section class="card" id="v0-4-2"><span class="tick"></span>
+<h3 style="margin-top:0">0.4.2 · <time datetime="2026-12-02">2026-12-02</time></h3>
 <ul>
   <li><b>更新更稳</b>。更新信息改为多条线路同时读取，国内打不开 GitHub Pages 也能收到新版；挂在托盘里每 4 小时自动检查一次。</li>
   <li><b>下载不再中途失败</b>。断点续传不丢已下部分，一条线路断了自动换线路接着下。</li>
   <li><b>语音唤醒</b>。在没有输入框的页面喊也能接通（自动新建会话），旁边有人说话也能喊出来；可在语音设置里自定义「唤醒后回答」；等待回答时不再插话。</li>
 </ul>
-</div>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.4.2">查看 0.4.2 发布记录</a></p>
+</section>
 
-<div class="card" id="v0-4-0"><span class="tick"></span>
-<h2 style="margin-top:0">0.4.0 · 2026-12-01</h2>
+<section class="card" id="v0-4-0"><span class="tick"></span>
+<h3 style="margin-top:0">0.4.0 · <time datetime="2026-12-02">2026-12-02</time></h3>
 <ul>
   <li><b>语音合成 3.0 在线音色</b>。在语音设置里填自己的豆包语音 API Key，可从 40 多个音色里挑选并试听；没填 Key 或断网时用本地音色。</li>
   <li><b>挂后台也能喊出来</b>。窗口在托盘或最小化时，喊唤醒词会自动弹出并进入通话。</li>
   <li><b>朗读更自然</b>。回答按句子断开朗读，单位、符号读成中文。</li>
   <li><b>更新窗口重做</b>。下载进度、出错重试都在一个窗口里完成。</li>
 </ul>
-</div>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.4.0">查看 0.4.0 发布记录</a></p>
+</section>
 
-<div class="card" id="v0-3-6"><span class="tick"></span>
-<h2 style="margin-top:0">0.3.6 · 2026-12-01</h2>
+<section class="card" id="v0-3-6"><span class="tick"></span>
+<h3 style="margin-top:0">0.3.6 · <time datetime="2026-12-01">2026-12-01</time></h3>
 <ul>
   <li><b>本地偏好记忆</b>。可让臻筑记住、查看或忘记确认过的工作偏好，例如默认单位和交付格式。偏好保存在当前 Windows 用户的数据目录。</li>
   <li><b>多步工程任务</b>。开始前核对工具与输入，执行后检查实际结果，减少盲目重试和重复写入。</li>
   <li><b>安装包安全检查</b>。安装包仍需正常激活，应用内更新校验签名和安装包摘要。旧版 Windows 操作助手和内部工程库不随包提供。</li>
   <li><b>共享资料</b>。臻算资料走单独账号授权。共享工程文件和定额库不随客户端分发。</li>
 </ul>
-</div>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.3.6">查看 0.3.6 发布记录</a></p>
+</section>
 
-<div class="card"><span class="tick"></span>
-<h2 style="margin-top:0">0.2.2 · 2026-11-30</h2>
+<section class="card" id="v0-2-9"><span class="tick"></span>
+<h3 style="margin-top:0">0.2.9 · <time datetime="2026-12-01">2026-12-01</time></h3>
+<ul>
+  <li><b>电脑操控预览版</b>。调整安装包检查和版权提示，减少随包分发的工程资料与开发文件。</li>
+</ul>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.2.9">查看 0.2.9 发布记录</a></p>
+</section>
+
+<section class="card" id="v0-2-8"><span class="tick"></span>
+<h3 style="margin-top:0">0.2.8 · <time datetime="2026-12-01">2026-12-01</time></h3>
+<ul>
+  <li><b>界面和更新</b>。整理首页及会话顶部布局，重做更新窗口。</li>
+  <li><b>兼容性修复</b>。修复部分设备启动时报认证失败，以及旧进程未退出导致更新安装失败的问题。</li>
+</ul>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.2.8">查看 0.2.8 发布记录</a></p>
+</section>
+
+<section class="card" id="v0-2-5"><span class="tick"></span>
+<h3 style="margin-top:0">0.2.5 · <time datetime="2026-12-01">2026-12-01</time></h3>
+<ul>
+  <li><b>侧栏与会话</b>。新增单独的左侧图标栏和项目列表，会话顶栏使用分段切换。</li>
+  <li><b>窗口与浏览器操控</b>。新增「操作窗口」技能，在操作时显示指针、光圈和停止按钮。</li>
+  <li><b>应用内更新</b>。提供发布验签、下载续传和加速线路。</li>
+</ul>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.2.5">查看 0.2.5 发布记录</a></p>
+</section>
+
+<section class="card" id="v0-2-4"><span class="tick"></span>
+<h3 style="margin-top:0">0.2.4 · <time datetime="2026-11-30">2026-11-30</time></h3>
+<ul>
+  <li><b>Windows 先遣版</b>。用于验证应用内更新流程，支持从已具备自更新功能的旧版发起更新。</li>
+</ul>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.2.4">查看 0.2.4 发布记录</a></p>
+</section>
+
+<section class="card" id="v0-2-2"><span class="tick"></span>
+<h3 style="margin-top:0">0.2.2 · <time datetime="2026-11-30">2026-11-30</time></h3>
 <ul>
   <li><b>五个平台入口改由程序直接拉起</b>：侧栏不再跳浏览器；臻壤、臻恒在应用内开窗，臻算自动起本地服务，臻境调本机 Unreal，臻帑开独立的档案库。</li>
   <li><b>臻壤拆成两个版本</b>：鼠标悬停展开「高支模监测」和「节点施工交底」，下方增加「更多施工模块」筹备入口。</li>
@@ -118,7 +220,10 @@
   <li><b>官网改版</b>：建筑手绘风、企业版页、首页试用申请，下载走加速线路。</li>
   <li><b>代码保护</b>：asar 完整性校验、只从 asar 加载、平台脚本混淆。</li>
 </ul>
-</div>
+<p><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v0.2.2">查看 0.2.2 发布记录</a></p>
+</section>
+
+<h2 id="milestones">早期里程碑</h2>
 
 <div class="card"><span class="tick"></span>
 <h2 style="margin-top:0">2026-11-25</h2>
@@ -140,7 +245,7 @@
 </div>
 
 <div class="card"><span class="tick"></span>
-<h2 style="margin-top:0">2026-11 · 平台年</h2>
+<h2 style="margin-top:0">2026 年 11 月 · 平台整合</h2>
 <ul>
   <li><b>臻境</b>：装修设计与图算，接本机 Unreal 工程，做三维看模与图纸出量。</li>
   <li><b>臻壤</b>：节点施工交底与高支模监测，工序动画预演、浇筑全过程模拟。</li>
@@ -158,17 +263,14 @@
   <li>完成结构计算与定额组价的核心引擎原型，确定「金额与配筋由引擎算、不由模型猜」的边界。</li>
   <li>完成本地知识库与规范检索的原型验证。</li>
 </ul>
-<p style="font-size:13px;color:var(--ink-3)">这一段的确切日期与版本号需要项目组补充；页面只记录能对上号的节点。</p>
+<p style="font-size:13px;color:var(--ink-3)">现有档案只记载到年份，可核实的版本号从公开发布记录起列。</p>
 </div>
 
-<div class="card"><span class="tick"></span>
-<h2 style="margin-top:0">版本说明</h2>
-<table>
-  <tr><th>0.2.2</th><td>历史版本：五平台入口挂接、授权、热更、自更新、创始人、知识库。</td></tr>
-  <tr><th>0.2.x</th><td>桌面端基线版本，逐次补齐平台与交付能力。</td></tr>
-  <tr><th>更新方式</th><td>平台页自动热更；主程序在应用内检查并更新，也可从下载页手动安装。</td></tr>
-</table>
-</div>
+<section class="card" id="update-method"><span class="tick"></span>
+<h2 style="margin-top:0">检查更新</h2>
+<p>打开臻筑，在「应用 → 检查更新」获取当前发布版本。旧客户端无法连接更新源时，可以从官网下载安装包覆盖升级。</p>
+<p><a href="download.html">前往下载页</a></p>
+</section>
 
 </main>
 <footer>© 2026 臻境酒店建造与装修全过程数智协同管理项目组 · <a href="licenses.html">开源许可</a></footer>
