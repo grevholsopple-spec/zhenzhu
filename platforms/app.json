@@ -1,9 +1,9 @@
 {
-  "version": "0.7.6",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.7.6/zhenzhu-0.7.6-win-x64.exe",
-  "sha256": "853cdf03afaef6b2c702c9447dc2ef26e05c00ab738da525a4e5a4f2b4d0b639",
-  "size": 963229685,
-  "notes": "臻算双表组价、人材机换算、手动更新及图纸核对与逐层建模",
-  "sig": "3WxgnTLJvZQCT_3tSPdDbpNipLBwXR71aQc4bGua02NlZylzf3HOQ2KGrDCOqXbyRO7dVOJrOWeg2-xemfZqBg",
-  "publishedAt": "2026-12-04T13:22:03.540Z"
+  "version": "0.7.7",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.7.7/zhenzhu-0.7.7-win-x64.exe",
+  "sha256": "24527d93035b2b62058566afca30dd0ef14f99f56b7eb09e85b10075294ce69a",
+  "size": 963248003,
+  "notes": "恢复臻筑双栏布局，调整臻算定额编码显示及项目首页",
+  "sig": "6vcqyJK3idpAzjlhKAIwdzWicVke_rwyBUa6C2vY_HviMe3j90q535H8uB6iinMV7xdPbspb4fjLX7gtZaF-AQ",
+  "publishedAt": "2026-12-04T14:14:44.364Z"
 }
