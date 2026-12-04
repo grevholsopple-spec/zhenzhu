@@ -1,16 +1,10 @@
 {
   "v": 1,
-  "serial": 2,
-  "issuedAt": "2026-12-03T01:21:14.238Z",
-  "validUntil": "2027-01-02T01:21:14.238Z",
+  "serial": 3,
+  "issuedAt": "2026-12-04T00:49:50.444Z",
+  "validUntil": "2027-01-03T00:49:50.447Z",
   "minVersion": "",
-  "revoked": [
-    {
-      "machine": "NMTF-ZEYF-KQWX-DX3S",
-      "at": "2026-12-03",
-      "reason": "项目组决定"
-    }
-  ],
+  "revoked": [],
   "restrictions": {},
-  "sig": "3tvRXDVzZb_QSSKMdTGwvASbW6zvG_K6s7WmJUyvwq8FDXqrTQM913wOOu29Mez8tUETBpk-Zq-sdEujrrMoBg"
+  "sig": "eaXzjnrQJpISfIfrzXKelLIvceM7ulrxdhSQhCLF5goHimh_URpAdKMwDAsjg6TtkJXjz6U8TGVgjyGjCL2eDw"
 }
