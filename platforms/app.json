@@ -1,9 +1,9 @@
 {
-  "version": "0.7.5",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.7.5/zhenzhu-0.7.5-win-x64.exe",
-  "sha256": "e786a2be6a3c7b020eef79a6c3675c60d155deb1e286bbf45a476c279d4b11be",
-  "size": 964115847,
-  "notes": "新版臻恒、臻磐监测、自定义快捷键、读图建模及更新推送优化",
-  "sig": "vArJYu0jm6O5X4nFpkayLmGFwEYIE-3KGTBL69W87exMTsupTnjGt_howmvO5HopHF-BZ6Pn3RoszeQM_4aLBw",
-  "publishedAt": "2026-12-04T12:12:59.220Z"
+  "version": "0.7.6",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.7.6/zhenzhu-0.7.6-win-x64.exe",
+  "sha256": "853cdf03afaef6b2c702c9447dc2ef26e05c00ab738da525a4e5a4f2b4d0b639",
+  "size": 963229685,
+  "notes": "臻算双表组价、人材机换算、手动更新及图纸核对与逐层建模",
+  "sig": "3WxgnTLJvZQCT_3tSPdDbpNipLBwXR71aQc4bGua02NlZylzf3HOQ2KGrDCOqXbyRO7dVOJrOWeg2-xemfZqBg",
+  "publishedAt": "2026-12-04T13:22:03.540Z"
 }
