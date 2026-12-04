@@ -1,9 +1,9 @@
 {
-  "version": "0.6.8",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.6.8/zhenzhu-0.6.8-win-x64.exe",
-  "sha256": "aa788b217f0b699421f72ac21d4d04bb3e71864a90fda454c4bcca12d666537b",
-  "size": 855225082,
-  "notes": "创始人欢迎页、GPT 模型接入与聊天用量显示",
-  "sig": "cS2zgCubHwtSKDLsvBZnMO6YcMHzG83hijhf9hnQaqz6pCQTl6DxGpOq_l0IqQTXirTR8MwHikgO5RTs69OPCA",
-  "publishedAt": "2026-12-04T00:36:56.292Z"
+  "version": "0.7.5",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.7.5/zhenzhu-0.7.5-win-x64.exe",
+  "sha256": "e786a2be6a3c7b020eef79a6c3675c60d155deb1e286bbf45a476c279d4b11be",
+  "size": 964115847,
+  "notes": "新版臻恒、臻磐监测、自定义快捷键、读图建模及更新推送优化",
+  "sig": "vArJYu0jm6O5X4nFpkayLmGFwEYIE-3KGTBL69W87exMTsupTnjGt_howmvO5HopHF-BZ6Pn3RoszeQM_4aLBw",
+  "publishedAt": "2026-12-04T12:12:59.220Z"
 }
