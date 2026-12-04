@@ -1,9 +1,9 @@
 {
-  "version": "0.6.2",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.6.2/zhenzhu-0.6.2-win-x64.exe",
-  "sha256": "67821a4f54eb2dacfdb9e6a0cce6686836bd968e28050c37354c8789c178ecb1",
-  "size": 850226451,
-  "notes": "臻磐Y形节点新增规范与方案、播放倍速；臻算定额库更新并去掉补-子目；挂着臻筑每30秒检查新版，后台下载后自动安装重启",
-  "sig": "EjnRi3e-AOxvsJyJwhYbLadBMnKEVx59mxEZqBHvKlrCvkTDcOlCeLGJTKoj7Jt22pploDEJFnFl_XpgaHtqBQ",
-  "publishedAt": "2026-12-03T00:39:22.453Z"
+  "version": "0.6.8",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.6.8/zhenzhu-0.6.8-win-x64.exe",
+  "sha256": "aa788b217f0b699421f72ac21d4d04bb3e71864a90fda454c4bcca12d666537b",
+  "size": 855225082,
+  "notes": "创始人欢迎页、GPT 模型接入与聊天用量显示",
+  "sig": "cS2zgCubHwtSKDLsvBZnMO6YcMHzG83hijhf9hnQaqz6pCQTl6DxGpOq_l0IqQTXirTR8MwHikgO5RTs69OPCA",
+  "publishedAt": "2026-12-04T00:36:56.292Z"
 }
