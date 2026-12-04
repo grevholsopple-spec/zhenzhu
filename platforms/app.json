@@ -1,9 +1,9 @@
 {
-  "version": "0.7.7",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.7.7/zhenzhu-0.7.7-win-x64.exe",
-  "sha256": "24527d93035b2b62058566afca30dd0ef14f99f56b7eb09e85b10075294ce69a",
-  "size": 963248003,
-  "notes": "恢复臻筑双栏布局，调整臻算定额编码显示及项目首页",
-  "sig": "6vcqyJK3idpAzjlhKAIwdzWicVke_rwyBUa6C2vY_HviMe3j90q535H8uB6iinMV7xdPbspb4fjLX7gtZaF-AQ",
-  "publishedAt": "2026-12-04T14:14:44.364Z"
+  "version": "0.7.8",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.7.8/zhenzhu-0.7.8-win-x64.exe",
+  "sha256": "e64c718b7387579a8f507a5904dedd0bfae3336b091a2ba54ea06ca9e4d2449e",
+  "size": 964699864,
+  "notes": "臻磐观测点定位、臻算 V3.7、修复旧版臻算误启动",
+  "sig": "ALjeGa11kRtuDPEOHUXyZQT9iN3iXQQ30ErMdkT5vZqyayBig4XUUqvHJLufsAVaLrUMQftmUoSWwNWk6NdaDQ",
+  "publishedAt": "2026-12-04T14:53:23.568Z"
 }
