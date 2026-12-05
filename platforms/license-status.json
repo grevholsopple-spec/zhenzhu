@@ -1,16 +1,10 @@
 {
   "v": 1,
-  "serial": 10,
-  "issuedAt": "2026-12-05T14:57:56.937Z",
-  "validUntil": "2027-01-04T14:57:56.937Z",
+  "serial": 11,
+  "issuedAt": "2026-12-05T14:59:45.855Z",
+  "validUntil": "2027-01-04T14:59:45.855Z",
   "minVersion": "",
-  "revoked": [
-    {
-      "machine": "PPQ8-NNFA-ZB66-1HFJ",
-      "at": "2026-12-05",
-      "reason": "管理员停用"
-    }
-  ],
+  "revoked": [],
   "restrictions": {},
-  "sig": "yr1efChnKkUfce0rkX6ZQeUcEx0K_yPgixQ1s6zXfoUav40jW7NWgiPyHWasOKLSHKOfVeyi0rKIC1uJ7vNPDQ"
+  "sig": "A4-xMA13Jerz5Syl6x3JkOYVPRXx6dyLbiuU9jJuzbWnto28P9A9ZlN5jg2DR7i-BE3CjECM9VewXE8TLttyDQ"
 }
