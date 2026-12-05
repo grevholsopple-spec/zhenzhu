@@ -1,15 +1,10 @@
 {
   "v": 1,
-  "serial": 8,
-  "issuedAt": "2026-12-05T14:57:10.161Z",
-  "validUntil": "2027-01-04T14:57:10.161Z",
+  "serial": 9,
+  "issuedAt": "2026-12-05T14:57:42.317Z",
+  "validUntil": "2027-01-04T14:57:42.317Z",
   "minVersion": "",
   "revoked": [
-    {
-      "machine": "GNTK-4NJJ-0NYH-JSTA",
-      "at": "2026-12-05",
-      "reason": "管理员停用"
-    },
     {
       "machine": "PPQ8-NNFA-ZB66-1HFJ",
       "at": "2026-12-05",
@@ -17,5 +12,5 @@
     }
   ],
   "restrictions": {},
-  "sig": "O0JVBKPaE7g913RZ_A84Omwg-rfJVP-7P2cJ3y41AICJjtizKgE7lMvIk0CbEHhjCzzxLFb4gLiZtT-1JuE8DA"
+  "sig": "lDyo-ZxGy1-9F08pX_aV9Qk46q4mvdwSXLRMH0Ief9yfHH0evHJygTdLSb5cdUcL0LevyJptJRWW8B_Vs-ERDA"
 }
