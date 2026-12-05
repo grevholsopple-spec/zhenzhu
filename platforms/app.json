@@ -1,9 +1,9 @@
 {
-  "version": "0.8.8",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.8/zhenzhu-0.8.8-win-x64.exe",
-  "sha256": "936b9a0cfac31ae4a0cd9eeab1a8e79d95275242f61da4201c4da65185b1f102",
-  "size": 952426859,
-  "notes": "支持按设备接收通知",
-  "sig": "Tz0qtrVWN6dKa3vC9Xjce5jZIFeeAHVGGAn38HGbLj3H6oWn9dHtwj4H5CHHCqQm9vzR5S0ZiWdFcabIpPquDA",
-  "publishedAt": "2026-12-05T12:02:23.332Z"
+  "version": "0.9.0",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.9.0/zhenzhu-0.9.0-win-x64.exe",
+  "sha256": "d8caf80fb2e938f22701a0368b0f5cc6f3f2084e31dc472294c078f7f45dad4c",
+  "size": 956438505,
+  "notes": "新增消息收发入口和26张规范封面，修复臻算组价状态",
+  "sig": "oKD7aP4VOTa5KsiBPZL7OVjjCpTy0gd8ow99phhrqO7RBCZDPNwj7IVpnodALsu6f99mErA3aQ6oYvGsMFPJAw",
+  "publishedAt": "2026-12-05T12:36:50.223Z"
 }
