@@ -1,9 +1,9 @@
 {
-  "version": "0.8.6",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.6/zhenzhu-0.8.6-win-x64.exe",
-  "sha256": "37e3a6f71d3b74fa12e5bda6e250955867383ebef617d5ca6456ae9d3c2b60c6",
-  "size": 952429879,
-  "notes": "恢复逐工序建模显示，修复臻算启动",
-  "sig": "5O2zZvwUpguxfP4QQs4EuovjHmHHUS4axdgn5A-k2q71KS_nsOiBTZv0aF4HVl5VvTgKqVmw1XwI6R0xNnjICQ",
-  "publishedAt": "2026-12-05T10:58:58.318Z"
+  "version": "0.8.7",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.7/zhenzhu-0.8.7-win-x64.exe",
+  "sha256": "0517ccd9f689983fbafe5d106ddaac0d91083e194155639c76cad263523925b1",
+  "size": 952430527,
+  "notes": "臻算自动套定额后显示候选价和待确认状态",
+  "sig": "YECdo0ZVilZREegZ8h68c3E3vGPgq1RG85YAWmo9QdvAFbac3PfCFQ4ZssmJjgIRDuZrMgba647jANXw1Y1fDg",
+  "publishedAt": "2026-12-05T11:21:16.772Z"
 }
