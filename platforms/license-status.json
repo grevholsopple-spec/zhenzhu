@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "serial": 11,
-  "issuedAt": "2026-12-05T14:59:45.855Z",
-  "validUntil": "2027-01-04T14:59:45.855Z",
+  "serial": 12,
+  "issuedAt": "2026-12-05T15:00:03.575Z",
+  "validUntil": "2027-01-04T15:00:03.575Z",
   "minVersion": "",
   "revoked": [],
   "restrictions": {},
-  "sig": "A4-xMA13Jerz5Syl6x3JkOYVPRXx6dyLbiuU9jJuzbWnto28P9A9ZlN5jg2DR7i-BE3CjECM9VewXE8TLttyDQ"
+  "sig": "5izjrVspHq8Cn7HF8hZ01zCCIajW7N1vkC2WwP2_iZerUjtOZFyVjmXlmPS2PoLyEVblmEkuVlwUibaEY-IDDA"
 }
