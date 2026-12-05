@@ -1,9 +1,10 @@
 {
-  "version": "0.9.0",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.9.0/zhenzhu-0.9.0-win-x64.exe",
-  "sha256": "d8caf80fb2e938f22701a0368b0f5cc6f3f2084e31dc472294c078f7f45dad4c",
-  "size": 956438505,
-  "notes": "新增消息收发入口和26张规范封面，修复臻算组价状态",
-  "sig": "oKD7aP4VOTa5KsiBPZL7OVjjCpTy0gd8ow99phhrqO7RBCZDPNwj7IVpnodALsu6f99mErA3aQ6oYvGsMFPJAw",
-  "publishedAt": "2026-12-05T12:36:50.223Z"
+  "version": "0.9.1",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.9.1/zhenzhu-0.9.1-win-x64.exe",
+  "sha256": "bd8471b0a80422be268cff43e78ca62247df6029d2be7c0b01ac205a40818bd0",
+  "size": 956394455,
+  "notes": "兼容旧客户端的自动更新。安装后的实际版本是 1.0.0-beta.3，含臻算、消息回复和设备授权修复。",
+  "sig": "HBsZw5sVGsfNytmSEesTlJ-drs0gVm5ax5mIdY6SfOH7clk0Jw2jTKTIy5Bw6cDtyKb0AlHqlNF9oXoaieHLBQ",
+  "installedVersion": "1.0.0-beta.3",
+  "publishedAt": "2026-12-05T15:27:03.128Z"
 }
