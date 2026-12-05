@@ -1,9 +1,9 @@
 {
-  "version": "0.7.9",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.7.9/zhenzhu-0.7.9-win-x64.exe",
-  "sha256": "8f2586dae0698b0791894b9e0218b338ff8a420d9627fdd89e5657c52b48490c",
-  "size": 952376277,
-  "notes": "客户端安全加固，臻算删除、定额复核和换算依据修复",
-  "sig": "sSal6ZLc3eMEQ8YS0m_9A3qY2q333kIfsUjP0VRu_UGKzbqiP6IMNwgy3yjVOJ3YO-GZftPJKtFJKciBhRoJAw",
-  "publishedAt": "2026-12-05T00:58:19.864Z"
+  "version": "0.8.0",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.0/zhenzhu-0.8.0-win-x64.exe",
+  "sha256": "12f1bf8052e0d43a60014cf68a63e857b604eae6094449be28c5f10f9c660e9e",
+  "size": 952375590,
+  "notes": "按原 Revit 模型加速建模，图纸核对、明细表及五层楼层平面",
+  "sig": "cYT_EcR5euRV0ktXyiJ0c-T-Pi06gE9MDStAJMGH7S4UVg7GftW1DelR-KxvbRzXaUsm9nlYsbQucYfEgvR-Aw",
+  "publishedAt": "2026-12-05T02:04:04.010Z"
 }
