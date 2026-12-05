@@ -1,9 +1,9 @@
 {
-  "version": "1.0.0-beta.2",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v1.0.0-beta.2/zhenzhu-1.0.0-beta.2-win-x64.exe",
-  "sha256": "9cd4ce92b557a4dd658c07121d9d9bfaa3e4935daf57fadbd8e53c0a27f1c73d",
-  "size": 956393791,
-  "notes": "缩短授权复查间隔，确认停用后先锁定窗口并退出",
-  "sig": "wEQqD3H9JTsH_EH4-PKB-Py8TUQjoJClwCazMTvE6Qzh0lQo8LsGFIVtcjsAcx4IAVm5fjeNB7fBmjefuBEfAA",
-  "publishedAt": "2026-12-05T15:05:27.201Z"
+  "version": "1.0.0-beta.3",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v1.0.0-beta.3/zhenzhu-1.0.0-beta.3-win-x64.exe",
+  "sha256": "bd8471b0a80422be268cff43e78ca62247df6029d2be7c0b01ac205a40818bd0",
+  "size": 956394455,
+  "notes": "按设备设置权限和有效期，支持子管理员",
+  "sig": "3cnAASiYy5VNC4XDDhndbq2iDz80TZhwtA8Nm9XSl5OxGzcFD3ylOErfQe7a6Bugkkw5NUaqWhBH9tlaF25yDQ",
+  "publishedAt": "2026-12-05T15:19:28.061Z"
 }
