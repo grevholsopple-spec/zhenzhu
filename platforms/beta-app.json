@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0-beta.1",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v1.0.0-beta.1/zhenzhu-1.0.0-beta.1-win-x64.exe",
+  "sha256": "a9f1fb6966d3558101b4a5681aa91deba05004fa5fa9ccf537f71d62a15a8890",
+  "size": 956393969,
+  "notes": "臻算项目卡片隐藏地区和日期，新增消息备用线路",
+  "sig": "ojQeNJ_SXQOWRBeVL2y-AtbkkOayyLEkrRymDPdppBZf2_ATYncPozywjdDtnrUUy9m-80XXRTVYyIbCtZM2CA",
+  "publishedAt": "2026-12-05T14:49:31.522Z"
+}
