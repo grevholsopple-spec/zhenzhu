@@ -1,9 +1,9 @@
 {
-  "version": "0.8.7",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.7/zhenzhu-0.8.7-win-x64.exe",
-  "sha256": "0517ccd9f689983fbafe5d106ddaac0d91083e194155639c76cad263523925b1",
-  "size": 952430527,
-  "notes": "臻算自动套定额后显示候选价和待确认状态",
-  "sig": "YECdo0ZVilZREegZ8h68c3E3vGPgq1RG85YAWmo9QdvAFbac3PfCFQ4ZssmJjgIRDuZrMgba647jANXw1Y1fDg",
-  "publishedAt": "2026-12-05T11:21:16.772Z"
+  "version": "0.8.8",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.8/zhenzhu-0.8.8-win-x64.exe",
+  "sha256": "936b9a0cfac31ae4a0cd9eeab1a8e79d95275242f61da4201c4da65185b1f102",
+  "size": 952426859,
+  "notes": "支持按设备接收通知",
+  "sig": "Tz0qtrVWN6dKa3vC9Xjce5jZIFeeAHVGGAn38HGbLj3H6oWn9dHtwj4H5CHHCqQm9vzR5S0ZiWdFcabIpPquDA",
+  "publishedAt": "2026-12-05T12:02:23.332Z"
 }
