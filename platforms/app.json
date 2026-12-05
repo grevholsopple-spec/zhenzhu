@@ -1,9 +1,9 @@
 {
-  "version": "0.8.3",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.3/zhenzhu-0.8.3-win-x64.exe",
-  "sha256": "56a5e0e1aa1b6a05fa20beda74501fba1707de201f9d3ea77cac8afe5bdb2e1d",
-  "size": 952368023,
-  "notes": "加快 AI 建模启动，配置五层平面 DWG 导出",
-  "sig": "-kA2Kfb5MpbvJs8EK2EYAE-BMfWWBdsLb-18n7g12RGE7KeDPJLHx0YGVcXdE2GL1Pp4mz_a8gLRSTNOQhRCCQ",
-  "publishedAt": "2026-12-05T07:13:10.096Z"
+  "version": "0.8.6",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.6/zhenzhu-0.8.6-win-x64.exe",
+  "sha256": "37e3a6f71d3b74fa12e5bda6e250955867383ebef617d5ca6456ae9d3c2b60c6",
+  "size": 952429879,
+  "notes": "恢复逐工序建模显示，修复臻算启动",
+  "sig": "5O2zZvwUpguxfP4QQs4EuovjHmHHUS4axdgn5A-k2q71KS_nsOiBTZv0aF4HVl5VvTgKqVmw1XwI6R0xNnjICQ",
+  "publishedAt": "2026-12-05T10:58:58.318Z"
 }
