@@ -1,9 +1,9 @@
 {
-  "version": "0.8.1",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.1/zhenzhu-0.8.1-win-x64.exe",
-  "sha256": "8b2d764786784ca96a646088d4be557fc005b59f0b11756f109ce3bb04147b90",
-  "size": 952374530,
-  "notes": "统一显示山海酒店，覆盖新旧会话、工具面板和文件标签",
-  "sig": "Z0KmR2CMMoT_DAoADMA8y3lgpl8BFIAhMw8EIs-coE-Odw080htrSaZv5dDI-UCj4PjHhTaJZFSnb-sOPAQwAg",
-  "publishedAt": "2026-12-05T02:34:57.773Z"
+  "version": "0.8.2",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.2/zhenzhu-0.8.2-win-x64.exe",
+  "sha256": "0cd9c18c1aaccf8d2aba2467454a850c1f66c41f90dda7006babe1c0f1a3face",
+  "size": 952367742,
+  "notes": "新增会话删除，项目、最近、搜索和归档同步移除",
+  "sig": "FCw9uzpbs2UrDWNi3oebz7Hc-sWO1RwPX-TBEz2Dqy4dCzSCW6vzs4rbFPptR33O8oIghDNXbHXwqXqXb1dgAg",
+  "publishedAt": "2026-12-05T04:03:09.219Z"
 }
