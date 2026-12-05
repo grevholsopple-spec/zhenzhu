@@ -1,0 +1,26 @@
+name: Publish legacy updater installer
+on:
+  push:
+    branches: [delivery/v0.9.1]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_REPO: ${{ github.repository }}
+    steps:
+      - name: Retrieve the verified beta installer
+        run: |
+          gh release download v1.0.0-beta.3 --repo "$RELEASE_REPO" --pattern 'zhenzhu-1.0.0-beta.3-win-x64.exe*'
+          sha256sum --check <<'EOF'
+          bd8471b0a80422be268cff43e78ca62247df6029d2be7c0b01ac205a40818bd0  zhenzhu-1.0.0-beta.3-win-x64.exe
+          73d6542a57794dc718fc029cf7f112430902f0216b45a211aabf9199caa88841  zhenzhu-1.0.0-beta.3-win-x64.exe.blockmap
+          EOF
+      - name: Upload the compatibility copies
+        run: |
+          mv zhenzhu-1.0.0-beta.3-win-x64.exe zhenzhu-0.9.1-win-x64.exe
+          mv zhenzhu-1.0.0-beta.3-win-x64.exe.blockmap zhenzhu-0.9.1-win-x64.exe.blockmap
+          gh release upload v0.9.1 --repo "$RELEASE_REPO" zhenzhu-0.9.1-win-x64.exe zhenzhu-0.9.1-win-x64.exe.blockmap
