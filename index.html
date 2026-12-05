@@ -111,44 +111,27 @@
 <p>项目组、造价与结构工程师、建模人员。面向真实工程数据，不替代注册专业人员的审核。</p>
 
 <h2 id="trial">申请试用 / 开通</h2>
-<p class="lead">填写后点「生成申请单」，文字会复制到剪贴板，发给项目组即可。</p>
+<p class="lead" id="trial-instructions">填写后可复制申请单，发给项目组。</p>
 <div class="card" data-reveal="off"><span class="tick"></span>
   <div class="plans3" id="plans">
     <label data-plan="trial"><b>试用版</b><small>14 天 · ¥0</small></label>
     <label data-plan="pro"><b>专业版</b><small>¥1,980 / 年 · 台</small></label>
     <label data-plan="enterprise"><b>企业版</b><small>多机 · 按需报价</small></label>
   </div>
-  <form id="order" class="form" onsubmit="return false">
-    <label>单位 / 项目组<input id="org" placeholder="例如：山海酒店项目部"></label>
-    <label>联系人<input id="who" placeholder="姓名"></label>
-    <label>电话 / 微信<input id="contact" placeholder="方便联系的方式"></label>
-    <label>机器码（激活窗口里有）<input id="machine" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
-    <label class="full">备注<textarea id="note" placeholder="用在哪类项目、几台机器、期望什么时候开始"></textarea></label>
-    <div class="full cta-row"><button class="btn btn-primary" id="submit" type="button">生成申请单</button>
+  <form id="order" class="form" method="post" data-form-id="45b254827f26ed58fe6c173a525e6c89">
+    <label>单位 / 项目组<input id="org" name="organization" maxlength="100" autocomplete="organization" placeholder="例如：山海酒店项目部"></label>
+    <label>联系人<input id="who" name="name" maxlength="60" autocomplete="name" required placeholder="姓名"></label>
+    <label>电话 / 微信<input id="contact" name="contact" maxlength="120" required placeholder="方便联系的方式"></label>
+    <label>机器码（激活窗口里有）<input id="machine" name="machine" maxlength="48" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
+    <label class="full">备注<textarea id="note" name="note" maxlength="1200" placeholder="用在哪类项目、几台机器、期望什么时候开始"></textarea></label>
+    <div class="full cta-row"><button class="btn btn-primary" id="submit" type="submit" disabled>复制申请单</button>
+      <button class="btn btn-ghost" id="copy-application" type="button" hidden style="display:none">复制申请单</button>
       <a class="btn btn-ghost" href="download.html">先下载安装包</a></div>
   </form>
-  <div id="out"></div>
+  <noscript><p>请启用 JavaScript，或直接联系项目组申请。</p></noscript>
+  <div id="out" role="status" aria-live="polite"></div>
 </div>
-<script>
-(() => {
-  const labels = [...document.querySelectorAll('#plans label')]
-  const pick = plan => labels.forEach(l => l.classList.toggle('on', l.dataset.plan === plan))
-  pick('pro')
-  labels.forEach(l => l.addEventListener('click', () => pick(l.dataset.plan)))
-  document.getElementById('submit').addEventListener('click', () => {
-    const plan = (labels.find(l => l.classList.contains('on')) ?? labels[0]).dataset.plan
-    const name = { trial: '试用版（14 天）', pro: '专业版（¥1,980/年·台）', enterprise: '企业版（多机，按需报价）' }[plan]
-    const v = id => document.getElementById(id).value.trim() || '—'
-    const text = ['【臻筑 · 开通申请】', '套餐：' + name, '单位：' + v('org'), '联系人：' + v('who'),
-      '联系方式：' + v('contact'), '机器码：' + v('machine'), '备注：' + v('note'), '',
-      ''].join('\n')
-    const out = document.getElementById('out')
-    out.style.display = 'block'
-    out.textContent = text + '\n\n已复制到剪贴板，直接发给项目组即可。'
-    navigator.clipboard?.writeText(text).catch(() => undefined)
-  })
-})()
-</script>
+<script src="assets/usage-request.js?v=20261205-1" defer></script>
 </main>
 <footer>© 2026 臻境酒店建造与装修全过程数智协同管理项目组 · <a href="licenses.html">开源许可</a></footer>
 <script src="assets/site.js?v=20261130d" defer></script>
