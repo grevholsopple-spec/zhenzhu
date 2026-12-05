@@ -1,9 +1,9 @@
 {
-  "version": "0.8.2",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.2/zhenzhu-0.8.2-win-x64.exe",
-  "sha256": "0cd9c18c1aaccf8d2aba2467454a850c1f66c41f90dda7006babe1c0f1a3face",
-  "size": 952367742,
-  "notes": "新增会话删除，项目、最近、搜索和归档同步移除",
-  "sig": "FCw9uzpbs2UrDWNi3oebz7Hc-sWO1RwPX-TBEz2Dqy4dCzSCW6vzs4rbFPptR33O8oIghDNXbHXwqXqXb1dgAg",
-  "publishedAt": "2026-12-05T04:03:09.219Z"
+  "version": "0.8.3",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.3/zhenzhu-0.8.3-win-x64.exe",
+  "sha256": "56a5e0e1aa1b6a05fa20beda74501fba1707de201f9d3ea77cac8afe5bdb2e1d",
+  "size": 952368023,
+  "notes": "加快 AI 建模启动，配置五层平面 DWG 导出",
+  "sig": "-kA2Kfb5MpbvJs8EK2EYAE-BMfWWBdsLb-18n7g12RGE7KeDPJLHx0YGVcXdE2GL1Pp4mz_a8gLRSTNOQhRCCQ",
+  "publishedAt": "2026-12-05T07:13:10.096Z"
 }
