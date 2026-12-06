@@ -1,10 +1,10 @@
 {
-  "version": "0.9.2",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.9.2/zhenzhu-0.9.2-win-x64.exe",
-  "sha256": "3c85b84b23a4459a4c563e77ca48c3b8336a3b36eb413a52be4a92702dcf3787",
-  "size": 955018400,
-  "sig": "-C1BUl1tw31YPxrWVqnncXA26aWZeQ5Ya-WUN40_UlIg-7mZT3PsviG_vFa-Dn0m-pRyL7zHVazDeBzUl0D0CQ",
-  "installedVersion": "1.0.0-beta.4",
-  "notes": "安装后显示 1.0.0-beta.4。臻筑侧栏标签已改为「预发布版」。",
-  "publishedAt": "2026-12-06T00:33:46.483Z"
+  "version": "0.9.3",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.9.3/zhenzhu-0.9.3-win-x64.exe",
+  "sha256": "5571c1ff8a08f19409ad3c5c8116da9d4cc679c6a5b936da83b602640376ecd8",
+  "size": 955485211,
+  "sig": "Bfd1R_1HZ2DE0x4vnz4W6VH5xZRhWjMyvDu1icix_-mZgP4g3cdHK5tp0lN7Fe41tgsQSIMfsDNYQG-wwATEDg",
+  "installedVersion": "1.1.6-beta.3",
+  "notes": "安装后显示 1.1.6-beta.3。臻算增加数据库示例和类似工程参考，并优化授权停用与复核。",
+  "publishedAt": "2026-12-06T03:19:36.238Z"
 }
