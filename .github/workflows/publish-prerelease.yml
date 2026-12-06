@@ -1,0 +1,68 @@
+name: Assemble the prerelease and legacy update
+on:
+  push:
+    branches: [delivery/v2.1.7-beta.1]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_REPO: ${{ github.repository }}
+      EXPECTED_SHA: '8c1e98608e60a0164010a614e19870e61bd034af90905b53d30c038bdba6eaa9'
+      EXPECTED_PAYLOAD: '82108043'
+    steps:
+      - name: Retrieve installer inputs
+        run: |
+          gh release download v2.1.6-beta.3 --repo "$RELEASE_REPO" --pattern zhenzhu-2.1.6-beta.3-win-x64.exe
+          echo "9955d3f84317347413642bf92a820a470497d2cba52594d4dbabf8030ef2a192  zhenzhu-2.1.6-beta.3-win-x64.exe" | sha256sum --check
+          for attempt in {1..60}; do
+            bytes=$(gh release view v2.1.7-beta.1 --repo "$RELEASE_REPO" --json assets --jq '.assets[] | select(.name=="delta-payload.bin" and .state=="uploaded") | .size')
+            if [ "$bytes" = "$EXPECTED_PAYLOAD" ]; then break; fi
+            sleep 5
+          done
+          test "$bytes" = "$EXPECTED_PAYLOAD"
+          gh release download v2.1.7-beta.1 --repo "$RELEASE_REPO" --pattern app.json --pattern 'delta-*'
+      - name: Reconstruct and validate the installer
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os
+          old = Path("zhenzhu-2.1.6-beta.3-win-x64.exe")
+          new = Path("zhenzhu-2.1.7-beta.1-win-x64.exe")
+          plan = json.loads(Path("delta-plan.json").read_text())
+          meta = json.loads(Path("app.json").read_text())
+          assert old.stat().st_size == plan["oldSize"]
+          assert meta["version"] == "2.1.7-beta.1"
+          assert plan["newSize"] == meta["size"]
+          assert plan["newSha"] == meta["sha256"] == os.environ["EXPECTED_SHA"]
+          digest = hashlib.sha256()
+          offset = 0
+          with old.open("rb") as baseline, Path("delta-payload.bin").open("rb") as patch, new.open("xb") as result:
+              for span in plan["segments"]:
+                  assert span["start"] == offset and span["end"] > offset
+                  source = patch
+                  remaining = span["end"] - offset
+                  if "source" in span:
+                      source = baseline
+                      source.seek(span["source"])
+                  while remaining:
+                      chunk = source.read(min(1024*1024, remaining))
+                      assert chunk
+                      digest.update(chunk)
+                      result.write(chunk)
+                      remaining -= len(chunk)
+                  offset = span["end"]
+              assert not patch.read(1)
+          assert offset == new.stat().st_size == meta["size"]
+          assert digest.hexdigest() == meta["sha256"]
+          PY
+      - name: Upload both verified installer entries
+        run: |
+          gh release upload v2.1.7-beta.1 --repo "$RELEASE_REPO" zhenzhu-2.1.7-beta.1-win-x64.exe
+          mv zhenzhu-2.1.7-beta.1-win-x64.exe zhenzhu-2.1.6-win-x64.exe
+          gh release upload v2.1.6 --repo "$RELEASE_REPO" zhenzhu-2.1.6-win-x64.exe
+          gh release delete-asset v2.1.7-beta.1 delta-plan.json --repo "$RELEASE_REPO" --yes
+          gh release delete-asset v2.1.7-beta.1 delta-payload.bin --repo "$RELEASE_REPO" --yes
