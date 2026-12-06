@@ -1,5 +1,7 @@
 {
-  "machines": [],
+  "machines": [
+    "NMTF-ZEYF-KQWX-DX3S"
+  ],
   "note": "停用名单：机器码在此列表内的设备无法进入主界面。离线拉不到名单时放行。",
   "updatedAt": "2026-12-06"
 }
