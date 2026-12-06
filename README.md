@@ -2,7 +2,7 @@
 
 **目前免费试用。** 臻筑是一套面向建筑、施工和造价团队的 Windows 桌面工作台。把 Revit 建模、清单组价、施工交底、暖通选型和规范查阅放在同一个项目里。
 
-[申请免费试用](https://grevholsopple-spec.github.io/zhenzhu/index.html#trial) · [下载 Windows 版](https://grevholsopple-spec.github.io/zhenzhu/download.html) · [使用手册](https://grevholsopple-spec.github.io/zhenzhu/manual.html)
+[申请免费试用](https://grevholsopple-spec.github.io/zhenzhu/index.html#trial) · [下载 Windows 预发布版](https://grevholsopple-spec.github.io/zhenzhu/download.html) · [使用手册](https://grevholsopple-spec.github.io/zhenzhu/manual.html)
 
 ## 亮点功能
 

@@ -1,9 +1,9 @@
 {
-  "version": "1.0.0-beta.3",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v1.0.0-beta.3/zhenzhu-1.0.0-beta.3-win-x64.exe",
-  "sha256": "bd8471b0a80422be268cff43e78ca62247df6029d2be7c0b01ac205a40818bd0",
-  "size": 956394455,
-  "notes": "按设备设置权限和有效期，支持子管理员",
-  "sig": "3cnAASiYy5VNC4XDDhndbq2iDz80TZhwtA8Nm9XSl5OxGzcFD3ylOErfQe7a6Bugkkw5NUaqWhBH9tlaF25yDQ",
-  "publishedAt": "2026-12-05T15:19:28.061Z"
+  "version": "1.0.0-beta.4",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v1.0.0-beta.4/zhenzhu-1.0.0-beta.4-win-x64.exe",
+  "sha256": "3c85b84b23a4459a4c563e77ca48c3b8336a3b36eb413a52be4a92702dcf3787",
+  "size": 955018400,
+  "notes": "臻筑侧栏的「内测」标签改为「预发布版」。",
+  "sig": "J5TRYlPIktuCFBU4u4qSDSEPFK6tX3J4swEdRMotpGTPQ9bNfQEIbTFJ_j7H8sJDIFQnvGlPRFW9FKxreID1Bw",
+  "publishedAt": "2026-12-06T00:33:46.483Z"
 }
