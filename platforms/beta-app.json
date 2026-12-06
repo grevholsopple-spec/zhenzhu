@@ -1,9 +1,9 @@
 {
-  "version": "1.1.6-beta.3",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v1.1.6-beta.3/zhenzhu-1.1.6-beta.3-win-x64.exe",
-  "sha256": "5571c1ff8a08f19409ad3c5c8116da9d4cc679c6a5b936da83b602640376ecd8",
-  "size": 955485211,
-  "notes": "臻算数据库提供带标识的内置示例，缺定额时可查看匿名类似工程。设备授权页增加邮箱申诉入口，并缩短在线停用状态同步间隔。臻帙新增资料来源、档案摘要、计划日期和批量收录规范。",
-  "sig": "y8nHft_8-cjZKJB6w1oCmzDtsiFejTkYq_uLemaYrczsqHkHj5JXyr62gd_KRQKGuzgL6yLoBIT0Dzs8_JjBDg",
-  "publishedAt": "2026-12-06T03:19:36.238Z"
+  "version": "2.1.6-beta.3",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.6-beta.3/zhenzhu-2.1.6-beta.3-win-x64.exe",
+  "sha256": "9955d3f84317347413642bf92a820a470497d2cba52594d4dbabf8030ef2a192",
+  "size": 955423554,
+  "notes": "臻帙恢复木质档案柜与抽拉动画、增强工程原件归档、支持公开资料包。建模进度新增三项核心技能说明。",
+  "sig": "aeI-gideYei5GRT8hDj0xU_MgO8Q96cBLYwqDiDmX5AHoorNyDtla6aOz4xO_L68PcAmsAfscki635PVbLbjDQ",
+  "publishedAt": "2026-12-06T04:01:46.107Z"
 }

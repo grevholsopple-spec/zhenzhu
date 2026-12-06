@@ -1,10 +1,10 @@
 {
-  "version": "0.9.3",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.9.3/zhenzhu-0.9.3-win-x64.exe",
-  "sha256": "5571c1ff8a08f19409ad3c5c8116da9d4cc679c6a5b936da83b602640376ecd8",
-  "size": 955485211,
-  "sig": "Bfd1R_1HZ2DE0x4vnz4W6VH5xZRhWjMyvDu1icix_-mZgP4g3cdHK5tp0lN7Fe41tgsQSIMfsDNYQG-wwATEDg",
-  "installedVersion": "1.1.6-beta.3",
-  "notes": "安装后显示 1.1.6-beta.3。臻算增加数据库示例和类似工程参考，并优化授权停用与复核。",
-  "publishedAt": "2026-12-06T03:19:36.238Z"
+  "version": "0.9.4",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.9.4/zhenzhu-0.9.4-win-x64.exe",
+  "sha256": "9955d3f84317347413642bf92a820a470497d2cba52594d4dbabf8030ef2a192",
+  "size": 955423554,
+  "sig": "YPNsLawBQh0k0rroYmdQhWQ5S5pHcSlnpzmnrsuRDd46ZHeddbg-ZQ7etFhh3cAgInsJvTaJiQxwxh3kQzZECw",
+  "installedVersion": "2.1.6-beta.3",
+  "notes": "安装后显示 2.1.6-beta.3。臻帙恢复木质档案柜并增强原件归档，建模进度新增三项核心技能说明。",
+  "publishedAt": "2026-12-06T04:01:46.107Z"
 }
