@@ -11,8 +11,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       RELEASE_REPO: ${{ github.repository }}
-      EXPECTED_SHA: 'd4f6df8f75527e7a8fa60ee6c529e85be472e77791328740215519f330caa246'
-      EXPECTED_PAYLOAD: '53058579'
+      EXPECTED_SHA: '5571c1ff8a08f19409ad3c5c8116da9d4cc679c6a5b936da83b602640376ecd8'
+      EXPECTED_PAYLOAD: '60231387'
     steps:
       - name: Retrieve installer inputs
         run: |
@@ -61,8 +61,8 @@ jobs:
           PY
       - name: Upload both verified installer entries
         run: |
-          gh release upload v1.1.6-beta.3 --repo "$RELEASE_REPO" zhenzhu-1.1.6-beta.3-win-x64.exe
+          gh release upload v1.1.6-beta.3 --repo "$RELEASE_REPO" zhenzhu-1.1.6-beta.3-win-x64.exe --clobber
           mv zhenzhu-1.1.6-beta.3-win-x64.exe zhenzhu-0.9.3-win-x64.exe
-          gh release upload v0.9.3 --repo "$RELEASE_REPO" zhenzhu-0.9.3-win-x64.exe
+          gh release upload v0.9.3 --repo "$RELEASE_REPO" zhenzhu-0.9.3-win-x64.exe --clobber
           gh release delete-asset v1.1.6-beta.3 delta-plan.json --repo "$RELEASE_REPO" --yes
           gh release delete-asset v1.1.6-beta.3 delta-payload.bin --repo "$RELEASE_REPO" --yes
