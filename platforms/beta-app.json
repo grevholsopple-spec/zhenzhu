@@ -1,9 +1,9 @@
 {
-  "version": "2.1.6-beta.3",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.6-beta.3/zhenzhu-2.1.6-beta.3-win-x64.exe",
-  "sha256": "9955d3f84317347413642bf92a820a470497d2cba52594d4dbabf8030ef2a192",
-  "size": 955423554,
-  "notes": "臻帙恢复木质档案柜与抽拉动画、增强工程原件归档、支持公开资料包。建模进度新增三项核心技能说明。",
-  "sig": "aeI-gideYei5GRT8hDj0xU_MgO8Q96cBLYwqDiDmX5AHoorNyDtla6aOz4xO_L68PcAmsAfscki635PVbLbjDQ",
-  "publishedAt": "2026-12-06T04:01:46.107Z"
+  "version": "2.1.7-beta.1",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.7-beta.1/zhenzhu-2.1.7-beta.1-win-x64.exe",
+  "sha256": "8c1e98608e60a0164010a614e19870e61bd034af90905b53d30c038bdba6eaa9",
+  "size": 973400512,
+  "notes": "臻算支持 PDF 企业定额导入，臻帙修复 Office 预览，应用内更新增加备用清单和完整包提示。",
+  "sig": "MlJcqgbWzJN7LViTYOmfFmHv6LXWEaZiqASQe7GeNqu1xDVgRWcNT0_XkneMmrip95roIZG4QhLkQpznbONcBw",
+  "publishedAt": "2026-12-06T05:26:36.158Z"
 }
