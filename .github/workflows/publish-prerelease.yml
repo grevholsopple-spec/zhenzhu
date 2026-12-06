@@ -1,0 +1,126 @@
+name: Assemble the prerelease and legacy update
+on:
+  push:
+    branches: [delivery/v2.1.6-beta.3]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_REPO: ${{ github.repository }}
+      EXPECTED_SHA: '9955d3f84317347413642bf92a820a470497d2cba52594d4dbabf8030ef2a192'
+      EXPECTED_PAYLOAD: '29252768'
+    steps:
+      - name: Retrieve installer inputs
+        run: |
+          gh release download v1.1.6-beta.3 --repo "$RELEASE_REPO" --pattern zhenzhu-1.1.6-beta.3-win-x64.exe
+          echo "5571c1ff8a08f19409ad3c5c8116da9d4cc679c6a5b936da83b602640376ecd8  zhenzhu-1.1.6-beta.3-win-x64.exe" | sha256sum --check
+          for attempt in {1..60}; do
+            bytes=$(gh release view v2.1.6-beta.3 --repo "$RELEASE_REPO" --json assets --jq '.assets[] | select(.name=="delta-payload.bin" and .state=="uploaded") | .size')
+            if [ "$bytes" = "$EXPECTED_PAYLOAD" ]; then break; fi
+            sleep 5
+          done
+          test "$bytes" = "$EXPECTED_PAYLOAD"
+          gh release download v2.1.6-beta.3 --repo "$RELEASE_REPO" --pattern app.json --pattern 'delta-*'
+      - name: Reconstruct and validate the installer
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os
+          old = Path("zhenzhu-1.1.6-beta.3-win-x64.exe")
+          new = Path("zhenzhu-2.1.6-beta.3-win-x64.exe")
+          plan = json.loads(Path("delta-plan.json").read_text())
+          meta = json.loads(Path("app.json").read_text())
+          assert old.stat().st_size == plan["oldSize"]
+          assert meta["version"] == "2.1.6-beta.3"
+          assert plan["newSize"] == meta["size"]
+          assert plan["newSha"] == meta["sha256"] == os.environ["EXPECTED_SHA"]
+          digest = hashlib.sha256()
+          offset = 0
+          with old.open("rb") as baseline, Path("delta-payload.bin").open("rb") as patch, new.open("xb") as result:
+              for span in plan["segments"]:
+                  assert span["start"] == offset and span["end"] > offset
+                  source = patch
+                  remaining = span["end"] - offset
+                  if "source" in span:
+                      source = baseline
+                      source.seek(span["source"])
+                  while remaining:
+                      chunk = source.read(min(1024*1024, remaining))
+                      assert chunk
+                      digest.update(chunk)
+                      result.write(chunk)
+                      remaining -= len(chunk)
+                  offset = span["end"]
+              assert not patch.read(1)
+          assert offset == new.stat().st_size == meta["size"]
+          assert digest.hexdigest() == meta["sha256"]
+          PY
+      - name: Upload both verified installer entries
+        run: |
+          gh release upload v2.1.6-beta.3 --repo "$RELEASE_REPO" zhenzhu-2.1.6-beta.3-win-x64.exe
+          mv zhenzhu-2.1.6-beta.3-win-x64.exe zhenzhu-0.9.4-win-x64.exe
+          gh release upload v0.9.4 --repo "$RELEASE_REPO" zhenzhu-0.9.4-win-x64.exe
+          gh release delete-asset v2.1.6-beta.3 delta-plan.json --repo "$RELEASE_REPO" --yes
+          gh release delete-asset v2.1.6-beta.3 delta-payload.bin --repo "$RELEASE_REPO" --yes
+  public-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_REPO: ${{ github.repository }}
+      DATA_ASSET: zhenzhi-shanhai-hotel-archive-2.1.6-beta.3.zip
+      DATA_SHA: ad4b04254ac3d32d20cc247de338128ef2cd86cfa53dc3966174b8ab6f94008c
+      DATA_BYTES: '873214783'
+    steps:
+      - name: Wait for the verified data parts
+        run: |
+          for attempt in {1..180}; do
+            release=$(gh release view v2.1.6-beta.3 --repo "$RELEASE_REPO" --json assets)
+            if jq -e --arg name "$DATA_ASSET" --arg sha "sha256:$DATA_SHA" '.assets | any(.name == $name and .digest == $sha and .state == "uploaded")' <<< "$release" >/dev/null; then
+              echo 'Data already uploaded and hash verified.'
+              exit 0
+            fi
+            count=$(jq '[.assets[] | select((.name | startswith("public-archive-part-")) and .state == "uploaded")] | length' <<< "$release")
+            if [ "$count" = 16 ]; then exit 0; fi
+            sleep 6
+          done
+          exit 1
+      - name: Reconstruct and verify public data
+        run: |
+          release=$(gh release view v2.1.6-beta.3 --repo "$RELEASE_REPO" --json assets)
+          if jq -e --arg name "$DATA_ASSET" --arg sha "sha256:$DATA_SHA" '.assets | any(.name == $name and .digest == $sha and .state == "uploaded")' <<< "$release" >/dev/null; then exit 0; fi
+          gh release download v2.1.6-beta.3 --repo "$RELEASE_REPO" --pattern 'public-archive-part*.json' --pattern 'public-archive-part-*.bin'
+          python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          parts = json.loads(Path('public-archive-parts.json').read_text(encoding='utf-8-sig'))
+          assert len(parts) == 16
+          digest = hashlib.sha256()
+          total = 0
+          with open(os.environ['DATA_ASSET'], 'xb') as target:
+              for index, part in enumerate(parts):
+                  assert part['name'] == f'public-archive-part-{index:02}.bin'
+                  source = Path(part['name'])
+                  assert source.stat().st_size == part['bytes']
+                  check = hashlib.sha256()
+                  with source.open('rb') as stream:
+                      for data in iter(lambda: stream.read(1024 * 1024), b''):
+                          check.update(data)
+                          digest.update(data)
+                          target.write(data)
+                          total += len(data)
+                  assert check.hexdigest() == part['sha256']
+          assert total == int(os.environ['DATA_BYTES'])
+          assert digest.hexdigest() == os.environ['DATA_SHA']
+          PY
+          gh release upload v2.1.6-beta.3 --repo "$RELEASE_REPO" "$DATA_ASSET" --clobber
+      - name: Remove upload parts from the draft
+        run: |
+          gh release view v2.1.6-beta.3 --repo "$RELEASE_REPO" --json assets --jq '.assets[].name | select(startswith("public-archive-part") and (endswith(".bin") or endswith(".json")))' |
+          while IFS= read -r asset; do
+            gh release delete-asset v2.1.6-beta.3 "$asset" --repo "$RELEASE_REPO" --yes
+          done
