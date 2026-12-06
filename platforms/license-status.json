@@ -1,16 +1,10 @@
 {
   "v": 1,
-  "serial": 23,
-  "issuedAt": "2026-12-06T02:05:57.297Z",
-  "validUntil": "2027-01-05T02:05:57.297Z",
+  "serial": 24,
+  "issuedAt": "2026-12-06T02:08:59.364Z",
+  "validUntil": "2027-01-05T02:08:59.365Z",
   "minVersion": "",
-  "revoked": [
-    {
-      "machine": "NMTF-ZEYF-KQWX-DX3S",
-      "at": "2026-12-06",
-      "reason": "管理员停用"
-    }
-  ],
+  "revoked": [],
   "restrictions": {},
-  "sig": "5u_7ESGJ5oaqLugoX1x2GEbP6QX5tsjnDpsNIrIKWj9Uo7pjw6wMa5rBF9pW7w7mTWjEvyVpuM0tLcxJExNsDQ"
+  "sig": "WdPYBaXmK05kPG0wCt3QskfIFAFLTvDGLBZqXSiQtoHG57e48nYKXqzVghSf86gxx9QNf3DO0cDXEXVJ2iNoCQ"
 }
