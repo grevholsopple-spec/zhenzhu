@@ -1,9 +1,9 @@
 {
-  "version": "2.1.7-beta.1",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.7-beta.1/zhenzhu-2.1.7-beta.1-win-x64.exe",
-  "sha256": "8c1e98608e60a0164010a614e19870e61bd034af90905b53d30c038bdba6eaa9",
-  "size": 973400512,
-  "notes": "臻算支持 PDF 企业定额导入，臻帙修复 Office 预览，应用内更新增加备用清单和完整包提示。",
-  "sig": "MlJcqgbWzJN7LViTYOmfFmHv6LXWEaZiqASQe7GeNqu1xDVgRWcNT0_XkneMmrip95roIZG4QhLkQpznbONcBw",
-  "publishedAt": "2026-12-06T05:26:36.158Z"
+  "version": "2.1.8-beta.1",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.8-beta.1/zhenzhu-2.1.8-beta.1-win-x64.exe",
+  "sha256": "104bd2a34b14935b7fca582cefb2fdb106c330ba5e1767b251ae47c47ae428f8",
+  "size": 973405588,
+  "notes": "臻算修复旧项目首次打开诊断显示为零的问题，新增可编辑的企业定额示例库并显示实际条目数。",
+  "sig": "EYSh4kk6mfaSTc6fEWXrQSwy4aAchaOxqJWclrP7V2T7eXlOLvSqT9rmBJZphE_j2AtY1GrFGZLL9VEd0zbXCA",
+  "publishedAt": "2026-12-06T08:02:18.426Z"
 }
