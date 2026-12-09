@@ -19,12 +19,14 @@ jobs:
           gh release download v2.1.8-beta.1 --repo "$RELEASE_REPO" --pattern zhenzhu-2.1.8-beta.1-win-x64.exe
           echo "104bd2a34b14935b7fca582cefb2fdb106c330ba5e1767b251ae47c47ae428f8  zhenzhu-2.1.8-beta.1-win-x64.exe" | sha256sum --check
           for attempt in {1..60}; do
-            bytes=$(gh release view v2.1.9-beta.1 --repo "$RELEASE_REPO" --json assets --jq '.assets[] | select(.name=="delta-payload.bin" and .state=="uploaded") | .size')
+            bytes=$(gh release view v2.1.9-beta.1 --repo "$RELEASE_REPO" --json assets --jq '[.assets[] | select((.name | startswith("delta-chunk-")) and .state=="uploaded") | .size] | add // 0')
             if [ "$bytes" = "$EXPECTED_PAYLOAD" ]; then break; fi
             sleep 5
           done
           test "$bytes" = "$EXPECTED_PAYLOAD"
-          gh release download v2.1.9-beta.1 --repo "$RELEASE_REPO" --pattern app.json --pattern 'delta-*'
+          gh release download v2.1.9-beta.1 --repo "$RELEASE_REPO" --pattern app.json --pattern delta-plan.json --pattern 'delta-chunk-*.bin'
+          test "$(find . -maxdepth 1 -name 'delta-chunk-*.bin' | wc -l)" -eq 9
+          cat delta-chunk-*.bin > delta-payload.bin
       - name: Reconstruct and validate the installer
         run: |
           python3 - <<'PY'
@@ -65,4 +67,6 @@ jobs:
           mv zhenzhu-2.1.9-beta.1-win-x64.exe zhenzhu-2.1.8-win-x64.exe
           gh release upload v2.1.8 --repo "$RELEASE_REPO" zhenzhu-2.1.8-win-x64.exe
           gh release delete-asset v2.1.9-beta.1 delta-plan.json --repo "$RELEASE_REPO" --yes
-          gh release delete-asset v2.1.9-beta.1 delta-payload.bin --repo "$RELEASE_REPO" --yes
+          for chunk in delta-chunk-*.bin; do
+            gh release delete-asset v2.1.9-beta.1 "$chunk" --repo "$RELEASE_REPO" --yes
+          done
