@@ -1,10 +1,10 @@
 {
-  "version": "2.1.7",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.7/zhenzhu-2.1.7-win-x64.exe",
-  "sha256": "104bd2a34b14935b7fca582cefb2fdb106c330ba5e1767b251ae47c47ae428f8",
-  "size": 973405588,
-  "sig": "l4WcHZFeuEBgSYL7Az-roXo7_4X0d6RupxajbV8Mpl5F8OWnaEVCfnONNpsZ-uh7pIDqkgWZ_gkSAFnnnGWaDQ",
-  "installedVersion": "2.1.8-beta.1",
-  "notes": "安装后显示 2.1.8-beta.1。臻算修复旧项目首次打开诊断显示为零的问题，新增可编辑的企业定额示例库并显示实际条目数。",
-  "publishedAt": "2026-12-06T08:02:18.426Z"
+  "version": "2.1.8",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.8/zhenzhu-2.1.8-win-x64.exe",
+  "sha256": "f56f50e5add1c0548b49ff93ba4bcfc8bd6a69ce22b469d0d1aaa7ef1f824eb1",
+  "size": 973413509,
+  "sig": "pljHlT0StH6IS38ueTn03pschovS9OhdUwOJUX2J5Z8cV0GJJGJDDrvn-wn5u8a84PLhIldOfhXuIWtDm9cMCw",
+  "installedVersion": "2.1.9-beta.1",
+  "notes": "安装后显示 2.1.9-beta.1。臻帙增加双向翻书动画。臻磐修复组件缺失时的启动失败，三维不可用时可进入兼容模式查看资料。",
+  "publishedAt": "2026-12-08T15:33:07.790Z"
 }
