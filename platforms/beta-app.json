@@ -1,9 +1,9 @@
 {
-  "version": "2.1.9-beta.1",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.9-beta.1/zhenzhu-2.1.9-beta.1-win-x64.exe",
-  "sha256": "f56f50e5add1c0548b49ff93ba4bcfc8bd6a69ce22b469d0d1aaa7ef1f824eb1",
-  "size": 973413509,
-  "notes": "臻帙增加双向翻书动画。臻磐修复组件缺失时的启动失败，三维不可用时可进入兼容模式查看资料。",
-  "sig": "F7u5Jk5VnYBiwtzeoC2-YBzv77uUtXI9VgUXNEEW554zgn4pA6mND-pazwrYBQm609IMXm9DpjlqUVrZHTTZBw",
-  "publishedAt": "2026-12-08T15:33:07.790Z"
+  "version": "2.1.10-beta.1",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.10-beta.1/zhenzhu-2.1.10-beta.1-win-x64.exe",
+  "sha256": "dbb3725b114fddbab49df1ee7bc86e0afc167a44393f3e004c0ab68ed223e68f",
+  "size": 973327573,
+  "notes": "臻算新增山海酒店清单汇总表示例。导入后显示未组价，点击工作区的一键组价可按装修做法组合多条定额，并区分自动套用、建议确认和人工介入。砌块墙超出 3.6 米部分提示建议确认。",
+  "sig": "28q3vzvC0CefyUmQSRZFkuG8K8hGIVKOhi4M_h3z7xr6SEYdeCUxvKUBpBYWwlGxDdTyzqbC5kUeDG5sNiXlCA",
+  "publishedAt": "2026-12-10T02:52:35.247Z"
 }
