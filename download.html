@@ -23,15 +23,16 @@
     <h1>下载臻筑</h1>
     <p class="lead">一个安装包，五个专业平台、语音、Office 转换和工地数据一起带走。装完用授权码激活，之后不联网也能用。</p>
     <div class="actions">
-      <a class="btn btn-primary" data-zz-update-download href="https://ghfast.top/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.9/zhenzhu-2.1.9-win-x64.exe">下载安装包 <small><span data-zz-ver>2.1.10-beta.1</span> · <span data-zz-size>928 MB</span></small></a>
-      <a class="btn btn-ghost" href="https://ghfast.top/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.10-beta.1/zhenzhu-2.1.10-beta.1-win-x64.exe">下载预发布版 2.1.10-beta.1</a>
+      <a class="btn btn-primary" data-zz-update-download href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.9/zhenzhu-2.1.9-win-x64.exe">下载 Windows 64 位 <small data-zz-size>928 MB</small></a>
+      <a class="btn btn-ghost" id="m2" href="https://gh-proxy.com/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.9/zhenzhu-2.1.9-win-x64.exe" referrerpolicy="no-referrer">备用下载</a>
+    </div>
+    <p style="font-size:14px;margin:10px 0">主链接从 GitHub 下载。若下载未开始，请点「备用下载」或使用<a href="https://ghproxy.net/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.9/zhenzhu-2.1.9-win-x64.exe" id="m3" referrerpolicy="no-referrer">备用线路二</a>。备用线路由第三方提供，安装前请核对<a href="#file-info">文件信息与 SHA-256</a>。</p>
+    <div class="actions">
       <a class="btn btn-ghost" href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.6-beta.3/zhenzhi-shanhai-hotel-archive-2.1.6-beta.3.zip">山海酒店公开资料包</a>
       <a class="btn btn-ghost" href="changelog.html?rev=20261209-2110b1">更新日志 →</a>
       <a class="btn btn-ghost" href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.3/zhenzhu-revit-2027-setup.exe">下载 Revit 2027 建模插件</a>
     </div>
-    <p style="font-size:12.5px;color:var(--ink-3);margin-top:10px">国内建议走上面的加速线路，支持断点续传（可用迅雷/IDM）。其他线路：<a href="https://gh-proxy.com/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.9/zhenzhu-2.1.9-win-x64.exe" id="m2">gh-proxy</a> · <a href="https://ghproxy.net/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.9/zhenzhu-2.1.9-win-x64.exe" id="m3">ghproxy</a> · <a href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.9/zhenzhu-2.1.9-win-x64.exe" id="m1">GitHub 原链</a></p>
-    <div hidden>
-    </div>
+    <p style="font-size:13px;margin-top:10px"><a href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.10-beta.1/zhenzhu-2.1.10-beta.1-win-x64.exe">下载预发布版 2.1.10-beta.1</a> · <a href="https://github.com/grevholsopple-spec/zhenzhu/releases">查看所有版本</a></p>
   </div>
 
   <svg class="sketch" viewBox="0 0 480 340" role="img" aria-label="手绘施工剖面：脚手架、塔吊与吊装">
@@ -99,9 +100,10 @@
     </ul>
   </section>
   <section class="card"><span class="tick"></span>
-    <h2 style="margin-top:0">文件信息</h2>
+    <h2 id="file-info" style="margin-top:0">文件信息</h2>
     <table>
-      <tr><th>版本</th><td><span data-zz-ver>2.1.10-beta.1</span>（臻筑）</td></tr>
+      <tr><th>发布版本</th><td data-zz-release>2.1.9</td></tr>
+      <tr><th>安装后显示</th><td data-zz-ver>2.1.10-beta.1</td></tr>
       <tr><th>文件</th><td data-zz-file>zhenzhu-2.1.9-win-x64.exe</td></tr>
       <tr><th>大小</th><td data-zz-size>928 MB</td></tr>
       <tr><th>系统</th><td>Windows 10 / 11 x64</td></tr>
@@ -144,12 +146,13 @@ fetch('platforms/app.json?release=' + Date.now(), { cache: 'no-store' }).then(r 
   const file = 'zhenzhu-' + app.version + '-win-x64.exe'
   if (app.url !== prefix + 'v' + app.version + '/' + file || !/^[a-f0-9]{64}$/i.test(app.sha256 ?? '')) return
   document.querySelectorAll('[data-zz-ver]').forEach(el => { el.textContent = typeof app.installedVersion === 'string' && /^\d+\.\d+\.\d+-beta\.\d+$/.test(app.installedVersion) ? app.installedVersion : app.version })
+  document.querySelectorAll('[data-zz-release]').forEach(el => { el.textContent = app.version })
   document.querySelectorAll('[data-zz-file]').forEach(el => { el.textContent = file })
   document.querySelectorAll('[data-zz-sha]').forEach(el => { el.textContent = app.sha256.toUpperCase() })
   if (typeof app.size === 'number' && Number.isFinite(app.size) && app.size > 0) {
     document.querySelectorAll('[data-zz-size]').forEach(el => { el.textContent = Math.round(app.size / 1048576) + ' MB' })
   }
-  document.querySelectorAll('[data-zz-update-download], #m1, #m2, #m3').forEach(a => {
+  document.querySelectorAll('[data-zz-update-download], #m2, #m3').forEach(a => {
     const at = a.href.indexOf(prefix)
     if (at >= 0) a.href = a.href.slice(0, at) + app.url
   })
