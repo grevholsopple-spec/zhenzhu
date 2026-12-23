@@ -21,9 +21,18 @@
     return (x[3] ?? Infinity) === (y[3] ?? Infinity) ? 0 : (x[3] ?? Infinity) - (y[3] ?? Infinity)
   }
 
-  async function getJSON(url) {
+  // 页面内的版本下限独立于本地存储，禁用或清空存储也不能使当前页面回退。
+  const shown = {
+    app: { version: floor.app, sha256: knownHash },
+    'beta-app': { version: floor['beta-app'], sha256: knownHash }
+  }
+
+  async function getJSON(url, signal) {
+    if (signal?.aborted) return null
     const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 7000)
+    const cancel = () => controller.abort()
+    signal?.addEventListener('abort', cancel, { once: true })
+    const timer = setTimeout(cancel, 7000)
     try {
       const response = await fetch(url, {
         cache: 'no-store', credentials: 'omit', redirect: 'error', signal: controller.signal
@@ -34,6 +43,7 @@
       return null
     } finally {
       clearTimeout(timer)
+      signal?.removeEventListener('abort', cancel)
     }
   }
 
@@ -55,25 +65,32 @@
     return null
   }
 
-  async function channelRelease(channel, key) {
+  async function channelRelease(channel, key, signal) {
     const storageKey = 'zhenzhu.verified.v1.' + channel
-    let previous
-    try { previous = JSON.parse(localStorage.getItem(storageKey)) } catch { /* 禁用存储仍可使用 */ }
-    const [saved, live] = await Promise.all([
-      verify(channel, previous, key),
-      getJSON('platforms/' + channel + '.json?t=' + Date.now()).then(item => verify(channel, item, key))
-    ])
-    if (saved && (!live || compare(saved.version, live.version) >= 0)) return saved
-    if (live) {
-      try { localStorage.setItem(storageKey, JSON.stringify(live)) } catch { /* 可选的防降级缓存 */ }
+    const data = await getJSON('platforms/' + channel + '.json?t=' + Date.now(), signal)
+    const live = await verify(channel, data, key)
+    // 跨标签页也可能已收到新版，在网络返回后再核对缓存。
+    let raw
+    try { raw = localStorage.getItem(storageKey) } catch { /* 可禁用存储 */ }
+    let saved
+    try { saved = await verify(channel, JSON.parse(raw), key) } catch { /* 忽略损坏的缓存 */ }
+    const best = saved && (!live || compare(saved.version, live.version) >= 0) ? saved : live
+    const current = shown[channel]
+    if (signal.aborted || !best || compare(best.version, current.version) < 0 ||
+        (best.version === current.version && best.sha256 !== current.sha256)) return current
+    if (best === live) {
+      try {
+        if (localStorage.getItem(storageKey) === raw) localStorage.setItem(storageKey, JSON.stringify(live))
+      } catch { /* 可禁用存储 */ }
     }
-    return live
+    return best.version === current.version ? current : best
   }
 
   // 新版大小和说明来自精确标签下同一份公开资产，不采用清单中的未签名元数据。
   async function describe(item, beta) {
     const selector = beta ? '[data-zz-beta-notes]' : '[data-zz-stable-notes]'
     const release = await getJSON('https://api.github.com/repos/' + repo + '/releases/tags/v' + item.version)
+    if (shown[beta ? 'beta-app' : 'app'] !== item) return
     if (!release || release.tag_name !== 'v' + item.version || release.draft !== false ||
         release.prerelease !== beta || !Array.isArray(release.assets)) return
     const asset = release.assets.find(x => x?.browser_download_url === item.url &&
@@ -89,47 +106,87 @@
   }
 
   function render(stable, beta) {
-    if (stable) {
+    const stableChanged = stable !== shown.app
+    const betaChanged = beta !== shown['beta-app']
+    if (!stableChanged && !betaChanged) return
+    shown.app = stable
+    shown['beta-app'] = beta
+
+    if (stableChanged) {
       const { version, sha256, url } = stable
-      // 兼容编号与安装版号可不同。只有两条已验签清单指向同一文件时才关联版号。
-      const installed = sha256 === knownHash ? floor['beta-app']
-        : beta && beta.sha256 === sha256 && compare(beta.version, version) > 0 ? beta.version : null
       replaceText('[data-zz-release]', version)
-      replaceText('[data-zz-ver]', installed ?? '')
-      document.querySelectorAll('[data-zz-install-info]').forEach(el => { el.hidden = !installed })
       replaceText('[data-zz-file]', fileName(version))
       replaceText('[data-zz-sha]', sha256.toUpperCase())
       link('[data-zz-update-download]', url)
       link('#m2', 'https://gh-proxy.com/' + url)
       link('#m3', 'https://ghproxy.net/' + url)
       link('[data-zz-stable-tag]', releases + 'tag/v' + version)
-      if (version !== floor.app) {
-        replaceText('[data-zz-size]', '见发布页')
-        replaceText('[data-zz-stable-notes]', '本次更新内容请查看正式发布记录。')
-        void describe(stable, false)
-      }
+      replaceText('[data-zz-size]', '见发布页')
+      replaceText('[data-zz-stable-notes]', '本次更新内容请查看正式发布记录。')
+      void describe(stable, false)
     }
-    if (beta) {
+    if (betaChanged) {
       replaceText('[data-zz-beta]', beta.version)
       link('[data-zz-beta-download]', beta.url)
       link('[data-zz-beta-tag]', releases + 'tag/v' + beta.version)
-      if (beta.version !== floor['beta-app']) {
-        replaceText('[data-zz-beta-notes]', '本次更新内容请查看预发布记录。')
-        if (document.querySelector('[data-zz-beta-notes]')) void describe(beta, true)
-      }
-    }
-    const current = stable?.version ?? floor.app
-    const preview = beta?.version ?? floor['beta-app']
-    if (preview === floor['beta-app'] && stable && stable.sha256 !== knownHash) {
+      replaceText('[data-zz-beta-notes]', '本次更新内容请查看预发布记录。')
+      if (document.querySelector('[data-zz-beta-notes]')) void describe(beta, true)
+    } else if (beta.version === floor['beta-app'] && stable.sha256 !== knownHash) {
       replaceText('[data-zz-beta-notes]', '臻算支持导入山海酒店清单汇总表，并按装修做法一键组价。')
     }
-    if (compare(preview, current) <= 0) replaceText('[data-zz-beta-label]', '历史预发布版')
+
+    // 安装版号只采用已核对的历史映射，或两个已验签的同一文件。
+    const newerBeta = compare(beta.version, stable.version) > 0
+    const installed = stable.sha256 === knownHash ? floor['beta-app']
+      : newerBeta && beta.sha256 === stable.sha256 ? beta.version : null
+    replaceText('[data-zz-ver]', installed ?? '')
+    document.querySelectorAll('[data-zz-install-info]').forEach(el => { el.hidden = !installed })
+    replaceText('[data-zz-beta-label]', newerBeta ? '预发布版' : '历史预发布版')
   }
 
-  async function refresh() {
+  async function start() {
     const key = await crypto.subtle.importKey('raw', bytes(publicKey), 'Ed25519', false, ['verify'])
-    const [stable, beta] = await Promise.all([channelRelease('app', key), channelRelease('beta-app', key)])
-    render(stable, beta)
+    let timer, active
+    let pending = false
+    const visible = () => !document.hidden && navigator.onLine !== false
+
+    async function refresh() {
+      if (!visible()) return
+      if (active) {
+        pending = true
+        return
+      }
+      active = new AbortController()
+      const { signal } = active
+      try {
+        const [stable, beta] = await Promise.all([
+          channelRelease('app', key, signal), channelRelease('beta-app', key, signal)
+        ])
+        if (!signal.aborted && visible()) render(stable, beta)
+      } catch { /* 单次检查失败保留已验证的版本，下轮继续。 */ }
+      finally {
+        active = null
+        if (pending) {
+          pending = false
+          void refresh()
+        }
+      }
+    }
+
+    function reschedule() {
+      clearInterval(timer)
+      if (!visible()) {
+        pending = false
+        active?.abort()
+        return
+      }
+      timer = setInterval(refresh, 30000)
+      void refresh()
+    }
+    document.addEventListener('visibilitychange', reschedule)
+    window.addEventListener('offline', reschedule)
+    window.addEventListener('online', reschedule)
+    reschedule()
   }
-  refresh().catch(() => { /* 保持静态基线，禁止采用未验签的新链接。 */ })
+  start().catch(() => { /* 浏览器不支持验签时保留静态下载入口。 */ })
 })()
