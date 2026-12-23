@@ -1,123 +1,47 @@
-<!doctype html><html lang="zh-CN"><head><style>@view-transition{navigation:auto}</style><meta charset="utf-8">
+<!doctype html>
+<html lang="zh-CN" id="top"><head><meta charset="utf-8"><style>@view-transition{navigation:auto}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>臻筑 · 建筑全过程的 AI 助手</title>
-<link rel="stylesheet" href="assets/site.css?v=20261130e"></head><body>
-<header><nav>
-  <span class="brand"><img src="assets/app-icon.png" alt="">臻筑</span>
-  <a href="index.html">首页</a>
-  <a href="download.html?rev=20261221">下载</a>
-  <a href="zhenjing.html">臻境</a>
-  <a href="enterprise.html">企业版</a>
-  <a href="manual.html">使用手册</a>
-  <a href="help.html">帮助中心</a>
-  <a href="changelog.html?rev=20261204-6">更新日志</a>
-  <a href="licenses.html">开源许可</a>
-  <a href="privacy.html">隐私</a>
-  <a href="terms.html">协议</a>
-  <a href="contact.html">联系</a>
-</nav></header>
-<main>
-
-<section class="hero">
-  <div>
-    <span class="tag">建筑全过程</span><span class="tag">本地部署</span><span class="tag">离线可用</span>
-    <h1>把图纸、算式和交底<br>画在同一张纸上</h1>
-    <p class="lead">臻筑是面向建筑工程全过程的助手：读图、算结构、组价、出汇报、操作电脑。数据留在本机，每条结论都能追到构件和依据。</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="download.html?rev=20261221">下载桌面端</a>
-      <a class="btn btn-ghost" href="manual.html">先看使用手册 →</a>
-    </div>
-  </div>
-
-  <!-- 手绘剖面：楼体、塔吊、树、人、尺寸线 -->
-    <svg class="sketch" viewBox="0 0 560 420" role="img" aria-label="手绘建筑剖面与塔吊">
-    <g class="wash">
-      <ellipse cx="300" cy="250" rx="190" ry="140" fill="var(--wash-blue)" opacity=".34"/>
-      <ellipse cx="120" cy="300" rx="100" ry="66" fill="var(--wash-green)" opacity=".42"/>
-      <ellipse cx="470" cy="320" rx="86" ry="52" fill="var(--wash-sand)" opacity=".55"/>
-    </g>
-
-    <g fill="none" stroke="#2b3a46" stroke-width="1.05" stroke-linecap="round" opacity=".9">
-      <path d="M246 356 v-9 M246 349 l-4 -6 M246 349 l4 -6 M243 356 h6"/>
-      <path d="M332 356 v-8 M332 350 l-3 -5 M332 350 l3 -5 M330 356 h4"/>
-      <path d="M96 96 q6 -5 12 0 M112 88 q5 -4 10 0 M126 99 q5 -4 10 0" stroke-width="1"/>
-      <path d="M40 372 h480" stroke-width="1.1"/>
-      <path d="M40 379 h480" stroke-width=".7" opacity=".4"/>
-    </g>
-    <g stroke="#8a96a1" stroke-width=".7" opacity=".45">
-      <path d="M52 372 l-8 12 M76 372 l-8 12 M100 372 l-8 12 M124 372 l-8 12 M148 372 l-8 12 M172 372 l-8 12 M196 372 l-8 12 M220 372 l-8 12 M244 372 l-8 12 M268 372 l-8 12 M292 372 l-8 12 M316 372 l-8 12 M340 372 l-8 12 M364 372 l-8 12 M388 372 l-8 12 M412 372 l-8 12 M436 372 l-8 12 M460 372 l-8 12 M484 372 l-8 12 M508 372 l-8 12"/>
-    </g>
-
-    <g class="ink">
-      <path pathLength="1" d="M210 372 V150 H392 V372"/>
-      <path pathLength="1" d="M210 196 H392 M210 240 H392 M210 284 H392 M210 328 H392"/>
-      <path pathLength="1" d="M226 172 h26 M268 172 h26 M310 172 h26 M352 172 h26"/>
-      <path pathLength="1" d="M226 216 h26 M268 216 h26 M310 216 h26 M352 216 h26"/>
-      <path pathLength="1" d="M226 260 h26 M268 260 h26 M310 260 h26 M352 260 h26"/>
-      <path pathLength="1" d="M226 304 h26 M268 304 h26 M310 304 h26 M352 304 h26"/>
-      <path pathLength="1" d="M282 372 V344 a18 18 0 0 1 36 0 V372"/>
-      <path pathLength="1" d="M206 150 H396 M206 144 H396 M300 144 V128 h34 V144"/>
-      <path pathLength="1" d="M210 150 L196 136 M392 150 L406 136"/>
-      <path pathLength="1" d="M210 118 H392 M210 112 V124 M392 112 V124"/>
-      <path pathLength="1" d="M456 372 V124 M430 124 H524"/>
-      <path pathLength="1" d="M450 348 L462 328 M462 348 L450 328 M450 308 L462 288 M462 308 L450 288 M450 268 L462 248 M462 268 L450 248 M450 228 L462 208 M462 228 L450 208 M450 188 L462 168 M462 188 L450 168"/>
-      <path pathLength="1" d="M470 124 L482 136 M494 124 L506 136 M504 124 L516 136"/>
-      <path pathLength="1" d="M456 124 L430 140 M508 124 V196 M500 196 h16 M508 196 v10"/>
-      <path pathLength="1" d="M70 320 q-4 -12 6 -16 M78 304 q0 -12 12 -14 M94 292 q8 -8 20 -4 M116 290 q12 0 14 12 M132 302 q6 8 0 14 M70 330 q-2 8 6 12"/>
-      <path pathLength="1" d="M104 372 V324"/>
-      <path pathLength="1" d="M150 338 q-4 -10 6 -14 M160 326 q2 -10 14 -10 M176 318 q10 0 12 10 M188 330 q4 8 -2 12 M150 346 q-2 6 4 10"/>
-      <path pathLength="1" d="M166 372 V344"/>
-      <path pathLength="1" d="M186 360 q-2 -8 6 -10 M194 350 q4 -8 12 -6 M204 346 q8 2 6 10 M186 368 q-2 6 4 8"/>
-      <path pathLength="1" d="M196 372 V362"/>
-    </g>
-    <text x="301" y="110" font-family="Georgia,serif" font-size="11" fill="#5c6b78" text-anchor="middle">30.12 m</text>
-  </svg>
+<title>臻筑 · 建筑工程工作台</title>
+<meta name="description" content="探索臻境、臻磐、臻恒、臻算和臻帙五个专业平台，获取桌面端、在线演示、使用手册与授权申请。"><link rel="icon" href="assets/app-icon.png">
+<link rel="stylesheet" href="assets/brand.css?v=20261223p"></head><body class="home" data-page="index">
+<a class="skip" href="#content">跳到正文</a>
+<header class="mast"><nav class="shell bar" aria-label="主导航">
+<a class="brand" href="index.html" aria-label="臻筑首页"><img alt="" src="assets/app-icon.png" width="31" height="31">臻筑</a>
+<div class="nav-links" id="main-links"><a href="zhenjing.html">臻境</a><a href="zhenpan.html">臻磐</a><a href="zhenheng.html">臻恒</a><a href="zhensuan.html">臻算</a><a href="zhenzhi.html">臻帙</a><i></i><a href="enterprise.html">企业版</a>
+<details class="assist"><summary>支持</summary><div><a href="manual.html">使用手册</a><a href="help.html">帮助中心</a><a href="changelog.html">更新日志</a><a href="contact.html">联系我们</a></div></details></div>
+<a class="nav-get" href="download.html">下载中心</a>
+<button class="mobile" aria-label="打开导航" aria-controls="main-links" aria-expanded="false"><span></span><span></span></button>
+</nav><nav class="mobile-products shell" aria-label="专业平台"><a href="zhenjing.html">臻境</a><a href="zhenpan.html">臻磐</a><a href="zhenheng.html">臻恒</a><a href="zhensuan.html">臻算</a><a href="zhenzhi.html">臻帙</a></nav></header>
+<main id="content"><section class="hero-home" aria-labelledby="intro"><div class="scene">
+<picture><source media="(max-width: 720px)" srcset="assets/products/campus-s.webp"><img class="art" src="assets/products/campus.webp" width="1920" height="825" alt="现代酒店建筑分层概念图" fetchpriority="high"></picture>
+<div class="spot pin-zhenpan"><button aria-label="结构与施工" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M12 6v12M6 12h12"/></svg></button><div hidden><strong>结构与施工</strong><p>在分步演示中核对节点和施工顺序。</p><a href="zhenpan.html">了解臻磐</a></div></div>
+<div class="spot pin-zhenheng"><button aria-label="暖通方案" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M12 6v12M6 12h12"/></svg></button><div hidden><strong>暖通方案</strong><p>切换建筑类型，比较系统能耗与投资。</p><a href="zhenheng.html">了解臻恒</a></div></div>
+<div class="spot pin-zhenjing"><button aria-label="室内与外立面" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M12 6v12M6 12h12"/></svg></button><div hidden><strong>室内与外立面</strong><p>从园区走进大堂，再按楼层对照图纸。</p><a href="zhenjing.html">了解臻境</a></div></div>
+</div>
+<div class="shell copyarea"><div class="home-copy"><div class="eyebrow">臻筑 · 建筑工程工作台</div>
+<h1 id="intro">一座建筑，<br><span>五种视角。</span></h1>
+<p>从三维漫游、施工交底到暖通比选、<br>清单组价和工程归档。</p>
+<div class="actions"><a class="btn btn-primary" href="download.html">下载臻筑</a><a class="btn plain" href="#platforms">探索平台</a></div></div></div>
 </section>
-
-<hr>
-
-<h2>四个方向，一套数据</h2>
-<div class="grid">
-  <div class="card"><span class="tick"></span><span class="tag">建筑</span><h3>读图与核对</h3>
-    <p>DXF 图纸抽取构件编号、图层与块；两版构件差异核对，每条结论带来源。</p></div>
-  <div class="card"><span class="tick"></span><span class="tag">造价</span><h3>组价与取费</h3>
-    <p>定额换算、清单组价、山东 2022/2025 两套取费链，金额由引擎算，不靠估。</p></div>
-  <div class="card"><span class="tick"></span><span class="tag">结构</span><h3>确定性计算</h3>
-    <p>楼板承载、模板支架、截面速判、钢梁，出带条文号的计算书。</p></div>
-  <div class="card"><span class="tick"></span><span class="tag">交付</span><h3>汇报与文档</h3>
-    <p>按设计系统生成 16:9 汇报，Word／Excel／PDF 走 Office 引擎，格式不乱。</p></div>
-</div>
-
-<h2>五个平台，一个入口</h2>
-<div class="card"><span class="tick"></span>
-  <table>
-    <tr><th><a href="zhenjing.html">臻境</a></th><td>装修设计与图算：实景漫游、图纸出量、计算书联动。 <a href="zhenjing.html#download">下载臻境独立版</a></td></tr>
-    <tr><th>臻磐</th><td>施工交底：节点工序预演；高支模监测与浇筑全过程模拟。</td></tr>
-    <tr><th>臻恒</th><td>空调系统对比：八大系统同屏比选，能耗与投资一目了然。</td></tr>
-    <tr><th>臻算</th><td>清单与组价：导入清单、套定额、换价换量，出计价报表。</td></tr>
-    <tr><th>臻帙</th><td>工程档案：规范全文检索，项目文件按抽屉归档。</td></tr>
-  </table>
-</div>
-
-<h2>还会自己开浏览器</h2>
-<div class="card"><span class="tick"></span>
-  <p style="margin-top:0">登录后台、查招标公告、填表单、走一遍页面流程——AI 可以自己拉起一个独立浏览器，用<b>看得见的鼠标</b>点、滚、拖、打字，每一步截图留证。</p>
-  <ul class="kit">
-    <li><span class="dot"></span><span>按文字或坐标点击，支持悬停、拖拽、滚轮、逐字输入，走的是真实鼠标与键盘事件。</span></li>
-    <li><span class="dot"></span><span>只操作自己拉起的独立浏览器，不动你正在用的窗口；登录态由你亲手登录一次。</span></li>
-    <li><span class="dot"></span><span>付款、提交、删除这类动作，先复述“要点哪里、会发生什么”，得到同意再点。</span></li>
-  </ul>
-</div>
-<h2>适合谁</h2>
-<p>项目组、造价与结构工程师、建模人员。面向真实工程数据，不替代注册专业人员的审核。</p>
-
-<h2 id="trial">申请试用 / 开通</h2>
+<section class="shelf" id="platforms" aria-label="专业平台"><div class="shell sectionhead"><h2>探索五个平台</h2>
+<div class="rail-control"><button data-step="-1" aria-label="向前浏览平台"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="m15 5-7 7 7 7"/></svg></button><button data-step="1" aria-label="向后浏览平台"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+<div class="rail"><a class="tile" href="zhenjing.html"><img class="art" src="zhenjing/dusk.webp" alt="" loading="lazy" width="1920" height="1080"><div class="tile-text"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12M3 7l9 5 9-5M7.5 4.5l9 5v5"/></svg></span><h3>臻境</h3><p>三维漫游与装修算量</p></div><b aria-hidden="true">+</b></a><a class="tile" href="zhenpan.html"><picture><source media="(max-width: 720px)" srcset="assets/products/zhenpan-s.webp"><img class="art" src="assets/products/zhenpan.webp" width="1920" height="825" alt="" loading="lazy"></picture><div class="tile-text"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M3 21V7h18v14M2 7h20M6 7V3h12v4M5 10l14 11m0-11L5 21M12 7v14M2 21h20"/></svg></span><h3>臻磐</h3><p>施工交底与工序预演</p></div><b aria-hidden="true">+</b></a><a class="tile" href="zhenheng.html"><picture><source media="(max-width: 720px)" srcset="assets/products/zhenheng-s.webp"><img class="art" src="assets/products/zhenheng.webp" width="1920" height="825" alt="" loading="lazy"></picture><div class="tile-text"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><circle cx="12" cy="12" r="2"/><path d="M10 11C4 4 13 .4 16 3c2 2-2 4-2.5 8m.5 1c8-3 10 6 6 8-3 1-3-3-8-6m-1 0c-1 9-10 5-9 0 1-3 4 0 8-2"/></svg></span><h3>臻恒</h3><p>暖通系统比选</p></div><b aria-hidden="true">+</b></a><a class="tile" href="zhensuan.html"><picture><source media="(max-width: 720px)" srcset="assets/products/zhensuan-s.webp"><img class="art" src="assets/products/zhensuan.webp" width="1920" height="825" alt="" loading="lazy"></picture><div class="tile-text"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.3m3.7 0h.3m3.7 0h.3M8 17h.3m3.7 0h.3m3.7 0h.3"/></svg></span><h3>臻算</h3><p>工程清单与组价</p></div><b aria-hidden="true">+</b></a><a class="tile" href="zhenzhi.html"><picture><source media="(max-width: 720px)" srcset="assets/products/zhenzhi-s.webp"><img class="art" src="assets/products/zhenzhi.webp" width="1920" height="825" alt="" loading="lazy"></picture><div class="tile-text"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M12 6c-3-2-6-2.5-10-2v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2zm0 0v15M5.5 9l3 .5M5.5 13l3 .5"/></svg></span><h3>臻帙</h3><p>规范检索与工程档案</p></div><b aria-hidden="true">+</b></a></div></section><section class="usecase"><div class="shell">
+<div class="story-intro"><h2>在山海酒店，<br>从现场看到清单。</h2><p>从大堂乘电梯到五层，打开平面图选中样板间。再单独点一面墙，核对洞口扣减和对应做法。</p><a href="zhenjing.html#tour">查看臻境实机画面</a></div>
+<div class="story-stage"><div class="toggles" role="group" aria-label="选择演示视图"><button aria-pressed="true" data-story="lobby">大堂漫游</button><button aria-pressed="false" data-story="measure">选房算量</button></div>
+<img width="1600" height="900" src="zhenjing/lobby.webp" alt="山海酒店一层大堂实机截图" loading="lazy" id="workspace"></div>
+</div></section>
+<section class="shell capability"><h2>臻筑工作台</h2><div class="benefits">
+<article><h3>读图与核对</h3><p>从 DXF 中读取图层、块和构件编号，对照两版图纸查找变更。</p></article>
+<article><h3>结构与计价</h3><p>查看计算书，对照定额调整人材机价格，把待确认项留给项目组复核。</p></article>
+<article><h3>汇报与交付</h3><p>整理表格、文档和演示稿，使用 Office 转换功能生成 PDF。</p></article></div>
+<details><summary>浏览器操作与确认</summary><p>工作台可在独立浏览器里查询公开信息、填写表单并保留步骤截图。付款、提交、删除等操作需要你确认。</p></details>
+</section><section class="request-zone"><div class="shell request-layout"><div><h2 id="trial">申请使用臻筑</h2>
 <p class="lead" id="trial-instructions">填写后可复制申请单，发给项目组。</p>
-<div class="card" data-reveal="off"><span class="tick"></span>
-  <div class="plans3" id="plans">
-    <label data-plan="trial"><b>试用版</b><small>14 天 · ¥0</small></label>
-    <label data-plan="pro"><b>专业版</b><small>¥1,980 / 年 · 台</small></label>
-    <label data-plan="enterprise"><b>企业版</b><small>多机 · 按需报价</small></label>
+</div><div class="request" data-reveal="off"><span class="tick"></span>
+  <div class="plans3" id="plans" role="radiogroup" aria-label="选择授权方案">
+    <label role="radio" tabindex="0" data-plan="trial"><b>试用版</b><small>14 天 · ¥0</small></label>
+    <label role="radio" tabindex="0" data-plan="pro"><b>专业版</b><small>¥1,980 / 年 · 台</small></label>
+    <label role="radio" tabindex="0" data-plan="enterprise"><b>企业版</b><small>多机 · 按需报价</small></label>
   </div>
   <form id="order" class="form" method="post" data-form-id="45b254827f26ed58fe6c173a525e6c89">
     <label>单位 / 项目组<input id="org" name="organization" maxlength="100" autocomplete="organization" placeholder="例如：山海酒店项目部"></label>
@@ -131,9 +55,12 @@
   </form>
   <noscript><p>请启用 JavaScript，或直接联系项目组申请。</p></noscript>
   <div id="out" role="status" aria-live="polite"></div>
-</div>
-<script src="assets/usage-request.js?v=20261205-1" defer></script>
-</main>
-<footer>© 2026 臻境酒店建造与装修全过程数智协同管理项目组 · <a href="licenses.html">开源许可</a></footer>
-<script src="assets/site.js?v=20261130d" defer></script>
-</body></html>
+</div></div></section></main><footer class="bottom"><div class="shell">
+<div class="sitemap"><div class="sign"><a class="brand" href="index.html"><img alt="" width="31" height="31" src="assets/app-icon.png">臻筑</a><p>建筑工程工作台</p></div>
+<div><strong>专业平台</strong><a href="zhenjing.html">臻境</a><a href="zhenpan.html">臻磐</a><a href="zhenheng.html">臻恒</a><a href="zhensuan.html">臻算</a><a href="zhenzhi.html">臻帙</a></div>
+<div><strong>获取臻筑</strong><a href="download.html">下载中心</a><a href="index.html?plan=trial#trial">申请试用</a><a href="enterprise.html">企业版</a></div>
+<div><strong>服务与支持</strong><a href="manual.html">使用手册</a><a href="help.html">帮助中心</a><a href="changelog.html">更新日志</a><a href="contact.html">联系我们</a></div>
+<div><strong>条款与许可</strong><a href="licenses.html">开源许可</a><a href="privacy.html">隐私说明</a><a href="terms.html">使用协议</a></div></div>
+<div class="credit">© 2026 臻境酒店建造与装修全过程数智协同管理项目组<a href="#top">返回顶部</a></div></div></footer>
+<script src="assets/brand.js?v=20261223p" defer></script>
+<script src="assets/usage-request.js?v=20261205-1" defer></script></body></html>
