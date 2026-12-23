@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>臻境 · 三维漫游与装修算量 | 臻筑</title>
+<meta name="description" content="臻境 Windows 独立版。漫游山海庄园，在酒店里对照图纸、选择房间或墙段，导出工程量和计算式。">
+<link rel="icon" href="zhenjing/mark.svg">
+<link rel="stylesheet" href="zhenjing/page.css">
+</head>
+<body>
+<header><nav aria-label="站内导航">
+<a class="brand" href="./"><img src="assets/app-icon.png" width="32" height="32" alt="">臻筑</a><i></i>
+<a class="product" href="#top"><img src="zhenjing/mark.svg" width="31" height="31" alt="">臻境</a>
+<a class="section" href="#tour">实机预览</a><a class="section" href="#help">安装说明</a><a class="small" href="#download">下载臻境</a>
+</nav></header>
+<main id="top">
+<section class="hero" aria-labelledby="name">
+<div class="inside"><div class="word"><div class="over">ZHENJING <span></span> WINDOWS</div>
+<h1 id="name">臻境</h1><h2>走进建筑，核对每一面墙。</h2>
+<p>在酒店里漫游，回到平面图选中房间。<br>从墙面扣减到清单金额，逐项查看计算过程。</p>
+<a class="get" href="#download"><svg viewBox="0 0 22 22" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M1 4l8-1v7H1zm10-1.3L21 1v9H11zM1 12h8v7l-8-1zm10 0h10v9l-10-1.7z"/></svg>下载 Windows 版</a>
+<small>V1.0 R8.1 预览版　·　64 位　·　无需安装虚幻编辑器</small></div></div>
+<span class="caption">山海酒店 · 概念效果图</span>
+</section>
+<section class="wrap" id="tour">
+<div class="sectionTitle"><div><span class="over">UE 5.9　 /　 实机预览</span><h2>从园区走到施工图</h2></div>
+<div class="switch" role="group" aria-label="查看实机画面"><button aria-pressed="true" data-key="lobby">大堂漫游</button><button aria-pressed="false" data-key="campus">园区街景</button><button aria-pressed="false" data-key="night">酒店夜景</button><button aria-pressed="false" data-key="measure">工程算量</button></div></div>
+<figure><button id="zoom" aria-label="放大当前画面"><img id="scene" src="zhenjing/lobby.webp" alt="酒店一层大堂与楼层导航" width="1600" height="900" loading="lazy"></button>
+<figcaption><span id="desc" aria-live="polite">从一层大堂出发，沿走道乘客梯前往五楼样板间。</span><button id="large">放大查看</button></figcaption></figure>
+<dialog><button id="close" aria-label="关闭大图">关闭</button><img id="detail" alt=""></dialog>
+</section>
+<div class="blue"><section class="wrap install" id="download">
+<div><span class="over">WINDOWS　 /　 x64</span><h2>安装臻境</h2>
+<p>V1.0 R8.1 预览版　·　<span id="size">1.01 GiB</span></p>
+<p>内含山海庄园、山海酒店、工程算量和经典模式。可单独安装，无需先装臻筑。</p></div>
+<div class="action">
+<a class="get" id="package" href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/zhenjing-v1.0-r8.1/Zhenjing-1.0-R8.1-x64.exe">下载完整安装包</a>
+<a id="release" href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/zhenjing-v1.0-r8.1">发行说明与校验文件</a>
+<details><summary>查看 SHA-256</summary><code id="hash">f56964934849fcf8741ad79dc0bf65b986f94d38d090a9ee1116170006712250</code></details>
+</div></section></div>
+<section class="wrap help" id="help"><h2>下载之后</h2>
+<div>
+<details open><summary>怎么安装和启动？</summary><p>在 64 位 Windows 电脑上运行安装程序，选择 D 盘或其他非 C 盘的空文件夹。建议安装前留出 4 GB 空间。此预览包未做代码签名，可先核对 SHA-256。桌面双击「臻境（UE 5.9）」。若已有旧版同名快捷方式，请从新安装目录中的 Zhenjing.exe 启动新版。</p></details>
+<details><summary>怎么收到更新提醒？</summary><p>安装时可勾选实时提醒，也可以在运行时点击 Windows 系统托盘里的臻境图标。开启常规检查后，启动时和运行期间每 10 分钟从 GitHub 读取版本号。实时提醒另外连接 ntfy.sh 的公开频道。服务方能看到访问 IP，更新组件不上传工程、图纸或账号。点击通知进入本页，自行决定何时下载。退出臻境后停止检查。</p></details>
+<details><summary>如何兼顾画质与流畅度？</summary><p>进入山海庄园后选择精细模式看近景，或在显卡负载较高时选轻量模式。园区漫游时按 F6 可查看帧率。首次加载和切换季节可能出现短暂停顿。</p></details>
+<details><summary>如何导出单间或墙段？</summary><p>在工程算量中选中对象，切到「仅选中范围」，确认按钮显示「导出选中」。表格搜索只筛选画面。经典演示保留全楼导出。示例单价、模型用途和工程量需结合实际图纸与计价依据复核。</p></details>
+</div></section>
+</main>
+<footer><a href="./">臻筑官网</a><a href="download.html">臻筑下载中心</a><a href="contact.html">联系团队</a><a href="privacy.html">隐私说明</a></footer>
+<script src="zhenjing/page.js"></script></body></html>

@@ -1,0 +1,44 @@
+name: Zhenjing desktop release notice
+on:
+  push:
+    branches: [main]
+    paths: ['zhenjing/version.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: zhenjing-desktop-notify
+  cancel-in-progress: true
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verify release and wait for GitHub Pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          raw="https://raw.githubusercontent.com/grevholsopple-spec/zhenzhu/$GITHUB_SHA"
+          web='https://grevholsopple-spec.github.io/zhenzhu'
+          curl -fsS --retry 3 "$raw/zhenjing/version.txt" -o build.txt
+          grep -Ex 'ZJUE59 [0-9]{8}' build.txt
+          curl -fsS --retry 3 "$raw/zhenjing.html" -o release.html
+          asset=$(grep -Eo 'https://github.com/grevholsopple-spec/zhenzhu/releases/download/zhenjing-[0-9a-z.-]+/Zhenjing-[0-9A-Za-z.-]+-x64.exe' release.html)
+          test "$(echo "$asset" | wc -l)" -eq 1
+          curl -fLsSI --retry 3 --max-time 40 "$asset" -o /dev/null
+          for run in {1..35}; do
+            if curl -fsS --max-time 10 "$web/zhenjing/version.txt?v=$GITHUB_SHA-$run" -o published.txt &&
+               cmp -s build.txt published.txt &&
+               curl -fsS --max-time 10 "$web/zhenjing.html?v=$GITHUB_SHA-$run" -o site.html &&
+               grep -Fq "$asset" site.html; then
+              exit 0
+            fi
+            sleep 12
+          done
+          exit 1
+      - name: Signal subscribers to check the official version file
+        run: |
+          # Include padding so a buffering client can read its 1 KiB chunk without waiting for idle heartbeats.
+          printf 'zj-release-check%01536d' 0 > signal
+          curl -fsS --retry 2 --max-time 20 -H 'Cache: no' -H 'Firebase: no' -H 'Priority: min' \
+            --data-binary @signal https://ntfy.sh/zhenjing-win-81-a7f41f9a1cd3 -o /dev/null
