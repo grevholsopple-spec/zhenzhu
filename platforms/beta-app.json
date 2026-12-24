@@ -1,9 +1,9 @@
 {
-  "version": "2.1.10-beta.1",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.10-beta.1/zhenzhu-2.1.10-beta.1-win-x64.exe",
-  "sha256": "dbb3725b114fddbab49df1ee7bc86e0afc167a44393f3e004c0ab68ed223e68f",
-  "size": 973327573,
-  "notes": "臻算新增山海酒店清单汇总表示例。导入后显示未组价，点击工作区的一键组价可按装修做法组合多条定额，并区分自动套用、建议确认和人工介入。砌块墙超出 3.6 米部分提示建议确认。",
-  "sig": "28q3vzvC0CefyUmQSRZFkuG8K8hGIVKOhi4M_h3z7xr6SEYdeCUxvKUBpBYWwlGxDdTyzqbC5kUeDG5sNiXlCA",
-  "publishedAt": "2026-12-10T02:52:35.247Z"
+  "version": "3.0.0",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-update.exe",
+  "sha256": "36ef8aa48fc7b65814f111402792c16474ec98cf76c5ab61a3774cfed65d63f5",
+  "size": 10276352,
+  "sig": "BlVkQqdEB8A5tU3MrEnQFklXgzu-pZ9ssRKs7wyWUDmK5e_LHeYiW_vc7JiZdBAd7GcRVrq-2C0bnn1NOwGRCw",
+  "notes": "旧版可能显示“完整安装包”，本次先下载 9.8 MiB 差分工具。先检查已安装的程序文件或本机旧包，确认后只下载差分。\n更新清单和差分索引已由臻筑签名。Windows 程序未做 Authenticode 签名，系统可能提示未知发布者。请先保存工作。",
+  "publishedAt": "2026-12-24T14:20:48.461Z"
 }

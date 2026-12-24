@@ -49,14 +49,17 @@
 
   async function verify(channel, manifest, key) {
     if (!manifest) return null
-    const { version, url, sha256, sig } = manifest
+    if (channel === 'app' && (typeof manifest.version !== 'string' || !stablePattern.test(manifest.version) || compare(manifest.version, '3.0.0') < 0)) return null
+    const { version, sha256, sig } = manifest
+    const url = channel === 'app' ? manifest.installerUrl : manifest.url
     const pattern = channel === 'app' ? stablePattern : betaPattern
     if (typeof version !== 'string' || !pattern.test(version) || compare(version, floor[channel]) < 0 ||
         url !== prefix + 'v' + version + '/' + fileName(version) ||
         typeof sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(sha256) ||
         typeof sig !== 'string' || !/^[A-Za-z0-9_-]{86}$/.test(sig)) return null
     if (version === floor[channel] && sha256 !== knownHash) return null
-    const payload = 'zhenzhu-app-update/v1\nversion=' + version + '\nurl=' + url + '\nsha256=' + sha256
+    const purpose = channel === 'app' ? 'zhenzhu-first-install/v1' : 'zhenzhu-app-update/v1'
+    const payload = purpose + '\nversion=' + version + '\nurl=' + url + '\nsha256=' + sha256
     try {
       if (await crypto.subtle.verify('Ed25519', key, bytes(sig), new TextEncoder().encode(payload))) {
         return { version, url, sha256, sig }
@@ -66,8 +69,8 @@
   }
 
   async function channelRelease(channel, key, signal) {
-    const storageKey = 'zhenzhu.verified.v1.' + channel
-    const data = await getJSON('platforms/' + channel + '.json?t=' + Date.now(), signal)
+    const storageKey = 'zhenzhu.download.v2.' + channel
+    const data = await getJSON('platforms/' + (channel === 'app' ? 'first-install' : channel) + '.json?t=' + Date.now(), signal)
     const live = await verify(channel, data, key)
     // 跨标签页也可能已收到新版，在网络返回后再核对缓存。
     let raw
@@ -80,7 +83,7 @@
         (best.version === current.version && best.sha256 !== current.sha256)) return current
     if (best === live) {
       try {
-        if (localStorage.getItem(storageKey) === raw) localStorage.setItem(storageKey, JSON.stringify(live))
+        if (localStorage.getItem(storageKey) === raw) localStorage.setItem(storageKey, JSON.stringify(channel === 'app' ? { ...live, installerUrl: live.url, url: undefined } : live))
       } catch { /* 可禁用存储 */ }
     }
     return best.version === current.version ? current : best
