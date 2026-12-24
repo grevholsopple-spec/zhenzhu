@@ -24,16 +24,21 @@
 </section>
 <div class="blue"><section class="shell wrap install" id="download">
 <div><span class="over">WINDOWS　 /　 x64</span><h2>安装臻境</h2>
-<p>V1.0 R8.1 预览版　·　<span id="size">1.01 GiB</span></p>
-<p>内含山海庄园、山海酒店、工程算量和经典模式。可单独安装，无需先装臻筑。</p></div>
+<p>V1.0 R8.2 预览版　·　<span id="size">1.15 GiB</span></p>
+<p>山海庄园、酒店漫游、工程算量和经典模式随包提供。无需另装臻筑、虚幻编辑器或运行库。</p>
+<p>Windows 10 / 11 x64，显卡需支持 DirectX 12 和 Shader Model 6。请在 C 盘以外的本地硬盘预留至少 4 GiB。只有 C 盘的电脑无法安装。</p>
+<p>仅转换自己的 RVT 文件时，需要 Revit 2027 和对应插件。</p></div>
 <div class="action">
-<a class="get btn white" id="package" href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/zhenjing-v1.0-r8.1/Zhenjing-1.0-R8.1-x64.exe">下载完整安装包</a>
-<a id="release" href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/zhenjing-v1.0-r8.1">发行说明与校验文件</a>
-<details><summary>查看 SHA-256</summary><code id="hash">f56964934849fcf8741ad79dc0bf65b986f94d38d090a9ee1116170006712250</code></details>
+<a class="get btn white" id="package" href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/zhenjing-v1.0-r8.2/Zhenjing-1.0-R8.2-x64.exe">下载完整安装包</a>
+<div><a id="release" href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/zhenjing-v1.0-r8.2">发行说明与校验文件</a></div>
+<details><summary>查看 SHA-256</summary><code id="hash">d63670f79dc29198e894595fffff55b28cb906cb9f36d4d48cf36bd3fb8b200f</code></details>
 </div></section></div>
 <section class="shell wrap help" id="help"><h2>下载之后</h2>
 <div>
-<details open><summary>怎么安装和启动？</summary><p>在 64 位 Windows 电脑上运行安装程序，选择 D 盘或其他非 C 盘的空文件夹。建议安装前留出 4 GB 空间。此预览包未做代码签名，可先核对 SHA-256。桌面双击「臻境（UE 5.9）」。若已有旧版同名快捷方式，请从新安装目录中的 Zhenjing.exe 启动新版。</p></details>
+<details open><summary>怎么安装和启动？</summary><p>下载完整安装包，打开后按向导选择空文件夹。安装完成后，双击桌面上的「臻境 R8.2（UE 5.9）」。开始菜单和安装目录里的 Zhenjing.exe 也能启动。此预览包未做代码签名，安装前请核对 SHA-256。</p></details>
+<details><summary>可以离线使用吗？</summary><p>安装包自带 UE 5.9 运行组件和 Visual C++ x64 运行库。安装、浏览自带项目和工程算量均可离线使用。需要在线获取更新时，可在系统托盘打开版本检查。</p></details>
+<details><summary>工程和表格保存在哪里？</summary><p>个人工作区保存在安装盘的「臻境数据」文件夹。导出的 Excel 表格位于安装目录的 ShanhaiUE / Exports 文件夹。卸载会保留工作区和导出的表格。已有旧版时，请关闭旧版，在同一磁盘选择新空目录安装。</p></details>
+<details><summary>启动遇到问题怎么办？</summary><p>若提示文件缺失，请核对下载文件的 SHA-256，并从官网重新安装完整包。若提示图形环境异常，请检查显卡型号和驱动。仍无法打开时，请记录错误码和软件版本，参阅<a href="contact.html#feedback">问题反馈说明</a>。</p></details>
 <details><summary>怎么收到更新提醒？</summary><p>安装时可勾选实时提醒，也可以在运行时点击 Windows 系统托盘里的臻境图标。开启常规检查后，启动时和运行期间每 10 分钟从 GitHub 读取版本号。实时提醒另外连接 ntfy.sh 的公开频道。服务方能看到访问 IP，更新组件不上传工程、图纸或账号。点击通知进入本页，自行决定何时下载。退出臻境后停止检查。</p></details>
 <details><summary>如何兼顾画质与流畅度？</summary><p>进入山海庄园后选择精细模式看近景，或在显卡负载较高时选轻量模式。园区漫游时按 F6 可查看帧率。首次加载和切换季节可能出现短暂停顿。</p></details>
 <details><summary>如何导出单间或墙段？</summary><p>在工程算量中选中对象，切到「仅选中范围」，确认按钮显示「导出选中」。表格搜索只筛选画面。经典演示保留全楼导出。示例单价、模型用途和工程量需结合实际图纸与计价依据复核。</p></details>
