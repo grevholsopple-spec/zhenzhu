@@ -113,9 +113,13 @@
   <h2 id="check-heading">Windows 提示「此应用无法在你的电脑上运行」？</h2>
   <p>如果刚双击了下载文件，请先检查它是否为臻筑 3.0.0 的 Windows 安装包或更新工具。请勿运行未下载完成的文件，也不要把 .dmg 或 .pkg 改名为 .exe。</p>
   <div id="fast-check" hidden>
-    <p><label for="fast-file">选择 3.0.0 的 .exe 文件，仅在本机校验，不上传、不运行。</label></p>
+    <p><label for="fast-file">选择 3.0.0 的 .exe 文件，仅在本机校验，不上传、不运行。若安装包有可复用的部分，校验后可选择修复。</label></p>
     <input type="file" id="fast-file" accept=".exe,.dmg,.pkg,.part,.crdownload">
     <p id="fast-result" role="status" aria-live="polite"></p>
+    <div id="fast-repair-box" hidden>
+      <p>只从加速线路补齐缺失或损坏的分片。请保持原文件不变，校验完成后另存新文件。不会上传或运行原文件。</p>
+      <button type="button" class="btn btn-primary" id="fast-repair">修复安装包</button>
+    </div>
   </div>
   <p id="fast-fallback">请核对下方文件信息。使用新版 Edge 或 Chrome 并启用 JavaScript 可在本机校验文件。</p>
   <p>如果臻筑已打开，在操作网页时才弹窗，请先保存工作，确认 Chrome 或 Edge 能否单独打开。请记录弹窗前一步和程序名，通过<a href="contact.html#feedback">意见反馈</a>告诉我们，无需发送项目文件或账号信息。</p>
@@ -189,4 +193,4 @@
 <div><strong>条款与许可</strong><a href="licenses.html">开源许可</a><a href="privacy.html">隐私说明</a><a href="terms.html">使用协议</a></div></div>
 <div class="credit">© 2026 臻境酒店建造与装修全过程数智协同管理项目组<a href="#top">返回顶部</a></div></div></footer>
 <script src="assets/brand.js?v=20261223p" defer></script>
-<script src="assets/releases.js?v=300delta1" defer></script><script src="assets/fast-download.js?v=5720ec810ce2" integrity="sha384-zTnn3nK9hFFxqM2tWIEvb0crG0qY4gxclrqiy8JPcV5kFU+AmvELDwCRB8JJApUm" defer></script></body></html>
+<script src="assets/releases.js?v=300delta1" defer></script><script src="assets/fast-download.js?v=0301952f90ba" integrity="sha384-TT+CcnQ/HSLmR/xjtmJaQgsFQONufaR1K3tJ49eumALM/uNTMIQXBr6Lt7QE1Jk6" defer></script></body></html>

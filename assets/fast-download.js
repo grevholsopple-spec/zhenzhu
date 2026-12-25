@@ -45,6 +45,8 @@
   }
 
   // 仅在本机比较 3.0.0 的公开文件。文件名、内容和结果均不发往网络。
+  let candidate, resumeRepair, task, objectUrl, paused = false, checking = false
+  const repair = el('repair'), repairBox = el('repair-box')
   function setupFileCheck() {
     const input = el('file'), result = el('result')
     if (!input || !result || !window.crypto?.subtle || !Blob.prototype.arrayBuffer ||
@@ -55,16 +57,23 @@
     const report = text => { result.textContent = text }
     input.onchange = async () => {
       const file = input.files[0]
-      if (!file) return
+      if (!file || task || checking) return
       input.value = ''
-      input.disabled = true
+      checking = input.disabled = true
+      if (start) {
+        start.disabled = true
+        if (resumeRepair) start.textContent = '加速下载 Windows 版'
+      }
+      candidate = resumeRepair = undefined
+      if (repairBox) repairBox.hidden = true
       try {
         if (/\.(dmg|pkg|app)$/i.test(file.name)) return report('这是 Mac 文件扩展名。请在 Windows 电脑上下载 .exe 安装包，切勿改名运行。')
         if (/\.(crdownload|part|download)$/i.test(file.name)) return report('文件还在下载中，请等待浏览器显示下载完成。')
         if (!/\.exe$/i.test(file.name)) return report('请选择臻筑 3.0.0 的 .exe 文件。请勿运行压缩包、差分数据或自行修改扩展名。')
         if (!file.size) return report('文件为空，请勿运行。请从上方对应的 Windows 入口重新下载。')
         const head = new Uint8Array(await file.slice(0, 2).arrayBuffer())
-        if (head[0] !== 77 || head[1] !== 90) return report('文件缺少 Windows 程序头，请勿运行。请从官网重新下载，避免把网页另存为程序。')
+        const hasHeader = head[0] === 77 && head[1] === 90
+        if (!hasHeader && file.size < block) return report('文件缺少 Windows 程序头，请勿运行。请从官网重新下载，避免把网页另存为程序。')
         const mismatch = '文件与臻筑 3.0.0 公开版本不符。请先确认版本和下载进度，勿运行不明文件。'
         const matched = '与官网发布的文件一致。若仍有弹窗，请记录文件名和弹窗前的操作，联系技术支持。'
         if (file.size === 10276352) {
@@ -72,16 +81,29 @@
           if (Array.from(sum, x => x.toString(16).padStart(2, '0')).join('') !== updateHash) return report(mismatch)
           return report('Windows 3.0.0 差分更新工具，仅供已有旧版的电脑使用。' + matched)
         }
-        if (file.size !== total) return report(mismatch)
-        for (let i = 0; i < hashes.length; i++) {
+        if (file.size < block || file.size > total) return report(mismatch)
+        const reusable = new Set()
+        let intact = 0
+        for (let i = 0; i < hashes.length && i * block < file.size; i++) {
           if (i % 10 === 0) report('正在本机校验安装包… ' + Math.floor(i * 100 / hashes.length) + '%')
-          if (!await valid(file.slice(i * block, (i + 1) * block), i)) return report(mismatch)
+          if (await valid(file.slice(i * block, (i + 1) * block), i)) {
+            reusable.add(i)
+            intact += length(i)
+          }
+        }
+        if (intact < total) {
+          if (!intact || !repair?.onclick || !repairBox || !current() || task || objectUrl) return report(mismatch)
+          candidate = { file, reusable }
+          repairBox.hidden = false
+          repair.textContent = '修复安装包 · 约 ' + Math.max(0.1, Math.ceil((total - intact) / unit * 10) / 10) + ' MiB'
+          return report('与官方 3.0.0 安装包部分匹配，原文件请勿运行。可复用 ' + reusable.size + ' / ' + hashes.length + ' 个分片。')
         }
         report('Windows x64 3.0.0 完整安装包。' + matched)
       } catch {
         report('无法读取文件。请等待下载完成，关闭占用文件的程序后重试。')
       } finally {
-        input.disabled = false
+        checking = input.disabled = false
+        if (start) start.disabled = false
       }
     }
   }
@@ -196,11 +218,12 @@
     }
   }
 
-  let task, objectUrl, paused = false
   function refresh() {
     const active = current()
     start.hidden = !active || !!task || !!objectUrl
     el('note').hidden = !active
+    if (!active || objectUrl) candidate = resumeRepair = undefined
+    if (repairBox) repairBox.hidden = !candidate || !!task
     if (!active && (task || objectUrl)) {
       task?.abort()
       if (objectUrl) URL.revokeObjectURL(objectUrl)
@@ -219,6 +242,7 @@
         const db = await openStore()
         try { await access(db, 'clear') } finally { db.close() }
         meter.value = 0
+        resumeRepair = undefined
         start.textContent = '加速下载'
         message('已清除本机的安装包分片。')
         clear.hidden = true
@@ -227,7 +251,7 @@
     finally { clear.disabled = false }
   }
 
-  async function transfer(lock, controller) {
+  async function transfer(lock, controller, source) {
     if (!lock) fail('duplicate')
     const { signal } = controller
     try { await verifyRelease(signal) } catch { fail('manifest') }
@@ -237,7 +261,7 @@
     let cursor = 0, received = 0, fromNetwork = 0, problem
     const began = performance.now()
     try {
-      message('正在检查已下载的分片…')
+      message(source ? '正在重新校验可复用的本机分片…' : '正在检查已下载的分片…')
       const report = (i, blob) => {
         result[i] = blob
         received += blob.size
@@ -261,6 +285,15 @@
       const queue = []
       for (let i = 0; i < hashes.length; i++) {
         signal.throwIfAborted()
+        if (source?.reusable.has(i)) {
+          // 只保留重新校验过的不可变快照。原文件变化时停止，不降级为完整下载。
+          let part
+          try { part = new Blob([await source.file.slice(i * block, (i + 1) * block).arrayBuffer()]) }
+          catch { fail('changed') }
+          if (!await valid(part, i)) fail('changed')
+          report(i, part)
+          continue
+        }
         const cached = await access(db, 'get', i)
         if (await valid(cached, i)) report(i, cached)
         else {
@@ -293,24 +326,30 @@
       save.href = objectUrl
       save.download = name
       save.hidden = false
-      message('已校验全部分片。若浏览器没有开始保存，请点击「保存安装包」。')
+      if (source) el('result').textContent = '修复完成，全部分片已通过校验。请使用新保存的 Windows 安装包。'
+      message((source ? '修复完成。' : '') + '已校验全部分片。若浏览器没有开始保存，请点击「保存安装包」。')
       try { save.click() } catch { /* 可手动保存 */ }
       try { await access(db, 'clear') } catch { clear.hidden = false }
     } finally { db.close() }
   }
-  start.onclick = async () => {
-    if (task || objectUrl || !current()) return
+  async function begin(source) {
+    if (checking || task || objectUrl || !current()) return
     task = new AbortController()
+    resumeRepair = source
+    if (repairBox) repairBox.hidden = true
+    if (el('file')) el('file').disabled = true
     paused = false
     start.hidden = clear.hidden = true
     panel.hidden = stop.hidden = false
     meter.max = total
     meter.value = 0
+    if (source) panel.scrollIntoView({ block: 'center' })
     message('正在核对官网签名和安装包版本…')
     const active = task
-    try { await navigator.locks.request(dbName, { ifAvailable: true }, lock => transfer(lock, active)) }
+    try { await navigator.locks.request(dbName, { ifAvailable: true }, lock => transfer(lock, active, source)) }
     catch (e) {
       const errors = {
+        changed: '原文件已更改或无法读取。修复已停止，请重新选择文件进行校验。',
         manifest: '未能核实当前版本和签名，请刷新后重试或使用 GitHub 直连。',
         busy: '加速线路繁忙，请稍后继续或使用 GitHub 直连。',
         duplicate: '已有网页在下载，请切回原标签页。',
@@ -320,9 +359,20 @@
       }
       message(!current() ? '官网版本已变化，请刷新后重新下载。' : paused ? '已暂停，继续时会复用已校验的分片。' :
         errors[e.message] || '下载中断，联网后可继续，或使用 GitHub 直连。')
-      start.textContent = '继续加速下载'
+      if (e.message === 'changed') {
+        candidate = resumeRepair = undefined
+        el('result').textContent = errors.changed
+      }
+      start.textContent = resumeRepair ? '继续修复' : '继续加速下载'
       clear.hidden = e.message === 'duplicate'
-    } finally { task = null; stop.hidden = true; refresh() }
+    } finally {
+      task = null
+      stop.hidden = true
+      if (el('file')) el('file').disabled = false
+      refresh()
+    }
   }
+  start.onclick = () => begin(resumeRepair)
+  if (repair) repair.onclick = () => { if (candidate) return begin(candidate) }
   refresh()
 })()
