@@ -14,6 +14,25 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/app-icon.png">
 <link rel="stylesheet" href="assets/brand.css?v=20261224a"><style>
+#desktop,#check-file,#file-info,#desktop #revit{scroll-margin-top:112px}
+#windows,#macos{scroll-margin-top:160px}
+[data-windows-only][hidden],#check-file [hidden]{display:none!important}
+#desktop .zz-platforms{display:grid;grid-template-columns:1.14fr 1fr;gap:12px;max-width:39rem;margin:20px 0}
+#desktop .zz-platforms button{display:grid;gap:4px;min-width:0;font:inherit;text-align:left;border:1px solid #c8d3e1;background:#fff;color:#243951;border-radius:16px;padding:14px 18px}
+#desktop .zz-platforms b{font-size:1.08rem}
+#desktop .zz-platforms span{font-size:.87rem;color:#4c6076}
+#desktop .zz-platforms button[aria-pressed=true]{border-color:#0066c9;box-shadow:inset 0 0 0 1px #0066c9;background:#f2f8ff;color:#0059b2}
+#desktop .zz-platforms button[aria-pressed=true] b:after{content:"✓";float:right}
+#desktop .zz-platforms button:focus-visible{outline:3px solid #144785;outline-offset:3px}
+#desktop .zz-first{font-size:1.04rem}
+#desktop .zz-file{overflow-wrap:anywhere;font-size:.87rem;line-height:1.6;margin:6px 0;color:#415a74}
+#desktop #macos-info h2{font-size:1.3rem;margin:24px 0 10px}
+#desktop #macos-info{min-height:160px}
+#check-file input{max-width:100%;font:inherit;color:#425976}
+#check-file input::file-selector-button{border:none;border-radius:30px;margin-right:10px;padding:10px 18px;background:#0067ce;color:#fff;cursor:pointer;font:inherit}
+#check-file #fast-result{font-weight:550;color:#174b7c}
+#check-file a,#macos-info a{color:#005db6}
+@media(max-width:600px){#desktop .zz-platforms{gap:8px}#desktop .zz-platforms button{padding:12px 10px}#desktop .zz-platforms b{font-size:.94rem}#desktop .zz-platforms span{font-size:.76rem}}
 #upgrade,#first-install{scroll-margin-top:100px}
 #desktop [hidden]{display:none!important}
 #desktop .zz-upgrade{max-width:39rem;margin:20px 0 22px;padding:16px 20px;border:1px solid #d6e3ef;border-radius:16px;background:#f2f7fc}
@@ -43,19 +62,24 @@
 
 <section class="hero" id="desktop">
   <div>
-    <span class="tag">Windows 桌面端</span><span class="tag">离线可用</span><span class="tag">一机一码</span>
     <h1>下载臻筑</h1>
-    <p class="lead">Windows 桌面工作台，集成五个专业平台、语音和 Office 转换。臻境独立版另有下载入口。</p>
-    <p>更新清单和差分索引已由臻筑签名。Windows 程序未做 Authenticode 签名，系统可能提示未知发布者。请先保存工作。</p>
-    <div class="zz-upgrade" id="upgrade">
-      <b>已有旧版？优先使用差分更新</b>
-      <p>先下载约 9.8 MiB 的工具。保存工作并退出臻筑后，运行工具核对版本，按提示下载差分文件。使用 0.2.2 时若未找到程序，可将安装目录拖到工具上。</p>
-      <a class="btn btn-ghost" data-zz-delta-download href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-update.exe">下载 3.0.0 差分更新工具</a>
+    <p class="lead">请选择要安装臻筑的电脑系统。</p>
+    <div class="zz-platforms" role="group" aria-label="选择电脑系统">
+      <button type="button" id="fast-windows" aria-controls="windows-main windows-details" disabled><b id="windows">Windows</b><span>10 / 11 · x64</span></button>
+      <button type="button" id="fast-macos" aria-controls="macos-info" disabled><b id="macos">macOS</b><span>暂无公开安装包</span></button>
     </div>
-    <p class="zz-first" id="first-install"><b>首次安装 · Windows 64 位</b>　正式版 <strong data-zz-release>3.0.0</strong><span data-zz-install-info hidden>，安装后显示 <strong data-zz-ver>3.0.0</strong></span>　<small data-zz-size>928 MiB</small></p>
+    <div id="macos-info">
+      <h2>Mac 版暂未开放下载</h2>
+      <p>目前官网仅提供 Windows 版。Mac 无法直接运行标有 .exe 的 Windows 程序。请勿修改扩展名或使用来路不明的安装包。</p>
+      <p>如果你要为另一台电脑下载，请先确认它使用 Windows 10 / 11 x64，再选择上方的 Windows。</p>
+      <a href="contact.html#feedback">联系臻筑团队</a>
+    </div>
+    <div id="windows-main" data-windows-only>
+    <p class="zz-first" id="first-install"><b>首次安装 · Windows x64</b>　正式版 <strong data-zz-release>3.0.0</strong><span data-zz-install-info hidden>，安装后显示 <strong data-zz-ver>3.0.0</strong></span>　<small data-zz-size>928 MiB</small></p>
+    <p class="zz-file" data-zz-file>zhenzhu-3.0.0-win-x64.exe</p>
     <div class="actions zz-actions">
-      <button class="btn btn-primary" type="button" id="fast-start" hidden>加速下载</button>
-      <a class="btn btn-ghost" data-zz-update-download href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-win-x64.exe">GitHub 直连下载</a>
+      <button class="btn btn-primary" type="button" id="fast-start" hidden>加速下载 Windows 版</button>
+      <a class="btn btn-ghost" data-zz-update-download href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-win-x64.exe">Windows 直连下载 · GitHub</a>
       <a class="btn btn-primary" id="fast-save" hidden>保存安装包</a>
     </div>
     <div id="fast-panel" hidden>
@@ -66,17 +90,37 @@
       </div>
     </div>
     <p class="zz-small" id="fast-note" hidden>加速下载使用第三方线路 gh-proxy.com，逐段校验文件。请保留此页，暂停或中断后可在同一浏览器继续。完成后自动清除临时分片。</p>
-    <p class="zz-small">也可使用第三方<a id="m2" href="https://gh-proxy.com/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-win-x64.exe" referrerpolicy="no-referrer">备用线路一</a> 或 <a href="https://ghproxy.net/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-win-x64.exe" id="m3" referrerpolicy="no-referrer">备用线路二</a>。安装前请核对<a href="#file-info">文件信息与 SHA-256</a>。</p>
+    <p class="zz-small">也可使用第三方<a id="m2" href="https://gh-proxy.com/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-win-x64.exe" referrerpolicy="no-referrer">备用线路一</a> 或 <a href="https://ghproxy.net/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-win-x64.exe" id="m3" referrerpolicy="no-referrer">备用线路二</a>。<a href="#check-file">校验下载文件</a> · <a href="#file-info">文件信息与 SHA-256</a></p>
+    <div class="zz-upgrade" id="upgrade">
+      <b>已有旧版 · Windows 差分更新</b>
+      <p>先下载约 9.8 MiB 的工具。保存工作并退出臻筑后，运行工具核对版本，按提示下载差分文件。使用 0.2.2 时若未找到程序，可将安装目录拖到工具上。</p>
+      <p class="zz-file">zhenzhu-3.0.0-update.exe · 仅用于升级到 3.0.0</p>
+      <a class="btn btn-ghost" data-zz-delta-download href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-update.exe">下载 Windows 更新工具</a>
+    </div>
+    <p class="zz-small">更新清单和差分索引已由臻筑签名。Windows 程序尚无 Authenticode 签名，系统可能提示未知发布者。请先保存工作，核对文件来源。</p>
     <div class="actions">
       <a class="btn btn-ghost" href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.6-beta.3/zhenzhi-shanhai-hotel-archive-2.1.6-beta.3.zip">山海酒店公开资料包</a>
       <a class="btn btn-ghost" href="changelog.html">更新日志</a>
-      <a id="revit" style="scroll-margin-top:12px" class="btn btn-ghost" href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.3/zhenzhu-revit-2027-setup.exe">下载 Revit 2027 建模插件</a>
+      <a id="revit" class="btn btn-ghost" href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v0.8.3/zhenzhu-revit-2027-setup.exe">Windows · Revit 2027 建模插件</a>
     </div>
-    <p style="font-size:13px;margin-top:10px"><a data-zz-beta-download href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.10-beta.1/zhenzhu-2.1.10-beta.1-win-x64.exe">下载<span data-zz-beta-label>历史预发布版</span> <span data-zz-beta>2.1.10-beta.1</span></a> · <a href="https://github.com/grevholsopple-spec/zhenzhu/releases">查看所有版本</a></p>
+    <p style="font-size:13px;margin-top:10px"><a data-zz-beta-download href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.10-beta.1/zhenzhu-2.1.10-beta.1-win-x64.exe">Windows <span data-zz-beta-label>历史预发布版</span> <span data-zz-beta>2.1.10-beta.1</span></a> · <a href="https://github.com/grevholsopple-spec/zhenzhu/releases">查看所有版本</a></p>
   </div>
-
-  
+  </div>
 </section>
+
+<div id="windows-details" data-windows-only>
+<section id="check-file" class="card" aria-labelledby="check-heading">
+  <h2 id="check-heading">Windows 提示「此应用无法在你的电脑上运行」？</h2>
+  <p>如果刚双击了下载文件，请先检查它是否为臻筑 3.0.0 的 Windows 安装包或更新工具。请勿运行未下载完成的文件，也不要把 .dmg 或 .pkg 改名为 .exe。</p>
+  <div id="fast-check" hidden>
+    <p><label for="fast-file">选择 3.0.0 的 .exe 文件，仅在本机校验，不上传、不运行。</label></p>
+    <input type="file" id="fast-file" accept=".exe,.dmg,.pkg,.part,.crdownload">
+    <p id="fast-result" role="status" aria-live="polite"></p>
+  </div>
+  <p id="fast-fallback">请核对下方文件信息。使用新版 Edge 或 Chrome 并启用 JavaScript 可在本机校验文件。</p>
+  <p>如果臻筑已打开，在操作网页时才弹窗，请先保存工作，确认 Chrome 或 Edge 能否单独打开。请记录弹窗前一步和程序名，通过<a href="contact.html#feedback">意见反馈</a>告诉我们，无需发送项目文件或账号信息。</p>
+</section>
+
 
 <div class="spec">
   <div><b data-zz-release>3.0.0</b><span>正式下载版本</span></div>
@@ -85,11 +129,11 @@
   <div><b>一机一码</b><span>授权方式</span></div>
 </div>
 
-<section class="download-jing" id="zhenjing"><div><h2>臻境独立版</h2><p>山海庄园漫游、酒店三维场景和装修算量。单独安装即可使用。</p><div class="actions"><a class="btn white" href="zhenjing.html#download">下载臻境</a><a class="btn glass" href="zhenjing.html">查看实机画面</a></div></div></section>
+<section class="download-jing" id="zhenjing"><div><h2>臻境独立版</h2><p>山海庄园漫游、酒店三维场景和装修算量。单独安装即可使用。</p><div class="actions"><a class="btn white" href="zhenjing.html#download">下载臻境 Windows 版</a><a class="btn glass" href="zhenjing.html">查看实机画面</a></div></div></section>
 <h2>臻筑安装与激活</h2>
 <div class="steps">
   <div class="step"><span class="no">1</span><h3>装包</h3>
-    <p>首次安装请双击下载的安装包。老用户请先保存工作并使用差分更新工具。</p></div>
+    <p>首次安装请选择 Windows x64 完整安装包。已有旧版请先保存工作，退出臻筑后使用差分更新工具。</p></div>
   <div class="step"><span class="no">2</span><h3>拿机器码</h3>
     <p>第一次打开会停在「授权激活」窗口，点「复制」把机器码发给项目组。</p></div>
   <div class="step"><span class="no">3</span><h3>贴授权码</h3>
@@ -128,7 +172,7 @@
 
 <h2>常见问题</h2>
 <details><summary>安装时提示「Windows 已保护你的电脑」怎么办？</summary>
-  <p>安装包没有买数字证书，SmartScreen 会拦一次。点「更多信息」→「仍要运行」即可。</p></details>
+  <p>当前 Windows 程序尚无 Authenticode 签名。请保留系统防护，先<a href="#check-file">校验下载文件</a>。若仍被拦截，请联系管理员或臻筑团队。</p></details>
 <details><summary>换电脑了还能用吗？</summary>
   <p>授权码绑机器。新电脑打开会显示新的机器码，把新机器码发过来换一份授权码。</p></details>
 <details><summary>从旧版升级会不会丢数据？</summary>
@@ -136,6 +180,7 @@
 <details><summary>没有网络能用吗？</summary>
   <p>能。授权码是本机离线验签，平台功能也都在本机，断网不影响使用；平台页有更新时下次联网自动拉取。</p></details>
 
+</div>
 </main><footer class="bottom"><div class="shell">
 <div class="sitemap"><div class="sign"><a class="brand" href="index.html"><img alt="" width="31" height="31" src="assets/app-icon.png">臻筑</a><p>建筑工程工作台</p></div>
 <div><strong>专业平台</strong><a href="zhenjing.html">臻境</a><a href="zhenpan.html">臻磐</a><a href="zhenheng.html">臻恒</a><a href="zhensuan.html">臻算</a><a href="zhenzhi.html">臻帙</a></div>
@@ -144,4 +189,4 @@
 <div><strong>条款与许可</strong><a href="licenses.html">开源许可</a><a href="privacy.html">隐私说明</a><a href="terms.html">使用协议</a></div></div>
 <div class="credit">© 2026 臻境酒店建造与装修全过程数智协同管理项目组<a href="#top">返回顶部</a></div></div></footer>
 <script src="assets/brand.js?v=20261223p" defer></script>
-<script src="assets/releases.js?v=300delta1" defer></script><script src="assets/fast-download.js?v=12c863b9b519" integrity="sha384-otcFLqz4BD1qkYdBEVPLVx15KGB9av6M36c5mD+A3bSiujwZgZ86kKcpcZU59bsk" defer></script></body></html>
+<script src="assets/releases.js?v=300delta1" defer></script><script src="assets/fast-download.js?v=5720ec810ce2" integrity="sha384-zTnn3nK9hFFxqM2tWIEvb0crG0qY4gxclrqiy8JPcV5kFU+AmvELDwCRB8JJApUm" defer></script></body></html>

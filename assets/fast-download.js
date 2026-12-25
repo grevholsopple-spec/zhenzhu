@@ -15,6 +15,79 @@
   const clear = el('clear'), save = el('save'), stop = el('stop')
   const primary = document.querySelector('a[data-zz-update-download]')
   const current = () => primary.href === url && document.querySelector('[data-zz-sha]').textContent.trim().toLowerCase() === whole
+  const length = i => Math.min(block, total - i * block)
+  function setupPlatforms() {
+    const win = el('windows'), mac = el('macos')
+    if (!win || !mac) return
+    const apple = /mac/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent)
+    const select = isMac => {
+      win.setAttribute('aria-pressed', String(!isMac))
+      mac.setAttribute('aria-pressed', String(isMac))
+      document.querySelectorAll('[data-windows-only]').forEach(p => { p.hidden = isMac })
+      document.getElementById('macos-info').hidden = !isMac
+    }
+    let isMac = apple
+    function route() {
+      if (location.hash === '#macos') isMac = true
+      if (location.hash === '#windows') isMac = false
+      select(isMac)
+    }
+    for (const button of [win, mac]) {
+      button.disabled = false
+      button.onclick = () => {
+        isMac = button === mac
+        select(isMac)
+        history.replaceState(null, '', isMac ? '#macos' : '#windows')
+      }
+    }
+    window.addEventListener('hashchange', route)
+    route()
+  }
+
+  // 仅在本机比较 3.0.0 的公开文件。文件名、内容和结果均不发往网络。
+  function setupFileCheck() {
+    const input = el('file'), result = el('result')
+    if (!input || !result || !window.crypto?.subtle || !Blob.prototype.arrayBuffer ||
+        hashes.length !== Math.ceil(total / block)) return
+    el('check').hidden = false
+    el('fallback').hidden = true
+    const updateHash = '36ef8aa48fc7b65814f111402792c16474ec98cf76c5ab61a3774cfed65d63f5'
+    const report = text => { result.textContent = text }
+    input.onchange = async () => {
+      const file = input.files[0]
+      if (!file) return
+      input.value = ''
+      input.disabled = true
+      try {
+        if (/\.(dmg|pkg|app)$/i.test(file.name)) return report('这是 Mac 文件扩展名。请在 Windows 电脑上下载 .exe 安装包，切勿改名运行。')
+        if (/\.(crdownload|part|download)$/i.test(file.name)) return report('文件还在下载中，请等待浏览器显示下载完成。')
+        if (!/\.exe$/i.test(file.name)) return report('请选择臻筑 3.0.0 的 .exe 文件。请勿运行压缩包、差分数据或自行修改扩展名。')
+        if (!file.size) return report('文件为空，请勿运行。请从上方对应的 Windows 入口重新下载。')
+        const head = new Uint8Array(await file.slice(0, 2).arrayBuffer())
+        if (head[0] !== 77 || head[1] !== 90) return report('文件缺少 Windows 程序头，请勿运行。请从官网重新下载，避免把网页另存为程序。')
+        const mismatch = '文件与臻筑 3.0.0 公开版本不符。请先确认版本和下载进度，勿运行不明文件。'
+        const matched = '与官网发布的文件一致。若仍有弹窗，请记录文件名和弹窗前的操作，联系技术支持。'
+        if (file.size === 10276352) {
+          const sum = new Uint8Array(await crypto.subtle.digest('SHA-256', await file.arrayBuffer()))
+          if (Array.from(sum, x => x.toString(16).padStart(2, '0')).join('') !== updateHash) return report(mismatch)
+          return report('Windows 3.0.0 差分更新工具，仅供已有旧版的电脑使用。' + matched)
+        }
+        if (file.size !== total) return report(mismatch)
+        for (let i = 0; i < hashes.length; i++) {
+          if (i % 10 === 0) report('正在本机校验安装包… ' + Math.floor(i * 100 / hashes.length) + '%')
+          if (!await valid(file.slice(i * block, (i + 1) * block), i)) return report(mismatch)
+        }
+        report('Windows x64 3.0.0 完整安装包。' + matched)
+      } catch {
+        report('无法读取文件。请等待下载完成，关闭占用文件的程序后重试。')
+      } finally {
+        input.disabled = false
+      }
+    }
+  }
+
+  setupPlatforms()
+  setupFileCheck()
   if (!start || !primary || !window.indexedDB || !navigator.locks || !window.crypto?.subtle ||
       !window.AbortController || !window.ReadableStream || hashes.length !== Math.ceil(total / block)) return
 
@@ -62,7 +135,6 @@
       tx.onabort = () => reject(new Error('storage'))
     })
   }
-  const length = i => Math.min(block, total - i * block)
   async function valid(data, i) {
     if (!(data instanceof Blob) || data.size !== length(i)) return false
     const sum = new Uint8Array(await crypto.subtle.digest('SHA-256', await data.arrayBuffer()))
