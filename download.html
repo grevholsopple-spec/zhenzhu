@@ -13,7 +13,24 @@
 <meta property="og:image" content="https://grevholsopple-spec.github.io/zhenzhu/assets/app-icon.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/app-icon.png">
-<link rel="stylesheet" href="assets/brand.css?v=20261224a"></head><body class="info" data-page="download">
+<link rel="stylesheet" href="assets/brand.css?v=20261224a"><style>
+#upgrade,#first-install{scroll-margin-top:100px}
+#desktop [hidden]{display:none!important}
+#desktop .zz-upgrade{max-width:39rem;margin:20px 0 22px;padding:16px 20px;border:1px solid #d6e3ef;border-radius:16px;background:#f2f7fc}
+#desktop .zz-upgrade p,#desktop .zz-small{color:#435a72;font-size:.91rem;line-height:1.65;max-width:39rem;margin:8px 0 12px}
+#desktop .zz-upgrade .btn{font-size:.95rem;padding:8px 18px;min-height:40px;background:white}
+#desktop .zz-upgrade .btn:hover{background:#e3effd}
+#desktop .zz-first{margin:12px 0 0}
+#desktop .zz-actions{margin-top:12px;gap:10px}
+#desktop button{cursor:pointer}
+#desktop .zz-small a,#desktop .zz-progress-row button{color:#005db6}
+#fast-panel{margin-top:16px;max-width:39rem;color:#19456b;font-size:.9rem}
+#fast-progress{width:100%;height:10px;accent-color:#0978dc}
+.zz-progress-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.zz-progress-row button{border:none;background:transparent;text-decoration:underline;padding:6px;font:inherit}
+@media(max-width:500px){#desktop .zz-actions .btn{width:100%}#desktop .zz-upgrade{padding:14px}}
+</style>
+</head><body class="info" data-page="download">
 <a class="skip" href="#content">跳到正文</a>
 <header class="mast"><nav class="shell bar" aria-label="主导航">
 <a class="brand" href="index.html" aria-label="臻筑首页"><img alt="" src="assets/app-icon.png" width="31" height="31">臻筑</a>
@@ -30,13 +47,26 @@
     <h1>下载臻筑</h1>
     <p class="lead">Windows 桌面工作台，集成五个专业平台、语音和 Office 转换。臻境独立版另有下载入口。</p>
     <p>更新清单和差分索引已由臻筑签名。Windows 程序未做 Authenticode 签名，系统可能提示未知发布者。请先保存工作。</p>
-    <p>已安装臻筑？请在软件内检查更新，或使用 <a data-zz-delta-download href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-update.exe">3.0.0 差分更新工具</a>。0.2.2 可匹配已安装的程序文件。未找到时可将安装目录拖到工具上重试。</p>
-    <p>正式下载版本 <strong data-zz-release>3.0.0</strong><span data-zz-install-info hidden>，安装后显示 <strong data-zz-ver>3.0.0</strong></span>。</p>
-    <div class="actions">
-      <a class="btn btn-primary" data-zz-update-download href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-win-x64.exe">首次安装 Windows 64 位 <small data-zz-size>928 MiB</small></a>
-      <a class="btn btn-ghost" id="m2" href="https://gh-proxy.com/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-win-x64.exe" referrerpolicy="no-referrer">备用下载</a>
+    <div class="zz-upgrade" id="upgrade">
+      <b>已有旧版？优先使用差分更新</b>
+      <p>先下载约 9.8 MiB 的工具。保存工作并退出臻筑后，运行工具核对版本，按提示下载差分文件。使用 0.2.2 时若未找到程序，可将安装目录拖到工具上。</p>
+      <a class="btn btn-ghost" data-zz-delta-download href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-update.exe">下载 3.0.0 差分更新工具</a>
     </div>
-    <p style="font-size:14px;margin:10px 0">主链接从 GitHub 下载。若下载未开始，请点「备用下载」或使用<a href="https://ghproxy.net/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-win-x64.exe" id="m3" referrerpolicy="no-referrer">备用线路二</a>。备用线路由第三方提供，安装前请核对<a href="#file-info">文件信息与 SHA-256</a>。</p>
+    <p class="zz-first" id="first-install"><b>首次安装 · Windows 64 位</b>　正式版 <strong data-zz-release>3.0.0</strong><span data-zz-install-info hidden>，安装后显示 <strong data-zz-ver>3.0.0</strong></span>　<small data-zz-size>928 MiB</small></p>
+    <div class="actions zz-actions">
+      <button class="btn btn-primary" type="button" id="fast-start" hidden>加速下载</button>
+      <a class="btn btn-ghost" data-zz-update-download href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-win-x64.exe">GitHub 直连下载</a>
+      <a class="btn btn-primary" id="fast-save" hidden>保存安装包</a>
+    </div>
+    <div id="fast-panel" hidden>
+      <progress id="fast-progress" aria-label="已完成校验" max="100" value="0"></progress>
+      <div class="zz-progress-row"><span role="status" id="fast-status"></span>
+        <button type="button" id="fast-stop" hidden>暂停</button>
+        <button type="button" id="fast-clear" hidden>清除临时分片</button>
+      </div>
+    </div>
+    <p class="zz-small" id="fast-note" hidden>加速下载使用第三方线路 gh-proxy.com，逐段校验文件。请保留此页，暂停或中断后可在同一浏览器继续。完成后自动清除临时分片。</p>
+    <p class="zz-small">也可使用第三方<a id="m2" href="https://gh-proxy.com/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-win-x64.exe" referrerpolicy="no-referrer">备用线路一</a> 或 <a href="https://ghproxy.net/https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-win-x64.exe" id="m3" referrerpolicy="no-referrer">备用线路二</a>。安装前请核对<a href="#file-info">文件信息与 SHA-256</a>。</p>
     <div class="actions">
       <a class="btn btn-ghost" href="https://github.com/grevholsopple-spec/zhenzhu/releases/download/v2.1.6-beta.3/zhenzhi-shanhai-hotel-archive-2.1.6-beta.3.zip">山海酒店公开资料包</a>
       <a class="btn btn-ghost" href="changelog.html">更新日志</a>
@@ -114,4 +144,4 @@
 <div><strong>条款与许可</strong><a href="licenses.html">开源许可</a><a href="privacy.html">隐私说明</a><a href="terms.html">使用协议</a></div></div>
 <div class="credit">© 2026 臻境酒店建造与装修全过程数智协同管理项目组<a href="#top">返回顶部</a></div></div></footer>
 <script src="assets/brand.js?v=20261223p" defer></script>
-<script src="assets/releases.js?v=300delta1" defer></script></body></html>
+<script src="assets/releases.js?v=300delta1" defer></script><script src="assets/fast-download.js?v=12c863b9b519" integrity="sha384-otcFLqz4BD1qkYdBEVPLVx15KGB9av6M36c5mD+A3bSiujwZgZ86kKcpcZU59bsk" defer></script></body></html>
