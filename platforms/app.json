@@ -1,9 +1,9 @@
 {
-  "version": "3.0.0",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.0/zhenzhu-3.0.0-update.exe",
-  "sha256": "36ef8aa48fc7b65814f111402792c16474ec98cf76c5ab61a3774cfed65d63f5",
-  "size": 10276352,
-  "sig": "BlVkQqdEB8A5tU3MrEnQFklXgzu-pZ9ssRKs7wyWUDmK5e_LHeYiW_vc7JiZdBAd7GcRVrq-2C0bnn1NOwGRCw",
-  "notes": "旧版可能显示“完整安装包”，本次先下载 9.8 MiB 差分工具。先检查已安装的程序文件或本机旧包，确认后只下载差分。\n更新清单和差分索引已由臻筑签名。Windows 程序未做 Authenticode 签名，系统可能提示未知发布者。请先保存工作。",
-  "publishedAt": "2026-12-24T14:20:48.461Z"
+  "version": "3.0.1",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.1/zhenzhu-3.0.1-win-x64.exe",
+  "sha256": "c238d8f7df796ccaa1ccd562926a07f42757945287abd694964dc3e033c05221",
+  "size": 973315810,
+  "sig": "NXL_YZbVDr3T21DxgTzC5h6Qfk6D6ASOgNjYroLoiIVL_1KQpstHh0S98DnLKDo9nol0XVMiAPC5XsIoUFo5Dg",
+  "notes": "Windows x64。3.0.0 保留匹配原安装包时优先差分，早期版本可能下载完整安装包。若自动更新失败请从官网手动升级。请先保存工作。更新清单经 Ed25519 签名，Windows 程序未做 Authenticode 签名。",
+  "publishedAt": "2026-12-26T15:09:50.979Z"
 }

@@ -26,7 +26,7 @@
 <div class="sectiontitle"><div class="eyebrow">臻筑支持</div><h1>更新日志</h1></div>
 <p class="lead">汇集臻筑的开发里程碑和公开版本。每个阶段可展开查看版本说明和发布日。</p>
 <div class="actions">
-  <a class="btn btn-primary" href="download.html">下载 <span data-zz-release>3.0.0</span></a>
+  <a class="btn btn-primary" href="download.html">下载 <span data-zz-release>3.0.1</span></a>
   <a class="btn btn-ghost" href="#past-versions">历次更新</a>
   <a class="btn btn-ghost" href="#archive-2026-h1">2026 年上半年</a>
   <a class="btn btn-ghost" href="#archive-2025">2025 年档案</a>
@@ -35,19 +35,29 @@
 <p class="also">查看<a href="zhenjing.html#download">臻境独立版与更新说明</a></p><h2 id="versions-2026">最新版本</h2>
 <div class="grid" style="overflow-wrap:anywhere">
   <section class="card"><span class="tick"></span>
-    <h3 style="margin-top:0">正式下载版 <span data-zz-release>3.0.0</span></h3>
-    <p data-zz-install-info hidden>安装后显示 <strong data-zz-ver>3.0.0</strong>。</p>
-    <p data-zz-stable-notes>本次更新为已安装臻筑的用户提供差分更新工具。首次安装请前往下载页。</p>
-    <a data-zz-stable-tag href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v3.0.0">查看正式发布记录 →</a>
+    <h3 style="margin-top:0">正式下载版 <span data-zz-release>3.0.1</span></h3>
+    <p data-zz-install-info hidden>安装后显示 <strong data-zz-ver>3.0.1</strong>。</p>
+    <p data-zz-stable-notes>新增四专业二维图纸预检，改进电脑操作入口和浏览器启动检查。已安装用户可先在臻筑内检查更新。</p>
+    <a data-zz-stable-tag href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v3.0.1">查看正式发布记录 →</a>
   </section>
   <section class="card"><span class="tick"></span>
     <h3 style="margin-top:0"><span data-zz-beta-label>历史预发布版</span> <span data-zz-beta>2.1.10-beta.1</span></h3>
-    <p data-zz-beta-notes>该版本保留供历史查阅。升级请使用正式版的差分更新入口。</p>
+    <p data-zz-beta-notes>该版本保留供历史查阅。升级请查看正式版的下载与更新说明。</p>
     <a data-zz-beta-tag href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v2.1.10-beta.1">查看预发布记录 →</a>
   </section>
 </div>
 
 <h2>版本记录</h2>
+
+<section class="card" id="v3-0-1"><span class="tick"></span>
+<h3 style="margin-top:0">3.0.1 · Windows 正式版</h3>
+<p><time datetime="2026-12-27">2026 年 12 月 27 日</time> · Windows 10 / 11 x64</p>
+<ul>
+<li>打开「工具箱 → 图纸与建模」，可分别预检给排水、暖通、电气和弱电的二维取证资料。缺少标高、端口或连接依据时保留待核。结果仅供核图参考，不能代替工程验收。</li>
+<li>「电脑操作」会重新检查缺失的技能，保留当前草稿。只有浏览器可用时，可在工具箱单独选择「浏览器控制」。启动前会检查浏览器文件和系统架构。</li>
+<li>3.0.0 有匹配的旧安装包时优先差分。旧包缺失或自动更新失败时，请保存工作，退出臻筑后用<a href="download.html#upgrade">完整安装包手动升级</a>。早期版本可能下载完整安装包。</li>
+<li>沿用现有授权。安装与更新清单使用 Ed25519 验签。Windows 程序未做 Authenticode 签名，系统可能提示未知发布者。<a href="download.html#macos">查看 Mac 版独立公告</a>。</li>
+</ul></section>
 
 <section class="card" id="v3-0-0"><span class="tick"></span>
 <h3 style="margin-top:0">3.0.0 · Windows 正式版</h3>
@@ -590,4 +600,4 @@
 <div><strong>条款与许可</strong><a href="licenses.html">开源许可</a><a href="privacy.html">隐私说明</a><a href="terms.html">使用协议</a></div></div>
 <div class="credit">© 2026 臻境酒店建造与装修全过程数智协同管理项目组<a href="#top">返回顶部</a></div></div></footer>
 <script src="assets/brand.js?v=20261223p" defer></script>
-<script src="assets/releases.js?v=300delta1" defer></script></body></html>
+<script src="assets/releases.js?v=a6af5d6e6eec" defer></script></body></html>

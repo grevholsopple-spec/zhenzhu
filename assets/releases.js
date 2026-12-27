@@ -6,7 +6,8 @@
   const prefix = releases + 'download/'
   const publicKey = '0Af4aXSTTFtOejA0dxnt8NtDGikW4JsZWLrp1d3uACA='
   const knownHash = 'dbb3725b114fddbab49df1ee7bc86e0afc167a44393f3e004c0ab68ed223e68f'
-  const floor = { app: '2.1.9', 'beta-app': '2.1.10-beta.1' }
+  const stableHash = 'c238d8f7df796ccaa1ccd562926a07f42757945287abd694964dc3e033c05221'
+  const floor = { app: '3.0.1', 'beta-app': '2.1.10-beta.1' }
   const stablePattern = /^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}$/
   const betaPattern = /^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}-beta\.(?:0|[1-9]\d{0,5})$/
   const bytes = value => Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
@@ -23,7 +24,7 @@
 
   // 页面内的版本下限独立于本地存储，禁用或清空存储也不能使当前页面回退。
   const shown = {
-    app: { version: floor.app, sha256: knownHash },
+    app: { version: floor.app, sha256: stableHash },
     'beta-app': { version: floor['beta-app'], sha256: knownHash }
   }
 
@@ -49,7 +50,7 @@
 
   async function verify(channel, manifest, key) {
     if (!manifest) return null
-    if (channel === 'app' && (typeof manifest.version !== 'string' || !stablePattern.test(manifest.version) || compare(manifest.version, '3.0.0') < 0)) return null
+    if (channel === 'app' && (typeof manifest.version !== 'string' || !stablePattern.test(manifest.version) || compare(manifest.version, floor.app) < 0)) return null
     const { version, sha256, sig } = manifest
     const url = channel === 'app' ? manifest.installerUrl : manifest.url
     const pattern = channel === 'app' ? stablePattern : betaPattern
@@ -57,7 +58,7 @@
         url !== prefix + 'v' + version + '/' + fileName(version) ||
         typeof sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(sha256) ||
         typeof sig !== 'string' || !/^[A-Za-z0-9_-]{86}$/.test(sig)) return null
-    if (version === floor[channel] && sha256 !== knownHash) return null
+    if (version === floor[channel] && sha256 !== (channel === 'app' ? stableHash : knownHash)) return null
     const purpose = channel === 'app' ? 'zhenzhu-first-install/v1' : 'zhenzhu-app-update/v1'
     const payload = purpose + '\nversion=' + version + '\nurl=' + url + '\nsha256=' + sha256
     try {
@@ -100,6 +101,7 @@
       x.digest === 'sha256:' + item.sha256 && x.name === fileName(item.version))
     if (!asset) return
     if (!beta && Number.isSafeInteger(asset.size) && asset.size > 0) {
+      replaceText('[data-zz-bytes]', asset.size + ' 字节')
       replaceText('[data-zz-size]', Math.round(asset.size / 1048576) + ' MiB')
     }
     if (typeof release.body === 'string' && release.body.trim()) {
@@ -125,6 +127,7 @@
       link('#m3', 'https://ghproxy.net/' + url)
       link('[data-zz-stable-tag]', releases + 'tag/v' + version)
       replaceText('[data-zz-size]', '见发布页')
+      replaceText('[data-zz-bytes]', '见发布页')
       replaceText('[data-zz-stable-notes]', '本次更新内容请查看正式发布记录。')
       void describe(stable, false)
     }
