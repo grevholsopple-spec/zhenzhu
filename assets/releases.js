@@ -6,8 +6,8 @@
   const prefix = releases + 'download/'
   const publicKey = '0Af4aXSTTFtOejA0dxnt8NtDGikW4JsZWLrp1d3uACA='
   const knownHash = 'dbb3725b114fddbab49df1ee7bc86e0afc167a44393f3e004c0ab68ed223e68f'
-  const stableHash = 'c238d8f7df796ccaa1ccd562926a07f42757945287abd694964dc3e033c05221'
-  const floor = { app: '3.0.1', 'beta-app': '2.1.10-beta.1' }
+  const stableHash = '769a39ae26c9fe8f27e94e169b0e5049f77bcfcf49719e6cd3cd4296d62e08f4'
+  const floor = { app: '3.0.2', 'beta-app': '2.1.10-beta.1' }
   const stablePattern = /^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}$/
   const betaPattern = /^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}-beta\.(?:0|[1-9]\d{0,5})$/
   const bytes = value => Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
