@@ -1,9 +1,9 @@
 {
-  "version": "3.0.2",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v3.0.2/zhenzhu-3.0.2-win-x64.exe",
-  "sha256": "769a39ae26c9fe8f27e94e169b0e5049f77bcfcf49719e6cd3cd4296d62e08f4",
-  "size": 973432839,
-  "sig": "yiiimEJbkb33v12kDc7NCz0jAcS9Wh0EBQ8AVtMODjkuoW5vl0QaUrdPSTtNwoVov9jVqFZr2C3Qy_pM35nrAw",
-  "notes": "Windows x64。新增本会话完全访问、逐项回读与专业操作核对。保留匹配的 3.0.1 安装包时优先差分，旧客户端可能下载完整安装包。若自动更新失败请从官网手动升级。请先保存工作。更新清单经 Ed25519 签名，Windows 程序未做 Authenticode 签名。",
-  "publishedAt": "2026-12-27T16:00:00.000Z"
+  "version": "4.0.0",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v4.0.0/zhenzhu-4.0.0-win-x64.exe",
+  "sha256": "1498a73fbb30f67fbf00768c0b6deb903aaa7d69e4ff2eaf35d6fb6e17f64038",
+  "size": 973452925,
+  "sig": "w0KZ_e2cRyns1QNMeeuSfqOunAgJNZX1QnM61QwiQxk5zBCm6folb3rLZWkHYi27yxRCwOImJ-k60CL43a1GCA",
+  "notes": "Windows 10 / 11 x64。修复电脑操作双控制栏重叠，加强同名控件与填表回读，新增 Revit 机电实例原件和端口核对。请先保存工程。保留匹配的 3.0.2 安装包缓存时优先差分，旧客户端可能下载完整安装包。若自动更新暂停，请从官网手动升级。更新清单经 Ed25519 签名，Windows 程序未做 Authenticode 签名。",
+  "publishedAt": "2026-12-28T09:16:37.479Z"
 }
