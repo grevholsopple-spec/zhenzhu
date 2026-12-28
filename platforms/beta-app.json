@@ -1,9 +1,9 @@
 {
-  "version": "4.0.0",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v4.0.0/zhenzhu-4.0.0-win-x64.exe",
-  "sha256": "1498a73fbb30f67fbf00768c0b6deb903aaa7d69e4ff2eaf35d6fb6e17f64038",
-  "size": 973452925,
-  "sig": "w0KZ_e2cRyns1QNMeeuSfqOunAgJNZX1QnM61QwiQxk5zBCm6folb3rLZWkHYi27yxRCwOImJ-k60CL43a1GCA",
-  "notes": "Windows 10 / 11 x64。修复电脑操作双控制栏重叠，加强同名控件与填表回读，新增 Revit 机电实例原件和端口核对。请先保存工程。保留匹配的 3.0.2 安装包缓存时优先差分，旧客户端可能下载完整安装包。若自动更新暂停，请从官网手动升级。更新清单经 Ed25519 签名，Windows 程序未做 Authenticode 签名。",
-  "publishedAt": "2026-12-28T09:16:37.479Z"
+  "version": "4.1.0",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v4.1.0/zhenzhu-4.1.0-win-x64.exe",
+  "sha256": "aa1e55f5fa8fc401b5d2bd1781cfae2e473e8f05be5046590758e6650f01ae64",
+  "size": 973468698,
+  "sig": "7UALq8aQuhdz2ZduI5utGIlTeTXh1Ly6eV50vS5hDdxF4NhuJ2PKWI5IuxcVKXAk6C37M7QSVFeOEmd6KKklAg",
+  "notes": "Windows 10 / 11 x64。免提通话新增语音派工，表单可先核对再补缺。支持建筑和机电偏差提示、批量接续复查、CAD 与 GTJ 双图出图。请先保存工程。保留匹配的 4.0.0 安装包缓存时优先差分，旧客户端可能下载完整安装包。如自动更新暂停，请从官网手动升级。清单使用 Ed25519 签名，Windows 程序未做 Authenticode 签名。",
+  "publishedAt": "2026-12-28T11:17:55.597Z"
 }
