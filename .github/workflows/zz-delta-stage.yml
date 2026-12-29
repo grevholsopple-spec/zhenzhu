@@ -1,0 +1,169 @@
+name: Verify and assemble Zhenzhu Windows installer
+on:
+  push:
+    branches: [delivery/delta-v4.1.0-a20331233b-1]
+    paths: [.github/workflows/zz-delta-stage.yml]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.repository == 'grevholsopple-spec/zhenzhu'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check signatures, reconstruct, and attach only to the pinned draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PYTHON'
+          """Rebuild a single signed Windows installer in a staging area. Never execute it."""
+          import hashlib
+          import json
+          from pathlib import Path
+          import re
+          import struct
+          import sys
+
+
+          def check(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+
+          def hash_file(path):
+              with path.open("rb") as fh:
+                  return hashlib.file_digest(fh, "sha256").hexdigest()
+
+
+          def rebuild(base, patch, expected_base, expected_patch, expected_target, target=None, compare=None):
+              check(all(re.fullmatch(r"[0-9a-f]{64}", d) for d in
+                        [expected_base, expected_patch, expected_target]), "invalid digest")
+              check(expected_base != expected_target, "same baseline")
+              for p in [base, patch, compare]:
+                  if p is not None:
+                      check(p.is_file() and p.resolve() == p.absolute(), "invalid input or link")
+              check(hash_file(base) == expected_base, "baseline hash mismatch")
+              check(hash_file(patch) == expected_patch, "transport hash mismatch")
+              with patch.open("rb") as delta, base.open("rb") as old:
+                  magic, size = struct.unpack("<8sI", delta.read(12))
+                  check(magic == b"ZZDIFF01" and 0 < size <= 8*1024*1024, "bad header")
+                  head = json.loads(delta.read(size).decode("utf8"))
+                  check(set(head) == {"size", "sha256", "baseSize", "baseSha256", "ops"}, "bad header keys")
+                  check(head["baseSha256"] == expected_base and head["sha256"] == expected_target, "hash mismatch")
+                  check(type(head["baseSize"]) is int and head["baseSize"] == base.stat().st_size, "base size")
+                  check(type(head["size"]) is int and patch.stat().st_size < head["size"] <= 2147483648, "size")
+                  check(type(head["ops"]) is list and 0 < len(head["ops"]) <= 500000, "operations")
+                  used = 0
+                  payload = 0
+                  for op in head["ops"]:
+                      check(type(op) is list and len(op) == 2 and all(type(v) is int for v in op), "op format")
+                      pos, n = op
+                      check(n > 0 and (pos == -1 or (0 <= pos and pos + n <= head["baseSize"])), "op bounds")
+                      used += n
+                      payload += n if pos == -1 else 0
+                  check(used == head["size"] and payload + delta.tell() == patch.stat().st_size, "payload")
+                  check(target is None or (not target.exists() and target.absolute() == target.resolve()), "output exists or link")
+                  digest = hashlib.sha256()
+                  out = None
+                  sample = compare.open("rb") if compare else None
+                  try:
+                      if target:
+                          out = target.open("xb")
+                      for pos, n in head["ops"]:
+                          if pos >= 0:
+                              old.seek(pos)
+                          while n:
+                              part = (old if pos >= 0 else delta).read(min(n, 1048576))
+                              check(len(part), "short read")
+                              if sample:
+                                  check(sample.read(len(part)) == part, "reconstructed bytes mismatch")
+                              if out:
+                                  check(out.write(part) == len(part), "short write")
+                              digest.update(part)
+                              n -= len(part)
+                      check(not delta.read(1) and (not sample or not sample.read(1)), "trailing data")
+                      check(digest.hexdigest() == expected_target, "final hash")
+                      if out:
+                          out.close()
+                          check(hash_file(target) == expected_target, "disk verification")
+                  except BaseException:
+                      if out:
+                          out.close()
+                          target.unlink(missing_ok=True)
+                      raise
+                  finally:
+                      if sample:
+                          sample.close()
+              return {"baseBytes": head["baseSize"], "targetBytes":used, "patchBytes":patch.stat().st_size,
+                      "reusedBytes":used-payload, "literalBytes":payload, "operations":len(head["ops"]),
+                      "targetSha256":digest.hexdigest(), "byteCompared":bool(compare), "written":bool(target)}
+
+
+          """This runner consumes only signed public release assets. Never execute an installer."""
+          import base64
+          import subprocess
+          import tempfile
+          import os
+
+          def job(config):
+              repo='grevholsopple-spec/zhenzhu'
+              v,b,rid=config['version'],config['from'],config['rid']
+              target='zhenzhu-'+v+'-win-x64.exe'
+              baseline='zhenzhu-'+b+'-win-x64.exe'
+              staged=config['output']
+              expected=config['hashes']
+              old=config['prior']
+              patch=config['patch']
+              def gh(*args):
+                  return subprocess.check_output(['gh',*args],timeout=480)
+              def api(route):
+                  return json.loads(gh('api','repos/'+repo+'/'+route))
+              def draft():
+                  d=api('releases/'+str(rid))
+                  check(d['id']==rid and d['draft'] and not d['prerelease'] and d['tag_name']=='v'+v and d['target_commitish']==config['commit'],'changed draft')
+                  assets={x['name']:x for x in d['assets']}
+                  check(len(assets)==len(d['assets']) and set(assets)<=set(expected)|{target,staged},'unexpected asset')
+                  for name,sha in expected.items():
+                      x=assets[name]
+                      check(x['state']=='uploaded' and x['digest']=='sha256:'+sha and x['size']==config['sizes'][name],'unverified staging input')
+                  return assets
+              def download(item, name, digest):
+                  check(item['name']==name and item['state']=='uploaded' and item['digest']=='sha256:'+digest,'wrong asset')
+                  with open(name,'xb') as f:
+                      subprocess.run(['gh','api','repos/'+repo+'/releases/assets/'+str(item['id']),'-H','Accept: application/octet-stream'],stdout=f,check=True,timeout=480)
+                  check(Path(name).stat().st_size==item['size'] and hash_file(Path(name))==digest,'download mismatch')
+              def verify(name):
+                  m=json.loads(Path(name).read_bytes())
+                  first=name=='first-install.json'
+                  purpose='zhenzhu-first-install/v1' if first else 'zhenzhu-app-update/v1'
+                  url='https://github.com/'+repo+'/releases/download/v'+v+'/'+target
+                  check(m['version']==v and m['sha256']==config['digest'] and m['installerUrl' if first else 'url']==url,'signature context')
+                  check(first or m['size']==config['size'],'target size')
+                  check(re.fullmatch(r'[a-zA-Z0-9_-]{86}',m['sig']),'signature format')
+                  Path('message').write_bytes(('\n'.join([purpose,'version='+v,'url='+url,'sha256='+config['digest']])).encode())
+                  Path('signature').write_bytes(base64.urlsafe_b64decode(m['sig']+'=='))
+                  subprocess.run(['openssl','pkeyutl','-verify','-pubin','-keyform','DER','-inkey','public.der','-rawin','-in','message','-sigfile','signature'],check=True)
+              with tempfile.TemporaryDirectory() as temp:
+                  os.chdir(temp)
+                  current=draft()
+                  check(staged not in current,'will not replace an asset')
+                  prev=api('releases/tags/v'+b)
+                  check(not prev['draft'] and not prev['prerelease'] and prev['tag_name']=='v'+b,'not a public baseline')
+                  Path('public.der').write_bytes(bytes.fromhex('302a300506032b6570032100')+base64.b64decode('0Af4aXSTTFtOejA0dxnt8NtDGikW4JsZWLrp1d3uACA='))
+                  for name in ('app.json','beta-app.json','first-install.json'):
+                      download(current[name],name,expected[name])
+                      verify(name)
+                  download(current[patch],patch,expected[patch])
+                  download(next(x for x in prev['assets'] if x['name']==baseline),baseline,old)
+                  result=rebuild(Path(baseline),Path(patch),old,expected[patch],config['digest'],target=Path(staged))
+                  print(json.dumps(result),flush=True)
+                  check(result['targetBytes']==config['size'] and staged not in draft(),'changed before upload')
+                  gh('release','upload','v'+v,staged,'--repo',repo)
+                  x=draft()[staged]
+                  check(x['state']=='uploaded' and x['size']==config['size'] and x['digest']=='sha256:'+config['digest'],'remote asset mismatch')
+                  print('Reconstructed asset verified in draft; no publication performed.')
+
+          job({'version': '4.1.0', 'rid': 500770674, 'commit': '218eb3758f86f0ef75193e0b4e0a3be15b0f314c', 'hashes': {'app.json': '4414883cef15d2ede76f801108122ff7fcdb98d37c10a9b61a96ea3a968a0fe1', 'beta-app.json': '4414883cef15d2ede76f801108122ff7fcdb98d37c10a9b61a96ea3a968a0fe1', 'first-install.json': '8edab5791b9b29ee1c487ea4b5a2c3f24b0f33411286403739812d92c1c47740', 'zhenzhu-4.1.0-win-x64.exe.blockmap': '8aba8df91db9c920653a045ee51cc41011f3f35531f211be556faee267d1999f', 'zz-4.1.0-from-4.0.0.zup': 'a20331233b94d1703a67baf648bbf7b727859efe69467cb22f0fc3bddc35ea3e'}, 'sizes': {'app.json': 805, 'beta-app.json': 805, 'first-install.json': 322, 'zhenzhu-4.1.0-win-x64.exe.blockmap': 1013015, 'zz-4.1.0-from-4.0.0.zup': 46962602}, 'patch': 'zz-4.1.0-from-4.0.0.zup', 'prior': '1498a73fbb30f67fbf00768c0b6deb903aaa7d69e4ff2eaf35d6fb6e17f64038', 'digest': 'aa1e55f5fa8fc401b5d2bd1781cfae2e473e8f05be5046590758e6650f01ae64', 'size': 973468698, 'output': 'zz-assembled-4.1.0-win-x64.exe', 'from': '4.0.0'})
+          PYTHON
