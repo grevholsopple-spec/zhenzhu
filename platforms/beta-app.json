@@ -1,9 +1,9 @@
 {
-  "version": "4.1.0",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v4.1.0/zhenzhu-4.1.0-win-x64.exe",
-  "sha256": "aa1e55f5fa8fc401b5d2bd1781cfae2e473e8f05be5046590758e6650f01ae64",
-  "size": 973468698,
-  "sig": "7UALq8aQuhdz2ZduI5utGIlTeTXh1Ly6eV50vS5hDdxF4NhuJ2PKWI5IuxcVKXAk6C37M7QSVFeOEmd6KKklAg",
-  "notes": "Windows 10 / 11 x64。免提通话新增语音派工，表单可先核对再补缺。支持建筑和机电偏差提示、批量接续复查、CAD 与 GTJ 双图出图。请先保存工程。保留匹配的 4.0.0 安装包缓存时优先差分，旧客户端可能下载完整安装包。如自动更新暂停，请从官网手动升级。清单使用 Ed25519 签名，Windows 程序未做 Authenticode 签名。",
-  "publishedAt": "2026-12-28T11:17:55.597Z"
+  "version": "4.2.0",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v4.2.0/zhenzhu-4.2.0-win-x64.exe",
+  "sha256": "0280674c1577e3d033f871e353e85d91b034c4785e728c849831156840456b96",
+  "size": 973540810,
+  "sig": "CIcB7pa3zzCVC8zRxiunJ9CaSxqa5M4lnhsboravLCh9oBl-T3LCsqbQo7ddEK0KyRBpIZaSUSCLEsU-KbRsAA",
+  "notes": "Windows 10 / 11 x64。电脑操作可按窗口查找控件，核对后成组补填；遇到冲突或遮挡时停止。建模与核图新增单层建筑出图和设计、DXF、IFC 三方核对。广联达逐件清点可定位缺读并复核接续单，不直接写入 GTJ。请先保存工程。保留匹配的 4.1.0 安装包缓存时优先差分。更新暂停可从官网手动安装，早期版本可能下载整包。清单使用 Ed25519 签名，Windows 程序未做 Authenticode 签名。",
+  "publishedAt": "2026-12-29T12:02:26.218Z"
 }

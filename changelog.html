@@ -26,7 +26,7 @@
 <div class="sectiontitle"><div class="eyebrow">臻筑支持</div><h1>更新日志</h1></div>
 <p class="lead">汇集臻筑的开发里程碑和公开版本。每个阶段可展开查看版本说明和发布日。</p>
 <div class="actions">
-  <a class="btn btn-primary" href="download.html">下载 <span data-zz-release>4.1.0</span></a>
+  <a class="btn btn-primary" href="download.html">下载 <span data-zz-release>4.2.0</span></a>
   <a class="btn btn-ghost" href="#past-versions">历次更新</a>
   <a class="btn btn-ghost" href="#archive-2026-h1">2026 年上半年</a>
   <a class="btn btn-ghost" href="#archive-2025">2025 年档案</a>
@@ -35,10 +35,10 @@
 <p class="also">查看<a href="zhenjing.html#download">臻境独立版与更新说明</a></p><h2 id="versions-2026">最新版本</h2>
 <div class="grid" style="overflow-wrap:anywhere">
   <section class="card"><span class="tick"></span>
-    <h3 style="margin-top:0">正式下载版 <span data-zz-release>4.1.0</span></h3>
-    <p data-zz-install-info hidden>安装后显示 <strong data-zz-ver>4.1.0</strong>。</p>
-    <p data-zz-stable-notes>电脑操作新增语音工作模式。表单可只核对或补填空项，Revit 核图和 CAD、广联达图纸定位也有改进。</p>
-    <a data-zz-stable-tag href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v4.1.0">查看正式发布记录 →</a>
+    <h3 style="margin-top:0">正式下载版 <span data-zz-release>4.2.0</span></h3>
+    <p data-zz-install-info hidden>安装后显示 <strong data-zz-ver>4.2.0</strong>。</p>
+    <p data-zz-stable-notes>授权后可按窗口查找控件、核实空项。专业操作新增建筑出图与建模、广联达逐件清点。</p>
+    <a data-zz-stable-tag href="https://github.com/grevholsopple-spec/zhenzhu/releases/tag/v4.2.0">查看正式发布记录 →</a>
   </section>
   <section class="card"><span class="tick"></span>
     <h3 style="margin-top:0"><span data-zz-beta-label>历史预发布版</span> <span data-zz-beta>2.1.10-beta.1</span></h3>
@@ -48,6 +48,17 @@
 </div>
 
 <h2>版本记录</h2>
+
+<section class="card" id="v4-2-0"><span class="tick"></span>
+<h3 style="margin-top:0">4.2.0 · Windows 正式版</h3>
+<p><time datetime="2026-12-29">2026 年 12 月 29 日</time> · Windows 10 / 11 x64</p>
+<ul>
+<li><b>电脑操作</b>　授权后，臻筑可在指定窗口查找控件、成组检查表单，只补填已核实的空项。遇到冲突或弹窗会停止，请核对后再继续。</li>
+<li><b>建筑出图与建模</b>　在「建模与核图 → 联合核图 → 专业操作」中，选择建筑出图与建模。可对单层直墙、矩形洞口等受支持构件，交叉核对设计依据、DXF 图纸与 IFC 模型。资料不足的项目会标为待核。</li>
+<li><b>广联达逐件清点</b>　在同一入口定位清单中未读到的构件。请先回到原图确认是否缺件，确认后每次只生成一件的识别底图和接续凭据。重开窗口后会复核上次凭据，臻筑不会直接写入 GTJ。</li>
+<li><b>安装与升级</b>　原有授权规则不变。请先保存工作，在臻筑内检查更新。4.1.0 保留匹配的安装包缓存且差分可用时，优先下载差分数据。旧包已删除或更新暂停时，请退出臻筑后<a href="download.html#upgrade">手动升级</a>。</li>
+<li>首次安装和更新清单均使用 Ed25519 验签。Windows 程序尚无 Authenticode 签名，系统可能提示未知发布者。<a href="download.html#macos">查看 Mac 版独立公告</a>。</li>
+</ul></section>
 
 <section class="card" id="v4-1-0"><span class="tick"></span>
 <h3 style="margin-top:0">4.1.0 · Windows 正式版</h3>
@@ -635,4 +646,4 @@
 <div><strong>条款与许可</strong><a href="licenses.html">开源许可</a><a href="privacy.html">隐私说明</a><a href="terms.html">使用协议</a></div></div>
 <div class="credit">© 2026 臻境酒店建造与装修全过程数智协同管理项目组<a href="#top">返回顶部</a></div></div></footer>
 <script src="assets/brand.js?v=20261223p" defer></script>
-<script src="assets/releases.js?v=f039b8e180d0" defer></script></body></html>
+<script src="assets/releases.js?v=fe5c8fd6a2b0" defer></script></body></html>
