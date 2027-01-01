@@ -1,9 +1,10 @@
 // 两页共用。只有版本号、精确的 GitHub 下载 URL 和 SHA-256 在签名范围内。
 (() => {
   'use strict'
-  const repo = 'grevholsopple-spec/zhenzhu'
+  // Published manifests sign the original URL. Release metadata lives under the new owner.
+  const repo = 'likexian2007-cloud/zhenzhu'
   const releases = 'https://github.com/' + repo + '/releases/'
-  const prefix = releases + 'download/'
+  const prefix = 'https://github.com/grevholsopple-spec/zhenzhu/releases/download/'
   const publicKey = '0Af4aXSTTFtOejA0dxnt8NtDGikW4JsZWLrp1d3uACA='
   const knownHash = 'dbb3725b114fddbab49df1ee7bc86e0afc167a44393f3e004c0ab68ed223e68f'
   const stableHash = '1082c1867e581ab4b6b9a64c4bf4ccad82fc1cd6bb52cc4c2a3e6a16220e505d'
@@ -97,7 +98,8 @@
     if (shown[beta ? 'beta-app' : 'app'] !== item) return
     if (!release || release.tag_name !== 'v' + item.version || release.draft !== false ||
         release.prerelease !== beta || !Array.isArray(release.assets)) return
-    const asset = release.assets.find(x => x?.browser_download_url === item.url &&
+    const assetUrl = releases + 'download/v' + item.version + '/' + fileName(item.version)
+    const asset = release.assets.find(x => x?.browser_download_url === assetUrl &&
       x.digest === 'sha256:' + item.sha256 && x.name === fileName(item.version))
     if (!asset) return
     if (!beta && Number.isSafeInteger(asset.size) && asset.size > 0) {
