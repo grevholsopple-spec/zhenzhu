@@ -1,9 +1,8 @@
 {
-  "version": "4.3.0",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v4.3.0/zhenzhu-4.3.0-win-x64.exe",
-  "sha256": "1082c1867e581ab4b6b9a64c4bf4ccad82fc1cd6bb52cc4c2a3e6a16220e505d",
-  "size": 973571393,
-  "sig": "itktfkKsh41TWZkq6g1RDQ15Z7hZoB6JGYdIBngJFPOfJupG38SBo3_1pQ1sT4jN98kcsb-lOTE4qFRHkHePCQ",
-  "notes": "Windows 10 / 11 x64。电脑操作新增本机连续口令与图纸文字定位，可核对表单值并防止重复操作。实时通话需配置支持的服务，本机口令依赖 Windows 中文语音组件。请先保存工程。保留匹配的 4.2.0 安装包缓存时优先差分，早期版本可能下载整包。更新暂停可从官网手动安装。清单使用 Ed25519 签名，Windows 程序未做 Authenticode 签名。",
-  "publishedAt": "2026-12-30T12:50:19.748Z"
+  "version": "4.6.6",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v4.6.6/zhenzhu-4.6.6-win-x64.exe",
+  "sha256": "809b950f60d886c9b3be85264bf5607798c0f227f686eef17595422b7791ba48",
+  "size": 973552422,
+  "sig": "CljfosoAxkt-lFnm4BoaIFYTnANiAY0U_WHP_3EEUkeoGRV2-QpfNAWq0iVMZOCdQQywOV0cTzNCVtL7hCHGAQ",
+  "notes": "臻筑 2027 新年快乐。新年主题、首次进入祝福和新旧更新源兼容。Windows 10 / 11 x64。请先保存工程。4.3.0 保留匹配缓存时优先差分，缓存缺失请从官网下载完整包手动升级。清单采用 Ed25519 签名，安装程序未做 Authenticode 签名。本次未发布 Mac 安装包。"
 }
