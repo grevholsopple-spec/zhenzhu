@@ -7,8 +7,8 @@
   const prefix = 'https://github.com/grevholsopple-spec/zhenzhu/releases/download/'
   const publicKey = '0Af4aXSTTFtOejA0dxnt8NtDGikW4JsZWLrp1d3uACA='
   const knownHash = 'dbb3725b114fddbab49df1ee7bc86e0afc167a44393f3e004c0ab68ed223e68f'
-  const stableHash = '809b950f60d886c9b3be85264bf5607798c0f227f686eef17595422b7791ba48'
-  const floor = { app: '4.6.6', 'beta-app': '2.1.10-beta.1' }
+  const stableHash = '9ca47018f4e3a4b670b3855b903f52722309475153e4fd2a86bc7e1332b04bba'
+  const floor = { app: '4.6.9', 'beta-app': '2.1.10-beta.1' }
   const stablePattern = /^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}$/
   const betaPattern = /^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}-beta\.(?:0|[1-9]\d{0,5})$/
   const bytes = value => Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))

@@ -1,6 +1,6 @@
 {
-  "version": "4.6.6",
-  "installerUrl": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v4.6.6/zhenzhu-4.6.6-win-x64.exe",
-  "sha256": "809b950f60d886c9b3be85264bf5607798c0f227f686eef17595422b7791ba48",
-  "sig": "GGV4UXHHAb4j0XYOfLp61QxsrFF9P-yGYtCa3CFl93NGlfLywZ1XO0doT5-okhct8CcEFnBCCQRDrLa0_I8nAA"
+  "version": "4.6.9",
+  "installerUrl": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v4.6.9/zhenzhu-4.6.9-win-x64.exe",
+  "sha256": "9ca47018f4e3a4b670b3855b903f52722309475153e4fd2a86bc7e1332b04bba",
+  "sig": "1kBtdWXKblCQhPxRSOW_kg2L0ULtz2vuVUurK5UgoXxeAgMk6dWfSS4S5zadFEaCZDTwtaFWYsElHtygiKnACw"
 }

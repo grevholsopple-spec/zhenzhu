@@ -1,8 +1,8 @@
 {
-  "version": "4.6.6",
-  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v4.6.6/zhenzhu-4.6.6-win-x64.exe",
-  "sha256": "809b950f60d886c9b3be85264bf5607798c0f227f686eef17595422b7791ba48",
-  "size": 973552422,
-  "sig": "CljfosoAxkt-lFnm4BoaIFYTnANiAY0U_WHP_3EEUkeoGRV2-QpfNAWq0iVMZOCdQQywOV0cTzNCVtL7hCHGAQ",
-  "notes": "臻筑 2027 新年快乐。新年主题、首次进入祝福和新旧更新源兼容。Windows 10 / 11 x64。请先保存工程。4.3.0 保留匹配缓存时优先差分，缓存缺失请从官网下载完整包手动升级。清单采用 Ed25519 签名，安装程序未做 Authenticode 签名。本次未发布 Mac 安装包。"
+  "version": "4.6.9",
+  "url": "https://github.com/grevholsopple-spec/zhenzhu/releases/download/v4.6.9/zhenzhu-4.6.9-win-x64.exe",
+  "sha256": "9ca47018f4e3a4b670b3855b903f52722309475153e4fd2a86bc7e1332b04bba",
+  "size": 973758325,
+  "sig": "biQuHPFyLQ2HcDVPUPwKa0I5xS5JqBhavUzcderUF82SMtuaEleAEkO9xImaFuFepoZN-7wilFdTuLjWKNJnDg",
+  "notes": "臻筑 4.6.9。电脑操控改进会话恢复、画面回读和图号定位，技能支持拼音搜索，改善造价表格和计算书导入，加入新年灯笼轻摆。Windows 10 / 11 x64。请先保存工程。4.6.6 有匹配缓存时优先差分，缓存缺失可从官网下载完整包手动升级。清单采用 Ed25519 签名，安装程序未做 Authenticode 签名。本次未发布 Mac 安装包。"
 }
